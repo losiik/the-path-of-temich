@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/idle_npc.gd" id="1_idle_npc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
+radius = 0.24
+height = 1.65
+
+[node name="IdleNPC" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_idle_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.825, 0)
+shape = SubResource("CapsuleShape3D_npc")

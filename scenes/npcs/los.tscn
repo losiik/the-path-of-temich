@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npcs/idle_npc.tscn" id="1_npc"]
+[ext_resource type="PackedScene" path="res://assets/los_animated.glb" id="2_model"]
+
+[node name="Los" instance=ExtResource("1_npc")]
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+scale = Vector3(1.68, 1.68, 1.68)

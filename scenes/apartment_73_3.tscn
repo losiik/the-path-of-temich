@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b67xjf47xpupv"]
+
+[ext_resource type="PackedScene" uid="uid://c42y441po2bm8" path="res://assets/apartment_73_3.glb" id="1_apartment"]
+[ext_resource type="Script" path="res://scripts/apartment_collision.gd" id="2_collision"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/rafik.tscn" id="4_rafik"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/genchik.tscn" id="5_genchik"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/los.tscn" id="6_los"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/leha.tscn" id="7_leha"]
+
+[sub_resource type="Environment" id="Environment_apartment"]
+background_mode = 1
+background_color = Color(0.18, 0.21, 0.25, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.84, 0.9, 1, 1)
+ambient_light_energy = 0.65
+
+[node name="Apartment733" type="Node3D" unique_id=358080086]
+script = ExtResource("2_collision")
+
+[node name="Model" parent="." unique_id=1458129632 instance=ExtResource("1_apartment")]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, -0.00045531418, 0, 0.00045531418, 0.9999999, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_apartment")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-1.02, -0.55, 0)
+light_color = Color(1, 0.94, 0.86, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 22.0
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector3(0.55, 0.04, -2.05)
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Rafik" parent="NPCs" instance=ExtResource("4_rafik")]
+position = Vector3(-0.55, 0.009, -3.7)
+rotation = Vector3(0, 0.59, 0)
+
+[node name="Genchik" parent="NPCs" instance=ExtResource("5_genchik")]
+position = Vector3(-1.96, 0.009, -4.43)
+rotation = Vector3(0, -0.55, 0)
+
+[node name="Los" parent="NPCs" instance=ExtResource("6_los")]
+position = Vector3(3.7, 0.009, -1.42)
+rotation = Vector3(0, -0.65, 0)
+
+[node name="Leha" parent="NPCs" instance=ExtResource("7_leha")]
+position = Vector3(3.65, 0.009, 4.05)
+rotation = Vector3(0, -2.32, 0)
