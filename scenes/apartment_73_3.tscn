@@ -8,7 +8,10 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/los.tscn" id="6_los"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/leha.tscn" id="7_leha"]
 [ext_resource type="PackedScene" path="res://scenes/money/apartment_money.tscn" id="8_money"]
-[ext_resource type="PackedScene" path="res://scenes/kitchen_furnished.tscn" id="9_kitchen"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/funduk.tscn" id="9_funduk"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/polj.tscn" id="10_polj"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/ilfa.tscn" id="11_ilfa"]
+[ext_resource type="PackedScene" path="res://scenes/kitchen_furnished.tscn" id="12_kitchen"]
 
 [sub_resource type="Environment" id="Environment_apartment"]
 background_mode = 1
@@ -23,7 +26,7 @@ script = ExtResource("2_collision")
 [node name="Model" parent="." unique_id=1458129632 instance=ExtResource("1_apartment")]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, -0.00045531418, 0, 0.00045531418, 0.9999999, 0, 0, 0)
 
-[node name="Kitchen" parent="." instance=ExtResource("9_kitchen")]
+[node name="Kitchen" parent="." instance=ExtResource("12_kitchen")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_apartment")
@@ -56,5 +59,17 @@ rotation = Vector3(0, -0.65, 0)
 [node name="Leha" parent="NPCs" instance=ExtResource("7_leha")]
 position = Vector3(3.65, 0.009, 4.05)
 rotation = Vector3(0, -2.32, 0)
+
+[node name="Funduk" parent="NPCs" instance=ExtResource("9_funduk")]
+position = Vector3(0.96, 0.004, -4.54)
+rotation = Vector3(0, -0.18, 0)
+
+[node name="Polj" parent="NPCs" instance=ExtResource("10_polj")]
+position = Vector3(4.4, 0.006, 0.12)
+rotation = Vector3(0, -1.17, 0)
+
+[node name="Ilfa" parent="NPCs" instance=ExtResource("11_ilfa")]
+position = Vector3(4.4, 0.0085, 5.4)
+rotation = Vector3(0, -2.65, 0)
 
 [node name="Money" parent="." instance=ExtResource("8_money")]
