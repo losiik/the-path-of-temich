@@ -47,8 +47,16 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	elif (
+		event is InputEventMouseButton
+		and event.pressed
+		and event.button_index == MOUSE_BUTTON_LEFT
+		and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
+	):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event.is_action_pressed(&"fight") and is_on_floor() and posture == Posture.STANDING and one_shot == &"":
+		one_shot = FIGHT
+		_play(FIGHT)
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_yaw.rotate_y(-event.relative.x * 0.003)
 		camera_arm.rotation.x = clampf(camera_arm.rotation.x - event.relative.y * 0.003, -1.25, -0.08)
@@ -110,9 +118,6 @@ func _read_stance_and_actions() -> void:
 		jump_pending = true
 		one_shot = JUMP
 		_play(JUMP)
-	elif Input.is_action_just_pressed(&"fight"):
-		one_shot = FIGHT
-		_play(FIGHT)
 
 
 func _toggle_posture(next_posture: Posture) -> void:
