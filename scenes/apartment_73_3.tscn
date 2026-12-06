@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/polj.tscn" id="10_polj"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/ilfa.tscn" id="11_ilfa"]
 [ext_resource type="PackedScene" path="res://scenes/kitchen_furnished.tscn" id="12_kitchen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
 
 [sub_resource type="Environment" id="Environment_apartment"]
 background_mode = 1
@@ -73,3 +74,5 @@ position = Vector3(4.4, 0.0085, 5.4)
 rotation = Vector3(0, -2.65, 0)
 
 [node name="Money" parent="." instance=ExtResource("8_money")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("13_pause")]

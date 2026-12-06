@@ -1,0 +1,78 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="SystemFont" id="MenuFont"]
+font_names = PackedStringArray("Segoe UI", "Arial")
+font_weight = 600
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.10, 0.097, 0.088, 0.93)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.69, 0.58, 0.42, 0.41)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.25, 0.187, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.65, 0.43, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.17, 0.127, 0.085, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.80, 0.54, 0.93)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.075, 0.073, 0.068, 0.79)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[resource]
+default_font = SubResource("MenuFont")
+default_font_size = 22
+Button/colors/font_color = Color(0.96, 0.92, 0.84, 1)
+Button/colors/font_focus_color = Color(1, 0.95, 0.86, 1)
+Button/colors/font_hover_color = Color(1, 0.95, 0.86, 1)
+Button/colors/font_pressed_color = Color(1, 0.95, 0.86, 1)
+Button/colors/font_disabled_color = Color(0.66, 0.61, 0.55, 1)
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonPressed")
+Button/styles/focus = SubResource("ButtonFocus")
+Button/styles/disabled = SubResource("ButtonDisabled")
+Label/colors/font_color = Color(0.96, 0.92, 0.84, 1)
