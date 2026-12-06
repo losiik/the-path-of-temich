@@ -1,9 +1,10 @@
 extends Node3D
 
-const COLLECTED_SECTION := "collected"
+const Save := preload("res://scripts/game_save.gd")
+const COLLECTED_SECTION := Save.COLLECTED
 
 @export_range(1, 1000000) var goal: int = 1000
-var save_path := "user://money.cfg"
+var save_path := Save.PATH
 
 @onready var balance_label: Label = %Balance
 @onready var progress: ProgressBar = %Progress
@@ -11,6 +12,20 @@ var save_path := "user://money.cfg"
 var balance: int = 0
 var _ledger := ConfigFile.new()
 var _fill_tween: Tween
+
+
+func load_checkpoint() -> Dictionary:
+	return {
+		"position": _ledger.get_value(Save.CHECKPOINT, "position", false),
+		"angles": _ledger.get_value(Save.CHECKPOINT, "angles", false),
+	}
+
+
+func save_checkpoint(checkpoint: Dictionary) -> Error:
+	_ledger.set_value(Save.CHECKPOINT, "started", true)
+	_ledger.set_value(Save.CHECKPOINT, "position", checkpoint["position"])
+	_ledger.set_value(Save.CHECKPOINT, "angles", checkpoint["angles"])
+	return _save_wallet()
 
 
 func _ready() -> void:
@@ -58,16 +73,11 @@ func _load_wallet() -> void:
 				_ledger.erase_section_key(COLLECTED_SECTION, pickup_id)
 
 
-func _save_wallet() -> void:
-	var temporary_path := "%s.%d.tmp" % [save_path, OS.get_process_id()]
-	var result := _ledger.save(temporary_path)
-	if result == OK:
-		result = DirAccess.rename_absolute(
-			ProjectSettings.globalize_path(temporary_path),
-			ProjectSettings.globalize_path(save_path)
-		)
+func _save_wallet() -> Error:
+	var result := Save.write(_ledger, save_path)
 	if result != OK:
 		push_warning("Could not save money: %s" % error_string(result))
+	return result
 
 
 func _update_balance_label() -> void:

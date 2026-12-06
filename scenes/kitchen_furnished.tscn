@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kitchen_furnished.glb" id="1_kitchen"]
+[ext_resource type="Script" path="res://scripts/kitchen_lighting.gd" id="2_lighting"]
+
+[sub_resource type="BoxShape3D" id="CabinetRun"]
+size = Vector3(0.65, 0.906, 2.24)
+
+[sub_resource type="BoxShape3D" id="CabinetReturn"]
+size = Vector3(0.41, 0.906, 0.29)
+
+[sub_resource type="BoxShape3D" id="OvenTower"]
+size = Vector3(0.695, 2.37, 0.5)
+
+[sub_resource type="BoxShape3D" id="UpperCabinets"]
+size = Vector3(0.42, 0.91, 1.67)
+
+[sub_resource type="BoxShape3D" id="Fridge"]
+size = Vector3(0.71, 1.95, 0.65)
+
+[sub_resource type="BoxShape3D" id="Shelf"]
+size = Vector3(0.49, 2.19, 0.41)
+
+[sub_resource type="BoxShape3D" id="Bench"]
+size = Vector3(0.48, 0.52, 1.61)
+
+[sub_resource type="BoxShape3D" id="Chair"]
+size = Vector3(0.41, 0.89, 0.42)
+
+[sub_resource type="CylinderShape3D" id="Table"]
+height = 0.802
+radius = 0.515
+
+[sub_resource type="BoxShape3D" id="DoorSide"]
+size = Vector3(0.69, 2.68, 0.175)
+
+[sub_resource type="BoxShape3D" id="DoorHeader"]
+size = Vector3(0.94, 0.60, 0.088)
+
+[sub_resource type="BoxShape3D" id="Window"]
+size = Vector3(1.67, 1.38, 0.08)
+
+[node name="Kitchen" type="Node3D"]
+script = ExtResource("2_lighting")
+
+[node name="FurnishedModel" parent="." instance=ExtResource("1_kitchen")]
+
+[node name="FurnitureCollision" type="StaticBody3D" parent="."]
+
+[node name="CabinetRun" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-4.53, 0.453, -3.35)
+shape = SubResource("CabinetRun")
+
+[node name="CabinetReturn" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-4.02, 0.453, -2.19)
+shape = SubResource("CabinetReturn")
+
+[node name="OvenTower" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-4.50, 1.185, -4.712)
+shape = SubResource("OvenTower")
+
+[node name="UpperCabinets" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-4.64, 2.022, -3.075)
+shape = SubResource("UpperCabinets")
+
+[node name="Fridge" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-1.815, 0.975, -2.83)
+shape = SubResource("Fridge")
+
+[node name="OpenShelf" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-1.68, 1.095, -2.315)
+shape = SubResource("Shelf")
+
+[node name="Bench" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-1.70, 0.26, -4.118)
+shape = SubResource("Bench")
+
+[node name="RoundTable" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-2.597, 0.401, -4.048)
+shape = SubResource("Table")
+
+[node name="WestChair" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-3.175, 0.445, -3.67)
+rotation = Vector3(0, 1.5707964, 0)
+shape = SubResource("Chair")
+
+[node name="WindowChair" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-2.70, 0.445, -4.812)
+shape = SubResource("Chair")
+
+[node name="EntranceChair" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-2.659, 0.445, -3.273)
+shape = SubResource("Chair")
+
+[node name="DoorSide" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-1.767, 1.34, -2.064)
+shape = SubResource("DoorSide")
+
+[node name="DoorHeader" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-2.525, 2.365, -2.085)
+shape = SubResource("DoorHeader")
+
+[node name="Window" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-2.855, 1.55, -5.055)
+shape = SubResource("Window")
+
+[node name="ChandelierLight" type="OmniLight3D" parent="."]
+position = Vector3(-2.77, 2.075, -3.93)
+light_color = Color(1, 0.82, 0.65, 1)
+light_energy = 1.05
+light_specular = 0.12
+light_size = 0.12
+omni_range = 3.25
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_bias = 0.065
+
+[node name="DoorwayFill" type="OmniLight3D" parent="."]
+position = Vector3(-3.37, 2.37, -2.44)
+light_color = Color(1, 0.89, 0.76, 1)
+light_energy = 0.40
+omni_range = 2.5
+
+[node name="WindowFill" type="OmniLight3D" parent="."]
+position = Vector3(-2.87, 1.92, -4.80)
+light_color = Color(0.75, 0.84, 1, 1)
+light_energy = 0.32
+light_specular = 0.05
+omni_range = 2.36
+
+[node name="SinkLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.53, 1.525, -2.97)
+light_color = Color(0.72, 0.88, 1, 1)
+light_energy = 0.64
+omni_range = 1.35
+
+[node name="CooktopLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.54, 1.52, -3.96)
+light_color = Color(0.72, 0.88, 1, 1)
+light_energy = 0.68
+omni_range = 1.48

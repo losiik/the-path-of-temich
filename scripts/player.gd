@@ -18,6 +18,8 @@ const RUN_SPEED := 3.4
 const CRAWL_SPEED := 0.85
 const GRAVITY := 18.0
 const JUMP_SPEED := 2.8
+const CAMERA_PITCH_MIN := -1.25
+const CAMERA_PITCH_MAX := -0.08
 # Takeoff and first foot contact in the source animation.
 const JUMP_TAKEOFF := 0.30
 const JUMP_LANDING := 0.80
@@ -31,9 +33,11 @@ const JUMP_LANDING := 0.80
 var posture := Posture.STANDING
 var one_shot: StringName = &""
 var jump_pending := false
+var _checkpoint_position: Vector3
 
 
 func _ready() -> void:
+	_checkpoint_position = global_position
 	animations.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	var poses := AnimationLibrary.new()
 	poses.add_animation(&"CrawlRest", _pose_from(animations.get_animation(CRAWL), 0.0))
@@ -45,9 +49,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif (
+	if (
 		event is InputEventMouseButton
 		and event.pressed
 		and event.button_index == MOUSE_BUTTON_LEFT
@@ -59,7 +61,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_play(FIGHT)
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_yaw.rotate_y(-event.relative.x * 0.003)
-		camera_arm.rotation.x = clampf(camera_arm.rotation.x - event.relative.y * 0.003, -1.25, -0.08)
+		camera_arm.rotation.x = clampf(
+			camera_arm.rotation.x - event.relative.y * 0.003, CAMERA_PITCH_MIN, CAMERA_PITCH_MAX
+		)
 
 
 func _physics_process(delta: float) -> void:
@@ -98,10 +102,31 @@ func _physics_process(delta: float) -> void:
 	if global_position.y < -3.0:
 		global_transform = spawn
 		velocity = Vector3.ZERO
+	if is_on_floor():
+		_checkpoint_position = global_position
 
 	if one_shot == &"" and is_on_floor():
 		var moving := Vector2(get_real_velocity().x, get_real_velocity().z).length() > 0.08
 		_play(_movement_clip(moving, running))
+
+
+func make_checkpoint() -> Dictionary:
+	return {
+		"position": _checkpoint_position,
+		"angles": Vector3(camera_yaw.rotation.y, camera_arm.rotation.x, visual.rotation.y),
+	}
+
+
+func restore_checkpoint(checkpoint: Dictionary) -> void:
+	var saved_position: Variant = checkpoint.get("position")
+	if saved_position is Vector3 and saved_position.is_finite():
+		global_position = saved_position
+		_checkpoint_position = saved_position
+	var angles: Variant = checkpoint.get("angles")
+	if angles is Vector3 and angles.is_finite():
+		camera_yaw.rotation.y = angles.x
+		camera_arm.rotation.x = clampf(angles.y, CAMERA_PITCH_MIN, CAMERA_PITCH_MAX)
+		visual.rotation.y = angles.z
 
 
 func _read_stance_and_actions() -> void:
