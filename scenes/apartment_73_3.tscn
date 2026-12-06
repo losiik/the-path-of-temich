@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/genchik.tscn" id="5_genchik"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/los.tscn" id="6_los"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/leha.tscn" id="7_leha"]
+[ext_resource type="PackedScene" path="res://scenes/money/apartment_money.tscn" id="8_money"]
 
 [sub_resource type="Environment" id="Environment_apartment"]
 background_mode = 1
@@ -51,3 +52,5 @@ rotation = Vector3(0, -0.65, 0)
 [node name="Leha" parent="NPCs" instance=ExtResource("7_leha")]
 position = Vector3(3.65, 0.009, 4.05)
 rotation = Vector3(0, -2.32, 0)
+
+[node name="Money" parent="." instance=ExtResource("8_money")]

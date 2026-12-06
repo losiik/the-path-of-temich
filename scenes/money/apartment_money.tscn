@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/money_wallet.gd" id="1_wallet"]
+[ext_resource type="PackedScene" path="res://scenes/money/cash_pickup.tscn" id="2_pickup"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 14.0
+content_margin_top = 11.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.052, 0.084, 0.102, 0.96)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.28)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+bg_color = Color(0.17, 0.25, 0.27, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.43, 0.87, 0.61, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Money" type="Node3D"]
+script = ExtResource("1_wallet")
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="LivingRoomCash" parent="Pickups" instance=ExtResource("2_pickup")]
+position = Vector3(1.04, 0.62, -3.12)
+
+[node name="HallCash" parent="Pickups" instance=ExtResource("2_pickup")]
+position = Vector3(0.05, 0.62, 1.1)
+amount = 150
+
+[node name="KitchenCash" parent="Pickups" instance=ExtResource("2_pickup")]
+position = Vector3(-3.4, 0.62, -3.52)
+amount = 200
+
+[node name="UpperRoomCash" parent="Pickups" instance=ExtResource("2_pickup")]
+position = Vector3(3.28, 0.62, -0.52)
+amount = 250
+
+[node name="LowerRoomCash" parent="Pickups" instance=ExtResource("2_pickup")]
+position = Vector3(3.3, 0.62, 3.4)
+amount = 300
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="WalletPanel" type="PanelContainer" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -258.0
+offset_top = 20.0
+offset_right = -20.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Contents" type="VBoxContainer" parent="HUD/WalletPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Readout" type="HBoxContainer" parent="HUD/WalletPanel/Contents"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HUD/WalletPanel/Contents/Readout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.96, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "Деньги"
+
+[node name="Balance" type="Label" parent="HUD/WalletPanel/Contents/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.61, 0.96, 0.73, 1)
+theme_override_font_sizes/font_size = 17
+text = "0 / 1 000 ₽"
+horizontal_alignment = 2
+
+[node name="Progress" type="ProgressBar" parent="HUD/WalletPanel/Contents"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_track")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 1000.0
+show_percentage = false
