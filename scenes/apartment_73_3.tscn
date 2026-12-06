@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/los.tscn" id="6_los"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/leha.tscn" id="7_leha"]
 [ext_resource type="PackedScene" path="res://scenes/money/apartment_money.tscn" id="8_money"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/funduk.tscn" id="9_funduk"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/polj.tscn" id="10_polj"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/ilfa.tscn" id="11_ilfa"]
 
 [sub_resource type="Environment" id="Environment_apartment"]
 background_mode = 1
@@ -52,5 +55,17 @@ rotation = Vector3(0, -0.65, 0)
 [node name="Leha" parent="NPCs" instance=ExtResource("7_leha")]
 position = Vector3(3.65, 0.009, 4.05)
 rotation = Vector3(0, -2.32, 0)
+
+[node name="Funduk" parent="NPCs" instance=ExtResource("9_funduk")]
+position = Vector3(0.96, 0.004, -4.54)
+rotation = Vector3(0, -0.18, 0)
+
+[node name="Polj" parent="NPCs" instance=ExtResource("10_polj")]
+position = Vector3(4.4, 0.006, 0.12)
+rotation = Vector3(0, -1.17, 0)
+
+[node name="Ilfa" parent="NPCs" instance=ExtResource("11_ilfa")]
+position = Vector3(4.4, 0.0085, 5.4)
+rotation = Vector3(0, -2.65, 0)
 
 [node name="Money" parent="." instance=ExtResource("8_money")]

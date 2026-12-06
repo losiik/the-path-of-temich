@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npcs/idle_npc.tscn" id="1_npc"]
+[ext_resource type="PackedScene" path="res://assets/polj_animated.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_polj"]
+radius = 0.27
+height = 1.72
+
+[node name="Polj" instance=ExtResource("1_npc")]
+idle_animation = &"Idle"
+
+[node name="CollisionShape3D" parent="." index="0"]
+position = Vector3(0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_polj")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+position = Vector3(0, -0.003, 0)
+scale = Vector3(1.76, 1.76, 1.76)
