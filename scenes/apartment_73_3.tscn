@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/ilfa.tscn" id="11_ilfa"]
 [ext_resource type="PackedScene" path="res://scenes/kitchen_furnished.tscn" id="12_kitchen"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
+[ext_resource type="PackedScene" path="res://scenes/sanitary_furnished.tscn" id="14_sanitary"]
 
 [sub_resource type="Environment" id="Environment_apartment"]
 background_mode = 1
@@ -28,6 +29,8 @@ script = ExtResource("2_collision")
 transform = Transform3D(1, 0, 0, 0, 0.9999999, -0.00045531418, 0, 0.00045531418, 0.9999999, 0, 0, 0)
 
 [node name="Kitchen" parent="." instance=ExtResource("12_kitchen")]
+
+[node name="SanitaryRooms" parent="." instance=ExtResource("14_sanitary")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_apartment")

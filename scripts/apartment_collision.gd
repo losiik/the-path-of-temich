@@ -5,9 +5,6 @@ const SOLID_MESHES := [
 	"Плита балкона",
 	"Стены с оконными и дверными проёмами",
 	"Балкон · боковой простенок",
-	"Ванна",
-	"Ванная · тумба",
-	"Унитаз · чаша",
 ]
 
 
@@ -15,10 +12,21 @@ func _ready() -> void:
 	for child in $Model.find_children("*", "MeshInstance3D", true, false):
 		var part := child as MeshInstance3D
 		var part_name := String(part.name)
-		if part_name.begins_with("Кухня · ") or part_name == "Пол · Кухня":
+		if _is_replaced(part_name):
 			part.hide()
 		elif _is_solid(part_name):
 			part.create_trimesh_collision()
+
+
+func _is_replaced(part_name: String) -> bool:
+	return (
+		part_name in ["Пол · Кухня", "Пол · Ванная", "Пол · Туалет", "Ванна"]
+		or part_name.begins_with("Кухня · ")
+		or part_name.begins_with("Ванна · ")
+		or part_name.begins_with("Ванная · ")
+		or part_name.begins_with("Туалет · ")
+		or part_name.begins_with("Унитаз · ")
+	)
 
 
 func _is_solid(part_name: String) -> bool:
