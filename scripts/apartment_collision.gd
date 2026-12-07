@@ -20,7 +20,13 @@ func _ready() -> void:
 
 func _is_replaced(part_name: String) -> bool:
 	return (
-		part_name in ["Пол · Кухня", "Пол · Ванная", "Пол · Туалет", "Ванна"]
+		part_name in [
+			"Пол · Кухня",
+			"Пол · Ванная",
+			"Пол · Туалет",
+			"Пол · Комната 17,8 м²",
+			"Ванна",
+		]
 		or part_name.begins_with("Кухня · ")
 		or part_name.begins_with("Ванна · ")
 		or part_name.begins_with("Ванная · ")
