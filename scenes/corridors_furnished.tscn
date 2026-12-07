@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/corridors_furnished.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/corridors.gd" id="2_corridors"]
+
+[sub_resource type="BoxShape3D" id="SlidingWardrobe"]
+size = Vector3(0.44, 2.59, 2.42)
+
+[sub_resource type="BoxShape3D" id="EntryCommode"]
+size = Vector3(0.46, 0.81, 0.35)
+
+[sub_resource type="BoxShape3D" id="ShoeBench"]
+size = Vector3(1.42, 0.49, 0.35)
+
+[sub_resource type="BoxShape3D" id="EntranceDoor"]
+size = Vector3(0.07, 2.03, 0.97)
+
+[node name="Corridors" type="Node3D"]
+process_priority = 10
+script = ExtResource("2_corridors")
+mirror_mesh_name = "EntryMirror"
+mirror_material_name = "Entry silvered mirror"
+mirror_normal = Vector3(0, 0, 1)
+
+[node name="FurnishedModel" parent="." instance=ExtResource("1_model")]
+
+[node name="FurnitureCollision" type="StaticBody3D" parent="."]
+
+[node name="SlidingWardrobe" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-1.62, 1.3, -0.78)
+shape = SubResource("SlidingWardrobe")
+
+[node name="EntryCommode" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-1.676, 0.405, 0.757)
+shape = SubResource("EntryCommode")
+
+[node name="ShoeBench" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-2.27, 0.25, 2.36)
+shape = SubResource("ShoeBench")
+
+[node name="EntranceDoor" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-3.17, 1.04, 1.69)
+shape = SubResource("EntranceDoor")
+
+[node name="CeilingLights" type="Node3D" parent="."]
+
+[node name="ReflectionViewport" type="SubViewport" parent="."]
+disable_2d = true
+use_hdr_2d = true
+size = Vector2i(128, 384)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="ReflectionViewport"]
+current = true
+cull_mask = 693

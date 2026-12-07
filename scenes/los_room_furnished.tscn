@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/los_room_furnished.glb" id="1_rooms"]
+[ext_resource type="Script" path="res://scripts/los_room_lighting.gd" id="2_lighting"]
+[ext_resource type="Script" path="res://scripts/sanitary_door.gd" id="3_door"]
+
+[sub_resource type="BoxShape3D" id="BedFrame"]
+size = Vector3(2.07, 0.55, 0.94)
+
+[sub_resource type="BoxShape3D" id="Headboard"]
+size = Vector3(0.078, 0.86, 0.94)
+
+[sub_resource type="BoxShape3D" id="Footboard"]
+size = Vector3(0.078, 0.70, 0.94)
+
+[sub_resource type="BoxShape3D" id="Cabinet"]
+size = Vector3(0.473, 0.875, 1.618)
+
+[sub_resource type="BoxShape3D" id="Desk"]
+size = Vector3(2.91, 0.061, 0.745)
+
+[sub_resource type="BoxShape3D" id="DeskDrawers"]
+size = Vector3(0.47, 0.755, 0.65)
+
+[sub_resource type="BoxShape3D" id="Chair"]
+size = Vector3(0.61, 1.265, 0.68)
+
+[sub_resource type="BoxShape3D" id="PrinterTable"]
+size = Vector3(0.502, 0.79, 0.59)
+
+[sub_resource type="BoxShape3D" id="Printer"]
+size = Vector3(0.405, 0.81, 0.422)
+
+[sub_resource type="BoxShape3D" id="DoorLeaf"]
+size = Vector3(0.917, 2.034, 0.053)
+
+[sub_resource type="BoxShape3D" id="WindowWall"]
+size = Vector3(3.06, 2.7, 0.132)
+
+[node name="LosRoom" type="Node3D"]
+script = ExtResource("2_lighting")
+
+[node name="FurnishedModel" parent="." instance=ExtResource("1_rooms")]
+
+[node name="FurnitureCollision" type="StaticBody3D" parent="."]
+
+[node name="Bed" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(4.0013, 0.275, 1.1634)
+shape = SubResource("BedFrame")
+
+[node name="Headboard" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(3.0043, 0.43, 1.1634)
+shape = SubResource("Headboard")
+
+[node name="Footboard" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(4.9983, 0.35, 1.1634)
+shape = SubResource("Footboard")
+
+[node name="Dresser" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(2.291, 0.4375, -0.5346)
+shape = SubResource("Cabinet")
+
+[node name="Desk" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(3.5713, 0.775, -2.5756)
+shape = SubResource("Desk")
+
+[node name="DeskDrawers" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(4.5923, 0.3775, -2.5756)
+shape = SubResource("DeskDrawers")
+
+[node name="Chair" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(3.5713, 0.6325, -1.705)
+shape = SubResource("Chair")
+
+[node name="PrinterTable" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(4.8093, 0.395, -0.0896)
+shape = SubResource("PrinterTable")
+
+[node name="Printer" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(4.8033, 1.195, -0.0896)
+shape = SubResource("Printer")
+
+[node name="WindowWall" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(3.5713, 1.35, -3.061)
+shape = SubResource("WindowWall")
+
+[node name="Door" type="AnimatableBody3D" parent="."]
+sync_to_physics = false
+script = ExtResource("3_door")
+open_angle_degrees = 24.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door"]
+position = Vector3(0.4585, 1.045, 0)
+shape = SubResource("DoorLeaf")
+
+[node name="Chandelier" type="Node3D" parent="."]
+
+[node name="Bulb1" type="OmniLight3D" parent="Chandelier"]
+position = Vector3(3.84973, 2.435, -0.85327)
+light_color = Color(1, 0.91, 0.82, 1)
+light_energy = 0.49
+light_specular = 0.21
+light_cull_mask = 32
+omni_range = 4.65
+omni_attenuation = 1.16
+
+[node name="Bulb2" type="OmniLight3D" parent="Chandelier"]
+position = Vector3(3.66664, 2.435, -1.06906)
+light_color = Color(1, 0.91, 0.82, 1)
+light_energy = 0.49
+light_specular = 0.21
+shadow_enabled = true
+light_size = 0.075
+shadow_bias = 0.045
+light_cull_mask = 32
+omni_range = 4.65
+omni_attenuation = 1.16
+
+[node name="Bulb3" type="OmniLight3D" parent="Chandelier"]
+position = Vector3(3.38821, 2.435, -1.01839)
+light_color = Color(1, 0.91, 0.82, 1)
+light_energy = 0.49
+light_specular = 0.21
+light_cull_mask = 32
+omni_range = 4.65
+omni_attenuation = 1.16
+
+[node name="Bulb4" type="OmniLight3D" parent="Chandelier"]
+position = Vector3(3.29288, 2.435, -0.75193)
+light_color = Color(1, 0.91, 0.82, 1)
+light_energy = 0.49
+light_specular = 0.21
+light_cull_mask = 32
+omni_range = 4.65
+omni_attenuation = 1.16
+
+[node name="Bulb5" type="OmniLight3D" parent="Chandelier"]
+position = Vector3(3.47597, 2.435, -0.53614)
+light_color = Color(1, 0.91, 0.82, 1)
+light_energy = 0.49
+light_specular = 0.21
+shadow_enabled = true
+light_size = 0.075
+shadow_bias = 0.045
+light_cull_mask = 32
+omni_range = 4.65
+omni_attenuation = 1.16
+
+[node name="Bulb6" type="OmniLight3D" parent="Chandelier"]
+position = Vector3(3.7544, 2.435, -0.58681)
+light_color = Color(1, 0.91, 0.82, 1)
+light_energy = 0.49
+light_specular = 0.21
+light_cull_mask = 32
+omni_range = 4.65
+omni_attenuation = 1.16
+
+[node name="WindowFill" type="OmniLight3D" parent="."]
+position = Vector3(3.5713, 1.64, -2.94)
+light_color = Color(0.55, 0.69, 1, 1)
+light_energy = 0.17
+light_specular = 0.18
+light_cull_mask = 32
+omni_range = 2.75
+omni_attenuation = 1.28

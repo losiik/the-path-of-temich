@@ -1,11 +1,12 @@
 extends Node3D
 
 const MIRROR_SHADER := preload("res://scenes/sanitary_mirror.gdshader")
-const MIRROR_MATERIAL := "Silvered mirror"
-const NORMAL := Vector3.LEFT
-const CAMERA_RIGHT := Vector3.FORWARD
 const REFLECTION_HEIGHT := 384
 const MIRROR_RANGE := 6.0
+
+@export var mirror_mesh_name := "Wardrobe"
+@export var mirror_material_name := "Silvered mirror"
+@export var mirror_normal := Vector3.LEFT
 
 @onready var reflection_view: SubViewport = $ReflectionViewport
 @onready var reflection_camera: Camera3D = $ReflectionViewport/Camera3D
@@ -13,37 +14,51 @@ const MIRROR_RANGE := 6.0
 var mirror_center: Vector3
 var mirror_size: Vector2
 var mirror_corners: PackedVector3Array
+var _normal: Vector3
+var _camera_right: Vector3
 
 
 func _ready() -> void:
-	var wardrobe := $FurnishedModel.find_child("Wardrobe", true, false) as MeshInstance3D
+	var wardrobe := $FurnishedModel.find_child(mirror_mesh_name, true, false) as MeshInstance3D
 	var surface := _mirror_surface(wardrobe)
 	if surface < 0:
-		push_error("The living-room wardrobe has no silvered mirror surface.")
+		push_error("No silvered mirror surface on " + mirror_mesh_name)
 		set_process(false)
 		return
 
+	_normal = mirror_normal.normalized()
+	var basis := Basis.looking_at(_normal)
+	_camera_right = basis.x
+	var horizontal := -_camera_right
 	var vertices: PackedVector3Array = wardrobe.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
-	var bounds := AABB(wardrobe.to_global(vertices[0]), Vector3.ZERO)
+	var minimum := Vector2(INF, INF)
+	var maximum := Vector2(-INF, -INF)
+	var plane_depth := -INF
 	for vertex in vertices:
-		bounds = bounds.expand(wardrobe.to_global(vertex))
-	mirror_center = bounds.get_center()
-	mirror_center.x = bounds.position.x
-	mirror_size = Vector2(bounds.size.z, bounds.size.y)
+		var point := wardrobe.to_global(vertex)
+		var projected := Vector2(point.dot(horizontal), point.y)
+		minimum = minimum.min(projected)
+		maximum = maximum.max(projected)
+		plane_depth = maxf(plane_depth, point.dot(_normal))
+	var center := (minimum + maximum) * 0.5
+	mirror_center = horizontal * center.x + Vector3.UP * center.y + _normal * plane_depth
+	mirror_size = maximum - minimum
+	var width := horizontal * (mirror_size.x * 0.5)
+	var height := Vector3.UP * (mirror_size.y * 0.5)
 	mirror_corners = PackedVector3Array([
-		Vector3(mirror_center.x, bounds.position.y, bounds.position.z),
-		Vector3(mirror_center.x, bounds.position.y, bounds.end.z),
-		Vector3(mirror_center.x, bounds.end.y, bounds.position.z),
-		Vector3(mirror_center.x, bounds.end.y, bounds.end.z),
+		mirror_center - width - height,
+		mirror_center + width - height,
+		mirror_center - width + height,
+		mirror_center + width + height,
 	])
 
 	reflection_view.size = Vector2i(roundi(REFLECTION_HEIGHT * mirror_size.aspect()), REFLECTION_HEIGHT)
-	reflection_camera.global_basis = Basis.looking_at(NORMAL)
+	reflection_camera.global_basis = basis
 	var material := ShaderMaterial.new()
 	material.shader = MIRROR_SHADER
 	material.set_shader_parameter("reflection_view", reflection_view.get_texture())
-	material.set_shader_parameter("mirror_horizontal", -CAMERA_RIGHT)
-	material.set_shader_parameter("mirror_center", Vector2(mirror_center.z, mirror_center.y))
+	material.set_shader_parameter("mirror_horizontal", horizontal)
+	material.set_shader_parameter("mirror_center", center)
 	material.set_shader_parameter("mirror_size", mirror_size)
 	wardrobe.set_surface_override_material(surface, material)
 
@@ -52,7 +67,7 @@ func _mirror_surface(wardrobe: MeshInstance3D) -> int:
 	if wardrobe != null:
 		for surface in wardrobe.mesh.get_surface_count():
 			var material := wardrobe.mesh.surface_get_material(surface)
-			if material != null and material.resource_name == MIRROR_MATERIAL:
+			if material != null and material.resource_name == mirror_material_name:
 				return surface
 	return -1
 
@@ -64,7 +79,7 @@ func _process(_delta: float) -> void:
 		return
 
 	var eye := viewer.get_camera_transform().origin
-	var distance := (eye - mirror_center).dot(NORMAL)
+	var distance := (eye - mirror_center).dot(_normal)
 	if (
 		distance < 0.035
 		or eye.distance_squared_to(mirror_center) > MIRROR_RANGE * MIRROR_RANGE
@@ -76,8 +91,8 @@ func _process(_delta: float) -> void:
 	# Clip the wardrobe itself and project only the room in front of the mirror.
 	var near_clip := distance + 0.008
 	var scale_to_near := near_clip / distance
-	var offset := Vector2((mirror_center - eye).dot(CAMERA_RIGHT), mirror_center.y - eye.y)
-	reflection_camera.global_position = eye - NORMAL * (2.0 * distance)
+	var offset := Vector2((mirror_center - eye).dot(_camera_right), mirror_center.y - eye.y)
+	reflection_camera.global_position = eye - _normal * (2.0 * distance)
 	reflection_camera.set_frustum(mirror_size.y * scale_to_near, offset * scale_to_near, near_clip, near_clip + 5.0)
 	reflection_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 

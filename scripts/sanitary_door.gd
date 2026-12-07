@@ -1,12 +1,12 @@
 extends AnimatableBody3D
 
 const SWING_SPEED := 3.8
+const INTERACTION_GROUP := &"apartment_door"
 
 @export var open_angle_degrees := 0.0
 @onready var leaf_collision: CollisionShape3D = $CollisionShape3D
 
 var doorway_center: Vector3
-var mounted := false
 var _closed_angle: float
 var _target_angle: float
 var _open := false
@@ -28,7 +28,7 @@ func mount_leaf(leaf: MeshInstance3D) -> void:
 	doorway_center = to_global(leaf_collision.position)
 	_closed_angle = rotation.y
 	_target_angle = _closed_angle
-	mounted = true
+	add_to_group(INTERACTION_GROUP)
 
 
 func toggle() -> void:

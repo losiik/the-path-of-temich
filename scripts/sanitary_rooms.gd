@@ -8,10 +8,8 @@ const DOORWAY_LIGHT_LAYER := 16
 const WORLD_LAYER := 1
 const REFLECTION_HEIGHT := 512
 const MIRROR_RANGE := 3.2
-const DOOR_REACH := 1.2
 
 @onready var model: Node3D = $FurnishedModel
-@onready var player := get_node_or_null("../Player") as CharacterBody3D
 @onready var doors: Array[SanitaryDoor] = [$BathroomDoor, $ToiletDoor]
 @onready var reflection_view: SubViewport = $ReflectionViewport
 @onready var reflection_camera: Camera3D = $ReflectionViewport/Camera3D
@@ -69,26 +67,6 @@ func _ready() -> void:
 		door.layers = MIRROR_LAYER
 		door.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		door.material_override = material
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if player == null or not event.is_action_pressed(&"interact"):
-		return
-
-	var closest: SanitaryDoor
-	var best_distance := DOOR_REACH * DOOR_REACH
-	for door in doors:
-		if not door.mounted:
-			continue
-		var offset := door.doorway_center - player.global_position
-		var distance := Vector2(offset.x, offset.z).length_squared()
-		if distance < best_distance:
-			best_distance = distance
-			closest = door
-
-	if closest != null:
-		closest.toggle()
-		get_viewport().set_input_as_handled()
 
 
 func _process(_delta: float) -> void:
