@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/sanitary_furnished.glb" id="1_rooms"]
+[ext_resource type="Script" path="res://scripts/sanitary_rooms.gd" id="2_rooms"]
+[ext_resource type="Script" path="res://scripts/sanitary_door.gd" id="3_door"]
+
+[sub_resource type="BoxShape3D" id="Bathtub"]
+size = Vector3(0.77, 0.55, 1.64)
+
+[sub_resource type="BoxShape3D" id="Vanity"]
+size = Vector3(0.84, 0.89, 0.475)
+
+[sub_resource type="BoxShape3D" id="WashingMachine"]
+size = Vector3(0.6, 0.865, 0.535)
+
+[sub_resource type="BoxShape3D" id="MirrorCabinet"]
+size = Vector3(0.78, 0.766, 0.15)
+
+[sub_resource type="BoxShape3D" id="ToiletBowl"]
+size = Vector3(0.49, 0.45, 0.36)
+
+[sub_resource type="BoxShape3D" id="Cistern"]
+size = Vector3(0.18, 0.71, 0.36)
+
+[sub_resource type="BoxShape3D" id="BathroomDoor"]
+size = Vector3(0.9028, 2.013, 0.054)
+
+[sub_resource type="BoxShape3D" id="ToiletDoor"]
+size = Vector3(0.5494, 2.013, 0.054)
+
+[node name="SanitaryRooms" type="Node3D"]
+process_priority = 10
+script = ExtResource("2_rooms")
+
+[node name="FurnishedModel" parent="." instance=ExtResource("1_rooms")]
+
+[node name="FurnitureCollision" type="StaticBody3D" parent="."]
+
+[node name="Bathtub" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-4.46, 0.277, -0.165)
+shape = SubResource("Bathtub")
+
+[node name="Vanity" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-3.641, 0.444, -0.775)
+shape = SubResource("Vanity")
+
+[node name="WashingMachine" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-3.571, 0.434, 0.396)
+shape = SubResource("WashingMachine")
+
+[node name="MirrorCabinet" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-3.641, 1.554, -0.929)
+shape = SubResource("MirrorCabinet")
+
+[node name="ToiletBowl" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-3.99, 0.23, -1.451)
+shape = SubResource("ToiletBowl")
+
+[node name="Cistern" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-4.343, 0.355, -1.451)
+shape = SubResource("Cistern")
+
+[node name="BathroomDoor" type="AnimatableBody3D" parent="."]
+sync_to_physics = false
+script = ExtResource("3_door")
+open_angle_degrees = 9.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BathroomDoor"]
+position = Vector3(0.4514, 1.0475, 0)
+shape = SubResource("BathroomDoor")
+
+[node name="ToiletDoor" type="AnimatableBody3D" parent="."]
+sync_to_physics = false
+script = ExtResource("3_door")
+open_angle_degrees = -8.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToiletDoor"]
+position = Vector3(0.2747, 1.0475, 0)
+shape = SubResource("ToiletDoor")
+
+[node name="DoorwayLight" type="OmniLight3D" parent="."]
+position = Vector3(-1.88, 1.52, -0.84)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 0.68
+light_specular = 0.15
+light_cull_mask = 16
+omni_range = 2.55
+omni_attenuation = 0.8
+
+[node name="BathroomLight" type="OmniLight3D" parent="."]
+position = Vector3(-3.65, 2.42, -0.15)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 0.95
+light_specular = 0.32
+light_cull_mask = 5
+shadow_enabled = true
+omni_range = 2.85
+omni_attenuation = 0.95
+
+[node name="ToiletLight" type="OmniLight3D" parent="."]
+position = Vector3(-3.45, 2.43, -1.445)
+light_color = Color(1, 0.89, 0.74, 1)
+light_energy = 0.76
+light_specular = 0.25
+light_cull_mask = 5
+shadow_enabled = true
+omni_range = 2.8
+omni_attenuation = 1.15
+
+[node name="ReflectionViewport" type="SubViewport" parent="."]
+disable_2d = true
+use_hdr_2d = true
+size = Vector2i(520, 512)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="ReflectionViewport"]
+rotation = Vector3(0, 3.1415927, 0)
+keep_aspect = 1
+current = true
