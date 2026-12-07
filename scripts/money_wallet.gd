@@ -4,7 +4,8 @@ const Save := preload("res://scripts/game_save.gd")
 const COLLECTED_SECTION := Save.COLLECTED
 
 @export_range(1, 1000000) var goal: int = 1000
-var save_path := Save.PATH
+@export var chapter_id: StringName
+var save_path := ""
 
 @onready var balance_label: Label = %Balance
 @onready var progress: ProgressBar = %Progress
@@ -29,6 +30,8 @@ func save_checkpoint(checkpoint: Dictionary) -> Error:
 
 
 func _ready() -> void:
+	if save_path.is_empty():
+		save_path = Save.path_for(chapter_id if chapter_id != &"" else GameSession.active_chapter)
 	_load_wallet()
 	for pickup in $Pickups.get_children():
 		if _ledger.has_section_key(COLLECTED_SECTION, String(pickup.name)):

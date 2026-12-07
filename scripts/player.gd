@@ -24,6 +24,8 @@ const CAMERA_PITCH_MAX := -0.08
 const JUMP_TAKEOFF := 0.30
 const JUMP_LANDING := 0.80
 
+@export_range(0.1, 10.0, 0.05) var jump_speed := JUMP_SPEED
+
 @onready var visual: Node3D = $Visual
 @onready var animations: AnimationPlayer = $Visual/Model/AnimationPlayer
 @onready var camera_yaw: Node3D = $CameraYaw
@@ -75,9 +77,9 @@ func _physics_process(delta: float) -> void:
 	if jump_pending and animations.current_animation_position >= JUMP_TAKEOFF:
 		jump_pending = false
 		if is_on_floor():
-			velocity.y = JUMP_SPEED
+			velocity.y = jump_speed
 			# Fit the airborne frames to the existing physical jump.
-			var flight_time := 2.0 * JUMP_SPEED / GRAVITY + delta
+			var flight_time := 2.0 * jump_speed / GRAVITY + delta
 			animations.speed_scale = (JUMP_LANDING - JUMP_TAKEOFF) / flight_time
 
 	var input := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_backward")

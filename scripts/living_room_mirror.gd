@@ -1,12 +1,12 @@
 extends Node3D
 
 const MIRROR_SHADER := preload("res://scenes/sanitary_mirror.gdshader")
-const REFLECTION_HEIGHT := 384
-const MIRROR_RANGE := 6.0
-
 @export var mirror_mesh_name := "Wardrobe"
 @export var mirror_material_name := "Silvered mirror"
 @export var mirror_normal := Vector3.LEFT
+@export var reflection_height := 384
+@export var mirror_range := 6.0
+@export var reflection_depth := 5.0
 
 @onready var reflection_view: SubViewport = $ReflectionViewport
 @onready var reflection_camera: Camera3D = $ReflectionViewport/Camera3D
@@ -52,7 +52,7 @@ func _ready() -> void:
 		mirror_center + width + height,
 	])
 
-	reflection_view.size = Vector2i(roundi(REFLECTION_HEIGHT * mirror_size.aspect()), REFLECTION_HEIGHT)
+	reflection_view.size = Vector2i(roundi(reflection_height * mirror_size.aspect()), reflection_height)
 	reflection_camera.global_basis = basis
 	var material := ShaderMaterial.new()
 	material.shader = MIRROR_SHADER
@@ -82,18 +82,18 @@ func _process(_delta: float) -> void:
 	var distance := (eye - mirror_center).dot(_normal)
 	if (
 		distance < 0.035
-		or eye.distance_squared_to(mirror_center) > MIRROR_RANGE * MIRROR_RANGE
+		or eye.distance_squared_to(mirror_center) > mirror_range * mirror_range
 		or not _mirror_in_view(viewer)
 	):
 		reflection_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		return
 
-	# Clip the wardrobe itself and project only the room in front of the mirror.
+	# Clip the mirror and trace the reflected view into the room.
 	var near_clip := distance + 0.008
 	var scale_to_near := near_clip / distance
 	var offset := Vector2((mirror_center - eye).dot(_camera_right), mirror_center.y - eye.y)
 	reflection_camera.global_position = eye - _normal * (2.0 * distance)
-	reflection_camera.set_frustum(mirror_size.y * scale_to_near, offset * scale_to_near, near_clip, near_clip + 5.0)
+	reflection_camera.set_frustum(mirror_size.y * scale_to_near, offset * scale_to_near, near_clip, near_clip + reflection_depth)
 	reflection_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shpilka.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/shpilka_furnished.glb" id="2_club"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Script" path="res://scripts/casino_overlay.gd" id="5_casino"]
+[ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="6_theme"]
+
+[sub_resource type="Environment" id="ClubEnvironment"]
+background_mode = 1
+background_color = Color(0.026, 0.010, 0.019, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.70, 0.34, 0.39, 1)
+ambient_light_energy = 0.31
+reflected_light_source = 2
+tonemap_mode = 4
+ssr_enabled = true
+ssr_max_steps = 32
+glow_enabled = true
+glow_intensity = 0.54
+glow_strength = 0.72
+glow_bloom = 0.10
+
+[sub_resource type="StyleBoxFlat" id="HintPanel"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
+bg_color = Color(0.082, 0.041, 0.061, 0.93)
+border_color = Color(0.89, 0.55, 0.41, 0.73)
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[node name="Shpilka" type="Node3D"]
+script = ExtResource("1_script")
+process_priority = 10
+mirror_mesh_name = "StageMirror"
+mirror_material_name = "Shpilka stage silver"
+mirror_normal = Vector3(1, 0, 0)
+reflection_height = 420
+mirror_range = 11.0
+reflection_depth = 11.5
+
+[node name="FurnishedModel" parent="." instance=ExtResource("2_club")]
+
+[node name="ClubCollision" type="StaticBody3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("ClubEnvironment")
+
+[node name="ClubLights" type="Node3D" parent="."]
+
+[node name="ReflectionViewport" type="SubViewport" parent="."]
+disable_2d = true
+size = Vector2i(640, 420)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="ReflectionViewport"]
+current = true
+cull_mask = 1046527
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector3(-0.70, 0.02, 3.49)
+jump_speed = 4.05
+
+[node name="Interaction" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Hint" type="CenterContainer" parent="Interaction"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -115.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("6_theme")
+
+[node name="Panel" type="PanelContainer" parent="Interaction/Hint"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HintPanel")
+
+[node name="Label" type="Label" parent="Interaction/Hint/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+text = "E   Казино друзей"
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+
+[node name="CasinoOverlay" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 30
+visible = false
+script = ExtResource("5_casino")

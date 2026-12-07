@@ -33,6 +33,7 @@ corner_radius_bottom_left = 4
 
 [node name="Money" type="Node3D"]
 script = ExtResource("1_wallet")
+chapter_id = &"los_apartment"
 
 [node name="Pickups" type="Node3D" parent="."]
 

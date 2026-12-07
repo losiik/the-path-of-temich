@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu_kitchen.png" id="2_background"]
 [ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_picker.tscn" id="4_chapters"]
 
 [sub_resource type="Gradient" id="ScrimGradient"]
 offsets = PackedFloat32Array(0, 0.27, 0.52, 1)
@@ -57,9 +58,9 @@ anchor_left = 0.08
 anchor_top = 0.5
 anchor_right = 0.08
 anchor_bottom = 0.5
-offset_top = -220.0
+offset_top = -260.0
 offset_right = 350.0
-offset_bottom = 220.0
+offset_bottom = 260.0
 mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
@@ -93,6 +94,14 @@ mouse_default_cursor_shape = 2
 text = "Продолжить"
 alignment = 0
 
+[node name="ChaptersButton" type="Button" parent="MenuLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Выбор главы"
+alignment = 0
+
 [node name="QuitButton" type="Button" parent="MenuLayout"]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
@@ -107,6 +116,10 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.79, 0.60, 1)
 theme_override_font_sizes/font_size = 18
 
+[node name="ChapterPicker" parent="." instance=ExtResource("4_chapters")]
+visible = false
+layout_mode = 1
+
 [node name="ConfirmRestart" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
 initial_position = 2
@@ -117,4 +130,5 @@ dialog_text = "Сохранённый прогресс будет заменён
 
 [connection signal="pressed" from="MenuLayout/StartButton" to="." method="_start_pressed"]
 [connection signal="pressed" from="MenuLayout/ContinueButton" to="." method="_continue_pressed"]
+[connection signal="pressed" from="MenuLayout/ChaptersButton" to="." method="_chapters_pressed"]
 [connection signal="pressed" from="MenuLayout/QuitButton" to="." method="_quit_pressed"]
