@@ -1,37 +1,40 @@
 extends Node
 
+const Chapters := preload("res://scripts/chapter_catalog.gd")
 const MAIN_MENU := "res://scenes/main_menu.tscn"
-const APARTMENT := "res://scenes/apartment_73_3.tscn"
 
-var apartment_scene: PackedScene
-var _parked_apartment: Node
-
-
-func has_parked_game() -> bool:
-	return is_instance_valid(_parked_apartment)
+var active_chapter: StringName = Chapters.FIRST_CHAPTER
+var _parked_scene: Node
+var _parked_chapter: StringName
 
 
-func open_apartment(restart: bool) -> Error:
+func has_parked_chapter(chapter: StringName) -> bool:
+	return is_instance_valid(_parked_scene) and _parked_chapter == chapter
+
+
+func open_chapter(chapter: StringName, scene: PackedScene, restart: bool) -> Error:
 	var tree := get_tree()
-	if not restart and has_parked_game():
+	if not restart and has_parked_chapter(chapter):
 		var menu := tree.current_scene
 		menu.queue_free()
 		tree.current_scene = null
 		tree.root.remove_child(menu)
-		tree.root.add_child(_parked_apartment)
-		tree.current_scene = _parked_apartment
-		_parked_apartment.get_node("PauseMenu").resume_game()
-		_parked_apartment = null
+		active_chapter = chapter
+		tree.root.add_child(_parked_scene)
+		tree.current_scene = _parked_scene
+		_parked_scene.get_node("PauseMenu").resume_game()
+		_parked_scene = null
 		return OK
-	if apartment_scene == null:
+	if scene == null:
 		return ERR_CANT_OPEN
-	if has_parked_game():
-		_parked_apartment.free()
-		_parked_apartment = null
-	return tree.change_scene_to_packed(apartment_scene)
+	var result := tree.change_scene_to_packed(scene)
+	if result == OK:
+		active_chapter = chapter
+		_free_parked_scene()
+	return result
 
 
-func park_apartment(apartment: Node) -> Error:
+func park_chapter(level: Node) -> Error:
 	var menu_scene := load(MAIN_MENU) as PackedScene
 	if menu_scene == null:
 		return ERR_CANT_OPEN
@@ -41,14 +44,20 @@ func park_apartment(apartment: Node) -> Error:
 
 	var tree := get_tree()
 	tree.current_scene = null
-	tree.root.remove_child(apartment)
-	_parked_apartment = apartment
+	tree.root.remove_child(level)
+	_parked_scene = level
+	_parked_chapter = active_chapter
 	tree.root.add_child(menu)
 	tree.current_scene = menu
 	tree.paused = false
 	return OK
 
 
+func _free_parked_scene() -> void:
+	if is_instance_valid(_parked_scene):
+		_parked_scene.free()
+		_parked_scene = null
+
+
 func _exit_tree() -> void:
-	if has_parked_game():
-		_parked_apartment.free()
+	_free_parked_scene()

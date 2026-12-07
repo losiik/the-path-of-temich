@@ -1,19 +1,22 @@
 extends CanvasLayer
 
 @onready var _player := $"../Player"
-@onready var _wallet := $"../Money"
+@onready var _wallet := get_node_or_null("../Money")
 @onready var _overlay: Control = $Overlay
 @onready var _resume_button: Button = %ResumeButton
 @onready var _status: Label = %Status
 
+var input_blocked := false
+
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
-	_player.restore_checkpoint(_wallet.load_checkpoint())
+	if _wallet != null:
+		_player.restore_checkpoint(_wallet.load_checkpoint())
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel"):
+	if not input_blocked and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if _overlay.visible:
 			resume_game()
@@ -23,7 +26,8 @@ func _input(event: InputEvent) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
-		_wallet.save_checkpoint(_player.make_checkpoint())
+		if _wallet != null:
+			_wallet.save_checkpoint(_player.make_checkpoint())
 		get_tree().quit()
 
 
@@ -43,10 +47,10 @@ func resume_game() -> void:
 
 
 func _main_menu_pressed() -> void:
-	if _wallet.save_checkpoint(_player.make_checkpoint()) != OK:
+	if _wallet != null and _wallet.save_checkpoint(_player.make_checkpoint()) != OK:
 		_show_error("Не удалось сохранить игру.")
 		return
-	if GameSession.park_apartment(get_parent()) != OK:
+	if GameSession.park_chapter(get_parent()) != OK:
 		_show_error("Не удалось открыть главное меню.")
 
 
