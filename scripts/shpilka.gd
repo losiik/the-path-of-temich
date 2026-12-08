@@ -2,6 +2,7 @@ extends "res://scripts/living_room_mirror.gd"
 
 const MIRROR_LAYER := 2048
 const INTERACTION_REACH := 1.10
+const DANCER_MODEL := "res://assets/shpilka_dancer_nora.glb"
 
 @onready var _player: CharacterBody3D = $Player
 @onready var _collision: StaticBody3D = $ClubCollision
@@ -20,6 +21,30 @@ func _ready() -> void:
 	_build_lights()
 	_casino.closed.connect(_casino_closed)
 	super._ready()
+	_start_stage_dance()
+
+
+func _start_stage_dance() -> void:
+	var model: Node
+	if ResourceLoader.exists(DANCER_MODEL, "PackedScene"):
+		var packed := load(DANCER_MODEL) as PackedScene
+		if packed != null:
+			model = packed.instantiate()
+	elif FileAccess.file_exists(DANCER_MODEL):
+		# A direct project launch can precede the editor's first import.
+		var document := GLTFDocument.new()
+		var state := GLTFState.new()
+		if document.append_from_file(DANCER_MODEL, state) == OK:
+			model = document.generate_scene(state)
+	if model == null:
+		push_warning("Could not load Nora in Shpilka.")
+		return
+	model.name = "Нора"
+	$StageDancer.add_child(model)
+	var dance := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if dance != null and dance.has_animation(&"StageDance"):
+		dance.get_animation(&"StageDance").loop_mode = Animation.LOOP_LINEAR
+		dance.play(&"StageDance")
 
 
 func _process(delta: float) -> void:
