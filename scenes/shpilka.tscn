@@ -47,6 +47,8 @@ reflection_depth = 11.5
 
 [node name="FurnishedModel" parent="." instance=ExtResource("2_club")]
 
+[node name="StageDancer" type="Node3D" parent="."]
+
 [node name="ClubCollision" type="StaticBody3D" parent="."]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
