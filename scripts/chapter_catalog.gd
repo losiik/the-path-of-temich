@@ -2,6 +2,7 @@ extends RefCounted
 
 const LOS_APARTMENT := &"los_apartment"
 const SHPILKA := &"shpilka"
+const NIGHT_GARDEN := &"night_garden"
 const FIRST_CHAPTER := LOS_APARTMENT
 
 const CHAPTERS := {
@@ -15,4 +16,14 @@ const CHAPTERS := {
 		"cover_path": "res://assets/ui/chapter_shpilka.png",
 		"scene_path": "res://scenes/shpilka.tscn",
 	},
+	NIGHT_GARDEN: {
+		"title": "Ночной двор",
+		"cover_path": "res://assets/ui/chapter_night_garden.png",
+		"scene_path": "res://scenes/minigames/night_garden_fight.tscn",
+		"standalone": true,
+	},
 }
+
+
+static func uses_story_save(chapter: StringName) -> bool:
+	return CHAPTERS.has(chapter) and not CHAPTERS[chapter].get("standalone", false)
