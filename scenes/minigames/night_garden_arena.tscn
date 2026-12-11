@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/minigames/night_garden.glb" id="1_garden"]
+
+[sub_resource type="Environment" id="Environment_night"]
+background_mode = 1
+background_color = Color(0.028, 0.051, 0.091, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.57, 0.73, 0.89, 1)
+ambient_light_energy = 0.37
+reflected_light_source = 1
+tonemap_mode = 2
+tonemap_exposure = 1.0
+tonemap_white = 4.0
+ssao_enabled = true
+ssao_radius = 1.15
+ssao_intensity = 0.75
+fog_enabled = true
+fog_light_color = Color(0.039, 0.081, 0.112, 1)
+fog_density = 0.011
+fog_height = 0.0
+fog_height_density = 0.07
+
+[sub_resource type="BoxShape3D" id="Shape_lawn"]
+size = Vector3(12, 0.28, 1.4)
+
+[node name="NightGardenArena" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_garden")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_night")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.43, -2.37, 0)
+light_color = Color(0.55, 0.76, 1, 1)
+light_energy = 1.54
+light_specular = 0.28
+light_angular_distance = 1.75
+shadow_enabled = true
+shadow_bias = 0.075
+shadow_normal_bias = 0.6
+directional_shadow_max_distance = 40.0
+
+[node name="FacingFill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.44, -0.57, 0)
+light_color = Color(0.60, 0.78, 0.93, 1)
+light_energy = 0.48
+light_specular = 0.1
+
+[node name="LawnMoonPatch" type="SpotLight3D" parent="."]
+position = Vector3(-2.8, 4.85, 3.8)
+rotation = Vector3(-0.955, -0.713, 0)
+light_color = Color(0.55, 0.76, 1, 1)
+light_energy = 2.65
+light_specular = 0.06
+spot_range = 9.2
+spot_angle = 33.0
+spot_angle_attenuation = 1.18
+spot_attenuation = 0.61
+
+[node name="PorchLantern" type="OmniLight3D" parent="."]
+position = Vector3(-1.36, 2.45, -3.43)
+light_color = Color(1, 0.57, 0.26, 1)
+light_energy = 1.80
+light_specular = 0.16
+omni_range = 4.25
+omni_attenuation = 1.36
+shadow_enabled = true
+shadow_bias = 0.077
+
+[node name="PorchFloorGlow" type="SpotLight3D" parent="."]
+position = Vector3(-0.59, 2.90, -3.36)
+rotation = Vector3(-1.24, 3.141593, 0)
+light_color = Color(1, 0.65, 0.33, 1)
+light_energy = 1.28
+light_specular = 0.14
+spot_range = 4.25
+spot_angle = 37.0
+spot_attenuation = 1.76
+
+[node name="WestWindowSpill" type="OmniLight3D" parent="."]
+position = Vector3(-7.92, 1.74, -3.83)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 0.38
+omni_range = 1.75
+omni_attenuation = 1.36
+
+[node name="EastWindowSpill" type="OmniLight3D" parent="."]
+position = Vector3(-3.12, 1.74, -3.82)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.35
+omni_range = 1.55
+omni_attenuation = 1.38
+
+[node name="FightLane" type="Node3D" parent="."]
+position = Vector3(0, 0, 1.2)
+
+[node name="Floor" type="StaticBody3D" parent="FightLane"]
+position = Vector3(0, -0.14, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="FightLane/Floor"]
+shape = SubResource("Shape_lawn")
+
+[node name="LeftStart" type="Marker3D" parent="FightLane"]
+position = Vector3(-1.65, 0, 0)
+
+[node name="RightStart" type="Marker3D" parent="FightLane"]
+position = Vector3(1.65, 0, 0)
+
+[node name="LeftLimit" type="Marker3D" parent="FightLane"]
+position = Vector3(-4.65, 0, 0)
+
+[node name="RightLimit" type="Marker3D" parent="FightLane"]
+position = Vector3(4.65, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 2.48, 11.6)
+rotation = Vector3(-0.060, 0, 0)
+current = true
+fov = 36.0
+near = 0.12
+far = 65.0
