@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://nbn5xq4d06k4"
+path="res://.godot/imported/yard_type.fnt-7610116c494bb3886887d1f8ce36b3c5.fontdata"
+
+[deps]
+
+source_file="res://assets/minigames/gena_hunt/yard_type.fnt"
+dest_files=["res://.godot/imported/yard_type.fnt-7610116c494bb3886887d1f8ce36b3c5.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

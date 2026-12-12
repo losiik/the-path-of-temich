@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_bot_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+run_min = 0.8
+run_max = 1.4
+feint_duration = 0.28
+pause_duration = 0.32
+turn = 50
+jump = 24
+dive = 11
+pause = 15
+feint_chance = 0.1
+reverse_on_recovery = 0.22

@@ -3,6 +3,7 @@ extends RefCounted
 const LOS_APARTMENT := &"los_apartment"
 const SHPILKA := &"shpilka"
 const NIGHT_GARDEN := &"night_garden"
+const GENA_HUNT := &"gena_hunt"
 const FIRST_CHAPTER := LOS_APARTMENT
 
 const CHAPTERS := {
@@ -17,9 +18,16 @@ const CHAPTERS := {
 		"scene_path": "res://scenes/shpilka.tscn",
 	},
 	NIGHT_GARDEN: {
-		"title": "Ночной двор",
+		"title": "Драка Тёмыча и Кота",
 		"cover_path": "res://assets/ui/chapter_night_garden.png",
 		"scene_path": "res://scenes/minigames/night_garden_fight.tscn",
+		"standalone": true,
+	},
+	GENA_HUNT: {
+		"title": "Перестрелка Гены и Тёмыча",
+		"title_size": 22,
+		"cover_path": "res://assets/ui/chapter_gena_hunt.png",
+		"scene_path": "res://scenes/minigames/gena_hunt.tscn",
 		"standalone": true,
 	},
 }
