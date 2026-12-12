@@ -40,7 +40,7 @@ corner_radius_bottom_left = 12
 corner_radius_bottom_right = 12
 
 [node name="ChapterCard" type="Button"]
-custom_minimum_size = Vector2(345, 257)
+custom_minimum_size = Vector2(369, 250)
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("Normal")
 theme_override_styles/hover = SubResource("Hover")

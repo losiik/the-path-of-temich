@@ -41,10 +41,10 @@ layout_mode = 1
 anchor_left = 0.075
 anchor_right = 0.925
 anchor_bottom = 1.0
-offset_top = 54.0
-offset_bottom = -42.0
+offset_top = 34.0
+offset_bottom = -26.0
 mouse_filter = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 18
 
 [node name="Header" type="HBoxContainer" parent="Layout"]
 layout_mode = 2
@@ -86,6 +86,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/h_separation = 18
 theme_override_constants/v_separation = 18
+alignment = 1
 
 [node name="ChapterStatus" type="Label" parent="Layout"]
 unique_name_in_owner = true

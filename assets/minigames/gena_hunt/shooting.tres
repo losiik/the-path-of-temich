@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_shooting.gd" id="1_shots"]
+
+[resource]
+script = ExtResource("1_shots")
+waves_count = 3
+shots_per_wave = 3
+wave_timer_enabled = true
+wave_durations = PackedFloat32Array(15, 12, 10)
+movement_speed_multipliers = PackedFloat32Array(1, 1.25, 1.5)
+unused_shots_count_as_misses = true
+countdown_duration = 3.0
+manual_wave_continue = true
+wave_result_duration = 3.0
+shot_cooldown = 1.5
+hit_reaction_duration = 0.45
+burst_duration = 0.3
+result_duration = 1.15

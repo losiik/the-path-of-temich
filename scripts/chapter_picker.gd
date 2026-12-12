@@ -20,6 +20,8 @@ func _ready() -> void:
 		var title := card.get_node("%Title") as Label
 		cover.texture = load(info["cover_path"]) as Texture2D
 		title.text = info["title"]
+		if info.has("title_size"):
+			title.add_theme_font_size_override(&"font_size", info["title_size"])
 		card.accessibility_name = title.text
 		card.pressed.connect(chapter_selected.emit.bind(chapter))
 		_cards.add_child(card)
