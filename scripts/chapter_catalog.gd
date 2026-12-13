@@ -4,6 +4,7 @@ const LOS_APARTMENT := &"los_apartment"
 const SHPILKA := &"shpilka"
 const NIGHT_GARDEN := &"night_garden"
 const GENA_HUNT := &"gena_hunt"
+const DACHA := &"dacha"
 const FIRST_CHAPTER := LOS_APARTMENT
 
 const CHAPTERS := {
@@ -25,9 +26,15 @@ const CHAPTERS := {
 	},
 	GENA_HUNT: {
 		"title": "Перестрелка Гены и Тёмыча",
-		"title_size": 22,
+		"title_size": 19,
 		"cover_path": "res://assets/ui/chapter_gena_hunt.png",
 		"scene_path": "res://scenes/minigames/gena_hunt.tscn",
+		"standalone": true,
+	},
+	DACHA: {
+		"title": "Дача",
+		"cover_path": "res://assets/ui/chapter_dacha.png",
+		"scene_path": "res://scenes/dacha.tscn",
 		"standalone": true,
 	},
 }

@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@export var standalone := false
+
 @onready var _player := $"../Player"
 @onready var _wallet := get_node_or_null("../Money")
 @onready var _overlay: Control = $Overlay
@@ -47,6 +49,13 @@ func resume_game() -> void:
 
 
 func _main_menu_pressed() -> void:
+	if standalone:
+		var tree := get_tree()
+		if tree.change_scene_to_file(GameSession.MAIN_MENU) == OK:
+			tree.paused = false
+		else:
+			_show_error("Не удалось открыть главное меню.")
+		return
 	if _wallet != null and _wallet.save_checkpoint(_player.make_checkpoint()) != OK:
 		_show_error("Не удалось сохранить игру.")
 		return

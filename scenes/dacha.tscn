@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dacha.gd" id="1_yard"]
+[ext_resource type="PackedScene" path="res://assets/dacha/yard.glb" id="2_garden"]
+[ext_resource type="Texture2D" path="res://assets/dacha/evening.hdr" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://scripts/dacha_player.gd" id="5_walk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_menu"]
+[ext_resource type="Script" path="res://scripts/dacha_collision.gd" id="7_physics"]
+[ext_resource type="PackedScene" path="res://scenes/dacha_grove.tscn" id="8_trees"]
+[ext_resource type="Shader" path="res://scenes/dacha_sunset.gdshader" id="9_dusk"]
+[ext_resource type="Script" path="res://scripts/dacha_house.gd" id="10_house"]
+
+[sub_resource type="CameraAttributesPractical" id="TerraceFocus"]
+dof_blur_near_enabled = true
+dof_blur_near_distance = 3.5
+dof_blur_near_transition = 2.5
+dof_blur_amount = 0.085
+
+[sub_resource type="ShaderMaterial" id="Panorama"]
+shader = ExtResource("9_dusk")
+shader_parameter/panorama = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Summer"]
+sky_material = SubResource("Panorama")
+
+[sub_resource type="Environment" id="June"]
+background_mode = 2
+sky = SubResource("Summer")
+ambient_light_source = 3
+ambient_light_energy = 0.19
+tonemap_mode = 2
+tonemap_exposure = 0.98
+tonemap_white = 5.0
+ssao_enabled = true
+ssao_radius = 1.25
+ssao_intensity = 2.4
+ssao_power = 1.45
+ssao_detail = 0.65
+glow_enabled = true
+glow_intensity = 0.41
+glow_strength = 0.88
+glow_blend_mode = 0
+glow_hdr_threshold = 1.35
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.94, 0.772, 0.73, 1)
+fog_light_energy = 0.37
+fog_sun_scatter = 0.31
+fog_density = 0.57
+fog_depth_curve = 2.17
+fog_depth_begin = 0.0
+fog_depth_end = 63.0
+fog_sky_affect = 0.09
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.085
+
+[sub_resource type="StyleBoxFlat" id="Hint"]
+bg_color = Color(0.04, 0.033, 0.025, 0.76)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[node name="Dacha" type="Node3D"]
+script = ExtResource("1_yard")
+
+[node name="Evening" type="WorldEnvironment" parent="."]
+environment = SubResource("June")
+
+[node name="Yard" parent="." instance=ExtResource("2_garden")]
+
+[node name="Солнце • низкий боковой свет" parent="Yard"]
+rotation = Vector3(-0.20944, 1.87747, 0)
+light_color = Color(1, 0.70196, 0.42353, 1)
+light_energy = 3.12
+light_angular_distance = 1.1
+shadow_enabled = true
+shadow_bias = 0.035
+shadow_normal_bias = 0.85
+directional_shadow_max_distance = 43.0
+directional_shadow_blend_splits = true
+
+[node name="Grove" parent="." instance=ExtResource("8_trees")]
+
+[node name="Collisions" type="StaticBody3D" parent="."]
+collision_mask = 0
+script = ExtResource("7_physics")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector3(0.48, 0.1, -21.52)
+floor_max_angle = 0.91
+floor_constant_speed = true
+script = ExtResource("5_walk")
+
+[node name="Terrace" type="Camera3D" parent="."]
+position = Vector3(0.335, 1.42, -26.716)
+attributes = SubResource("TerraceFocus")
+keep_aspect = 0
+fov = 61.76
+far = 180.0
+
+[node name="Controls" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="Controls"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -76.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("Hint")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.939, 0.817, 1)
+text = "WASD   Ходьба      Shift   Бег      E   Дверь      V   Вид      F   Из беседки      Колесо   Дистанция      Esc   Пауза"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="House" type="StaticBody3D" parent="."]
+collision_mask = 0
+script = ExtResource("10_house")
+
+[node name="Interaction" type="CanvasLayer" parent="House"]
+
+[node name="Prompt" type="Label" parent="House/Interaction"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -115.0
+offset_bottom = -71.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("Hint")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.939, 0.817, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_menu")]
+standalone = true
+
+[editable path="Yard"]
