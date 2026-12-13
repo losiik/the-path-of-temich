@@ -1,0 +1,279 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_stars.gd" id="2_stars"]
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_yard.gd" id="3_yard"]
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_runner.gd" id="9_runner"]
+[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/movement.tres" id="10_movement"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/temych.png" id="11_temych"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/cursor.png" id="12_cursor"]
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_feedback.gd" id="13_feedback"]
+[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/shooting.tres" id="14_shooting"]
+[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_bot_profile.gd" id="15_profile"]
+[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/bot_wave_1.tres" id="16_bot"]
+[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/bot_wave_2.tres" id="17_bot"]
+[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/bot_wave_3.tres" id="18_bot"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/sky.png" id="d_sky"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/moon.png" id="d_moon"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/horizon.png" id="d_horizon"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/fence.png" id="d_fence"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/lawn.png" id="d_lawn"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/yard_shade.png" id="d_yard_shade"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/grove.png" id="d_grove"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/orchard.png" id="d_orchard"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/house.png" id="d_house"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/young_pine.png" id="d_young_pine"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/bushes.png" id="d_bushes"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/conifers.png" id="d_conifers"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/gazebo.png" id="d_gazebo"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/lantern.png" id="d_lantern"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/lantern_pool.png" id="d_lantern_pool"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/birch.png" id="d_birch"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/fire_pool.png" id="d_fire_pool"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/ring_shade.png" id="d_ring_shade"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/fire_halo.png" id="d_fire_halo"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/flame.png" id="d_flame"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/stone_ring.png" id="d_stone_ring"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/pine_shade.png" id="d_pine_shade"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/trunk.png" id="d_pine_trunk"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/pine_crown.png" id="d_pine_crown"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/barrel_shade.png" id="d_barrel_shade"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/barrel_left.png" id="d_barrel_left"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/barrel_right.png" id="d_barrel_right"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/grass.png" id="d_grass"]
+[ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/grass_field.png" id="d_grass_field"]
+
+[node name="GenaHunt" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_game")
+shooting = ExtResource("14_shooting")
+bot_profiles = Array[ExtResource("15_profile")]([ExtResource("16_bot"), ExtResource("17_bot"), ExtResource("18_bot")])
+
+[node name="Screen" type="SubViewportContainer" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+
+[node name="World" type="SubViewport" parent="Screen"]
+disable_3d = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="Screen/World"]
+position = Vector2(160, 90)
+
+[node name="Environment" type="Node2D" parent="Screen/World"]
+script = ExtResource("3_yard")
+
+[node name="NightSky" type="Sprite2D" parent="Screen/World/Environment"]
+texture = ExtResource("d_sky")
+centered = false
+
+[node name="Stars" type="Node2D" parent="Screen/World/Environment"]
+script = ExtResource("2_stars")
+
+[node name="Moon" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(53, 28)
+texture = ExtResource("d_moon")
+centered = false
+
+[node name="Horizon" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(0, 88)
+texture = ExtResource("d_horizon")
+centered = false
+vframes = 16
+
+[node name="Fence" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(0, 115)
+texture = ExtResource("d_fence")
+centered = false
+
+[node name="Lawn" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(0, 127)
+texture = ExtResource("d_lawn")
+centered = false
+
+[node name="Shadows" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(0, 126)
+texture = ExtResource("d_yard_shade")
+centered = false
+
+[node name="Grove" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(258, 81)
+texture = ExtResource("d_grove")
+centered = false
+vframes = 16
+
+[node name="Orchard" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(0, 32)
+texture = ExtResource("d_orchard")
+centered = false
+
+[node name="House" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(31, 74)
+texture = ExtResource("d_house")
+centered = false
+
+[node name="YoungPine" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(104, 80)
+texture = ExtResource("d_young_pine")
+centered = false
+
+[node name="Bushes" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(103, 119)
+texture = ExtResource("d_bushes")
+centered = false
+
+[node name="Conifers" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(184, 72)
+texture = ExtResource("d_conifers")
+centered = false
+vframes = 16
+
+[node name="Gazebo" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(257, 93)
+texture = ExtResource("d_gazebo")
+centered = false
+
+[node name="Lantern" type="Sprite2D" parent="Screen/World/Environment/Gazebo"]
+position = Vector2(16, 10)
+texture = ExtResource("d_lantern")
+centered = false
+
+[node name="LightOnGrass" type="Sprite2D" parent="Screen/World/Environment/Gazebo"]
+position = Vector2(-3, 36)
+texture = ExtResource("d_lantern_pool")
+centered = false
+
+[node name="Birch" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(238, 0)
+texture = ExtResource("d_birch")
+centered = false
+vframes = 16
+
+[node name="Campfire" type="Node2D" parent="Screen/World/Environment"]
+position = Vector2(255, 140)
+
+[node name="LightOnGrass" type="Sprite2D" parent="Screen/World/Environment/Campfire"]
+position = Vector2(-22, -5)
+texture = ExtResource("d_fire_pool")
+centered = false
+
+[node name="StoneShadow" type="Sprite2D" parent="Screen/World/Environment/Campfire"]
+position = Vector2(-12, -1)
+texture = ExtResource("d_ring_shade")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Screen/World/Environment/Campfire"]
+position = Vector2(-11, -16)
+texture = ExtResource("d_fire_halo")
+centered = false
+
+[node name="Flame" type="Sprite2D" parent="Screen/World/Environment/Campfire"]
+position = Vector2(-7, -24)
+texture = ExtResource("d_flame")
+centered = false
+vframes = 12
+
+[node name="Stones" type="Sprite2D" parent="Screen/World/Environment/Campfire"]
+position = Vector2(-11, -6)
+texture = ExtResource("d_stone_ring")
+centered = false
+
+[node name="PineShadow" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(129, 154)
+texture = ExtResource("d_pine_shade")
+centered = false
+
+[node name="PineCrown" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(67, 0)
+texture = ExtResource("d_pine_crown")
+centered = false
+vframes = 16
+
+[node name="BarrelShadow" type="Sprite2D" parent="Screen/World/Environment"]
+position = Vector2(46, 155)
+texture = ExtResource("d_barrel_shade")
+centered = false
+
+[node name="PlayArea" type="Node2D" parent="Screen/World"]
+
+[node name="Ground" type="Marker2D" parent="Screen/World/PlayArea"]
+unique_name_in_owner = true
+position = Vector2(160, 152)
+
+[node name="LeftBoundary" type="Marker2D" parent="Screen/World/PlayArea"]
+unique_name_in_owner = true
+position = Vector2(4, 152)
+
+[node name="RightBoundary" type="Marker2D" parent="Screen/World/PlayArea"]
+unique_name_in_owner = true
+position = Vector2(316, 152)
+
+[node name="Runner" type="Node2D" parent="Screen/World/PlayArea"]
+unique_name_in_owner = true
+position = Vector2(160, 152)
+script = ExtResource("9_runner")
+movement = ExtResource("10_movement")
+
+[node name="Sprite" type="Sprite2D" parent="Screen/World/PlayArea/Runner"]
+texture = ExtResource("11_temych")
+offset = Vector2(0, -17)
+hframes = 29
+
+[node name="Foreground" type="Node2D" parent="Screen/World"]
+
+[node name="PineTrunk" type="Sprite2D" parent="Screen/World/Foreground"]
+unique_name_in_owner = true
+position = Vector2(137, 65)
+texture = ExtResource("d_pine_trunk")
+centered = false
+
+[node name="Barrel" type="Sprite2D" parent="Screen/World/Foreground"]
+unique_name_in_owner = true
+position = Vector2(43, 138)
+texture = ExtResource("d_barrel_left")
+centered = false
+
+[node name="RightBarrel" type="Sprite2D" parent="Screen/World/Foreground"]
+unique_name_in_owner = true
+position = Vector2(302, 138)
+texture = ExtResource("d_barrel_right")
+centered = false
+
+[node name="Grass" type="Sprite2D" parent="Screen/World/Foreground"]
+unique_name_in_owner = true
+position = Vector2(0, 155)
+texture = ExtResource("d_grass")
+centered = false
+vframes = 16
+
+[node name="FieldGrass" type="Sprite2D" parent="Screen/World/Foreground"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 152)
+texture = ExtResource("d_grass_field")
+centered = false
+vframes = 16
+
+[node name="Crosshair" type="Sprite2D" parent="Screen/World"]
+unique_name_in_owner = true
+position = Vector2(160, 90)
+texture = ExtResource("12_cursor")
+centered = false
+offset = Vector2(-9, -9)
+
+[node name="Feedback" type="Node2D" parent="Screen/World"]
+unique_name_in_owner = true
+script = ExtResource("13_feedback")
+
+[node name="Cue" type="AudioStreamPlayer" parent="Screen/World/Feedback"]
+volume_db = -4.0

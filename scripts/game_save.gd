@@ -13,6 +13,8 @@ static func path_for(chapter: StringName) -> String:
 
 
 static func has_saved_game(chapter: StringName) -> bool:
+	if not Chapters.uses_story_save(chapter):
+		return false
 	var save := ConfigFile.new()
 	return save.load(path_for(chapter)) == OK and (
 		save.has_section(COLLECTED) or save.get_value(CHECKPOINT, "started", false) == true
@@ -23,7 +25,7 @@ static func last_played_chapter() -> StringName:
 	var index := ConfigFile.new()
 	if index.load(LAST_CHAPTER_PATH) == OK:
 		var chapter := StringName(str(index.get_value("game", "chapter", "")))
-		if Chapters.CHAPTERS.has(chapter) and has_saved_game(chapter):
+		if has_saved_game(chapter):
 			return chapter
 	for chapter: StringName in Chapters.CHAPTERS:
 		if has_saved_game(chapter):

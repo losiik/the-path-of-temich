@@ -94,7 +94,7 @@ func _load_chapter(chapter: StringName, restart: bool) -> void:
 	_pending_chapter = chapter
 	_pending_path = Chapters.CHAPTERS[chapter]["scene_path"]
 	_restart = restart
-	if not restart and GameSession.has_parked_chapter(chapter):
+	if Chapters.uses_story_save(chapter) and not restart and GameSession.has_parked_chapter(chapter):
 		_enter_chapter(null)
 		return
 	var result := ResourceLoader.load_threaded_request(_pending_path, "PackedScene")
@@ -122,7 +122,7 @@ func _process(_delta: float) -> void:
 
 
 func _enter_chapter(chapter_scene: PackedScene) -> void:
-	if Chapters.CHAPTERS[_pending_chapter].get("standalone_round", false):
+	if not Chapters.uses_story_save(_pending_chapter):
 		if get_tree().change_scene_to_packed(chapter_scene) != OK:
 			_show_error("Не удалось открыть главу.")
 		return

@@ -1,0 +1,1417 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/wild_rooibos_bush1.res" id="1_7d72m"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/pine_tree_011.res" id="2_10ryv"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/pine_sapling_small1.res" id="3_4xc74"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/fir_sapling0.res" id="4_2c5cf"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/tree_small_020_001.res" id="5_nolp2"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/tree_small_020.res" id="6_e4e1p"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/wild_rooibos_bush0.res" id="7_bjxao"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/shoots.res" id="8_5m15f"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/shoots_001.res" id="9_jbg43"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/tree_small_020__far.res" id="10_wk0sk"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/pine_tree_011__far.res" id="11_lwqwf"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/fir_sapling0__far.res" id="12_21yfi"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/flowers_0.res" id="13_hb0pa"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/flowers_1.res" id="14_4epob"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/flowers_2.res" id="15_kgdjo"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/flowers_3.res" id="16_pe4qf"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/flowers_4.res" id="17_ucopa"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/flowers_5.res" id="18_o42gw"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/plantain.res" id="19_mvfbf"]
+[ext_resource type="ArrayMesh" path="res://assets/dacha/grove/litter.res" id="20_sdm7i"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_amir6"]
+transform_format = 1
+instance_count = 65
+mesh = ExtResource("13_hb0pa")
+
+[sub_resource type="MultiMesh" id="MultiMesh_d1xss"]
+transform_format = 1
+instance_count = 65
+mesh = ExtResource("14_4epob")
+
+[sub_resource type="MultiMesh" id="MultiMesh_8sumw"]
+transform_format = 1
+instance_count = 65
+mesh = ExtResource("15_kgdjo")
+
+[sub_resource type="MultiMesh" id="MultiMesh_rml78"]
+transform_format = 1
+instance_count = 64
+mesh = ExtResource("16_pe4qf")
+
+[sub_resource type="MultiMesh" id="MultiMesh_l2oa7"]
+transform_format = 1
+instance_count = 64
+mesh = ExtResource("17_ucopa")
+
+[sub_resource type="MultiMesh" id="MultiMesh_34nkt"]
+transform_format = 1
+instance_count = 64
+mesh = ExtResource("18_o42gw")
+
+[sub_resource type="MultiMesh" id="MultiMesh_cfenm"]
+transform_format = 1
+instance_count = 2081
+mesh = ExtResource("19_mvfbf")
+
+[node name="Grove" type="Node3D" unique_id=1944611490]
+
+[node name="Поросль за скамейками" type="MeshInstance3D" parent="." unique_id=944361834]
+transform = Transform3D(-0.8167793, 0, 0.5297521, 0, 0.7416002, 0, -0.5297521, 0, -0.8167793, 2.133922, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_001" type="MeshInstance3D" parent="." unique_id=358174283]
+transform = Transform3D(-0.8735543, 0, -0.3399498, 0, 1.1459299, 0, 0.3399498, 0, -0.8735543, 4.904383, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_002" type="MeshInstance3D" parent="." unique_id=1210991840]
+transform = Transform3D(0.6781326, 0, 0.3718153, 0, 0.724335, 0, -0.3718153, 0, 0.6781326, -3.869151, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_003" type="MeshInstance3D" parent="." unique_id=1586156265]
+transform = Transform3D(-1.0433527, 0, 0.4562513, 0, 0.9752165, 0, -0.4562513, 0, -1.0433527, 5.6071086, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_004" type="MeshInstance3D" parent="." unique_id=480412313]
+transform = Transform3D(0.9232599, 0, 0.7309504, 0, 0.6926156, 0, -0.7309504, 0, 0.9232599, 5.29695, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_005" type="MeshInstance3D" parent="." unique_id=282050158]
+transform = Transform3D(-0.9842746, 0, -0.4547944, 0, 0.5518806, 0, 0.4547944, 0, -0.9842746, -8.786125, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_006" type="MeshInstance3D" parent="." unique_id=1829200285]
+transform = Transform3D(-0.4113435, 0, 1.0598584, 0, 1.268141, 0, -1.0598584, 0, -0.4113435, -7.0928345, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_007" type="MeshInstance3D" parent="." unique_id=1151252973]
+transform = Transform3D(0.3210112, 0, 1.357518, 0, 1.2455331, 0, -1.357518, 0, 0.3210112, -7.7997794, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_008" type="MeshInstance3D" parent="." unique_id=703528023]
+transform = Transform3D(0.6178324, 0, -0.8141076, 0, 1.3217386, 0, 0.8141076, 0, 0.6178324, 4.0528693, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_009" type="MeshInstance3D" parent="." unique_id=1644598415]
+transform = Transform3D(0.7946977, 0, -0.5814916, 0, 0.849548, 0, 0.5814916, 0, 0.7946977, -4.263388, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_010" type="MeshInstance3D" parent="." unique_id=1861133268]
+transform = Transform3D(-0.2745352, 0, 1.3143668, 0, 0.6651225, 0, -1.3143668, 0, -0.2745352, -4.094023, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_011" type="MeshInstance3D" parent="." unique_id=1142934657]
+transform = Transform3D(-0.1716964, 0, 0.7584405, 0, 1.3555862, 0, -0.7584405, 0, -0.1716964, -6.4490805, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_012" type="MeshInstance3D" parent="." unique_id=1076898930]
+transform = Transform3D(-0.664714, 0, -0.4666393, 0, 0.6798798, 0, 0.4666393, 0, -0.664714, -6.4163117, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_013" type="MeshInstance3D" parent="." unique_id=1491956186]
+transform = Transform3D(0.7723217, 0, -0.3160062, 0, 0.7511585, 0, 0.3160062, 0, 0.7723217, -0.2048792, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_014" type="MeshInstance3D" parent="." unique_id=1175316059]
+transform = Transform3D(-0.3423842, 0, 1.1412033, 0, 0.9011663, 0, -1.1412033, 0, -0.3423842, -4.1798897, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_015" type="MeshInstance3D" parent="." unique_id=180500125]
+transform = Transform3D(0.7794096, 0, 0.604228, 0, 0.7448786, 0, -0.604228, 0, 0.7794096, 4.589271, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_016" type="MeshInstance3D" parent="." unique_id=1966977993]
+transform = Transform3D(-1.0018271, 0, 0.8516268, 0, 1.2138553, 0, -0.8516268, 0, -1.0018271, -7.773504, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_017" type="MeshInstance3D" parent="." unique_id=461760288]
+transform = Transform3D(-0.7787044, 0, 0.9984692, 0, 0.838538, 0, -0.9984692, 0, -0.7787044, -2.2593043, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_018" type="MeshInstance3D" parent="." unique_id=634545287]
+transform = Transform3D(-0.5944154, 0, 1.1913729, 0, 0.6861686, 0, -1.1913729, 0, -0.5944154, -3.5769925, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_019" type="MeshInstance3D" parent="." unique_id=1002488219]
+transform = Transform3D(0.6573478, 0, 1.0739232, 0, 0.9373375, 0, -1.0739232, 0, 0.6573478, -3.0033286, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_020" type="MeshInstance3D" parent="." unique_id=1962230033]
+transform = Transform3D(0.7864239, 0, 0.7810897, 0, 0.9580556, 0, -0.7810897, 0, 0.7864239, -9.115588, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_021" type="MeshInstance3D" parent="." unique_id=1691745115]
+transform = Transform3D(-0.9478034, 0, -0.0087677, 0, 0.6754892, 0, 0.0087677, 0, -0.9478034, -7.770773, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_022" type="MeshInstance3D" parent="." unique_id=1728227965]
+transform = Transform3D(-1.2987783, 0, 0.0743984, 0, 0.6872567, 0, -0.0743984, 0, -1.2987783, -7.7495713, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_023" type="MeshInstance3D" parent="." unique_id=891090616]
+transform = Transform3D(-0.7863064, 0, 0.3968549, 0, 0.9948509, 0, -0.3968549, 0, -0.7863064, -7.0598016, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_024" type="MeshInstance3D" parent="." unique_id=870815178]
+transform = Transform3D(-0.9876002, 0, -0.031786, 0, 0.6599316, 0, 0.031786, 0, -0.9876002, 5.5688586, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_025" type="MeshInstance3D" parent="." unique_id=1876314101]
+transform = Transform3D(-0.7795655, 0, -0.1507723, 0, 0.8619937, 0, 0.1507723, 0, -0.7795655, -1.1709663, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_026" type="MeshInstance3D" parent="." unique_id=1213029734]
+transform = Transform3D(-0.545106, 0, -0.5396811, 0, 1.377162, 0, 0.5396811, 0, -0.545106, -1.1808294, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_027" type="MeshInstance3D" parent="." unique_id=1431200522]
+transform = Transform3D(0.9434196, 0, -0.6522104, 0, 0.6345107, 0, 0.6522104, 0, 0.9434196, 5.7015853, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_028" type="MeshInstance3D" parent="." unique_id=1575041518]
+transform = Transform3D(0.5343596, 0, 0.813131, 0, 1.1787677, 0, -0.813131, 0, 0.5343596, -5.6279697, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_029" type="MeshInstance3D" parent="." unique_id=1391063612]
+transform = Transform3D(-0.1157147, 0, 1.0728143, 0, 0.8517337, 0, -1.0728143, 0, -0.1157147, -7.612232, -0.031, -27.3)
+mesh = ExtResource("1_7d72m")
+
+[node name="Поросль за скамейками_030" type="MeshInstance3D" parent="." unique_id=1118032552]
+transform = Transform3D(0.7967626, 0, 0.4330168, 0, 0.7550215, 0, -0.4330168, 0, 0.7967626, -6.5593667, -0.031, 3.15)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки" type="MeshInstance3D" parent="." unique_id=1900438594]
+transform = Transform3D(1.2360902, 0, 0, 0, 1.1532931, 0, 0, 0, 1.2360902, 1.93, -0.019, -22.64)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_001" type="MeshInstance3D" parent="." unique_id=1855641046]
+transform = Transform3D(-0.6834153, 0, 0.439585, 0, 1.1734369, 0, -0.439585, 0, -0.6834153, 1.4697399, -0.019, -22.759014)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_002" type="MeshInstance3D" parent="." unique_id=2018850319]
+transform = Transform3D(0.389054, 0, -0.8536891, 0, 1.0987896, 0, 0.8536891, 0, 0.389054, 1.7836744, -0.019, -22.43981)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_003" type="MeshInstance3D" parent="." unique_id=1038847882]
+transform = Transform3D(0.154297, 0, 1.0642282, 0, 1.16358, 0, -1.0642282, 0, 0.154297, 1.7158712, -0.019, -22.857723)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_004" type="MeshInstance3D" parent="." unique_id=497646147]
+transform = Transform3D(-0.6298942, 0, -0.7246258, 0, 1.1694843, 0, 0.7246258, 0, -0.6298942, 1.5159873, -0.019, -22.473963)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_005" type="MeshInstance3D" parent="." unique_id=2051316157]
+transform = Transform3D(1.2129433, 0, 0.3535589, 0, 1.0983014, 0, -0.3535589, 0, 1.2129433, 4.6300116, -0.019, -18.921566)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_006" type="MeshInstance3D" parent="." unique_id=1179444843]
+transform = Transform3D(-1.2164454, 0, 0.3603062, 0, 0.8141182, 0, -0.3603062, 0, -1.2164454, 4.150294, -0.019, -18.92248)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_007" type="MeshInstance3D" parent="." unique_id=1824671654]
+transform = Transform3D(0.6285228, 0, -0.7294094, 0, 1.0967033, 0, 0.7294094, 0, 0.6285228, 4.5531936, -0.019, -18.693338)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_008" type="MeshInstance3D" parent="." unique_id=648246060]
+transform = Transform3D(-0.1218929, 0, 0.8671817, 0, 0.7649009, 0, -0.8671817, 0, -0.1218929, 4.3552012, -0.019, -19.077858)
+mesh = ExtResource("1_7d72m")
+
+[node name="Листья у тропинки_009" type="MeshInstance3D" parent="." unique_id=1055859123]
+transform = Transform3D(-0.4845877, 0, -1.0512162, 0, 1.1076143, 0, 1.0512162, 0, -0.4845877, 4.2853403, -0.019, -18.660206)
+mesh = ExtResource("1_7d72m")
+
+[node name="Сосна в центре сада • крона" type="MeshInstance3D" parent="." unique_id=527565769]
+transform = Transform3D(-0.5676599, 0, -0.0789129, 0, 0.4705119, 0, 0.0789129, 0, -0.5676599, -3.13, -0.014, -14.85)
+mesh = ExtResource("2_10ryv")
+
+[node name="Сосна ближе к беседке • крона" type="MeshInstance3D" parent="." unique_id=951063409]
+transform = Transform3D(0.1822161, 0, -0.489737, 0, 0.4248585, 0, 0.489737, 0, 0.1822161, -1.35, -0.014, -18.43)
+mesh = ExtResource("2_10ryv")
+
+[node name="Молодая сосна у левого забора • крона" type="MeshInstance3D" parent="." unique_id=1252483331]
+transform = Transform3D(2.4678955, 0, -0.625477, 0, 2.8475764, 0, 0.625477, 0, 2.4678955, -6.72, -0.014, -12.52)
+mesh = ExtResource("3_4xc74")
+
+[node name="Ель у левого забора • крона" type="MeshInstance3D" parent="." unique_id=577463989]
+transform = Transform3D(-0.8066454, 0, 3.1726615, 0, 3.9263325, 0, -3.1726615, 0, -0.8066454, -7.46, -0.014, -17.76)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Ель в глубине сада • крона" type="MeshInstance3D" parent="." unique_id=82347983]
+transform = Transform3D(0.3365658, 0, -3.3141954, 0, 4.2295027, 0, 3.3141954, 0, 0.3365658, -8.13, -0.014, -20.32)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Низкая ель рядом с сосной • крона" type="MeshInstance3D" parent="." unique_id=228584130]
+transform = Transform3D(-0.736227, 0, -2.4885173, 0, 2.8147066, 0, 2.4885173, 0, -0.736227, -5.68, -0.014, -19.63)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Ель в дальнем левом углу • крона" type="MeshInstance3D" parent="." unique_id=1879468152]
+transform = Transform3D(-1.5201681, 0, -2.4420533, 0, 3.7475393, 0, 2.4420533, 0, -1.5201681, -7.36, -0.014, -23.39)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Ель у торца беседки • крона" type="MeshInstance3D" parent="." unique_id=1899873531]
+transform = Transform3D(1.8681796, 0, 1.5486993, 0, 2.9624052, 0, -1.5486993, 0, 1.8681796, -5.13, -0.014, -23.23)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Молодая ель в саду • крона" type="MeshInstance3D" parent="." unique_id=770650803]
+transform = Transform3D(1.6534492, 0, 0.2825473, 0, 1.998478, 0, -0.2825473, 0, 1.6534492, -3.65, -0.014, -20.84)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя за левой пристройкой 1 • крона" type="MeshInstance3D" parent="." unique_id=1791371051]
+transform = Transform3D(-1.0380446, 0, 0.9248123, 0, 2.8820999, 0, -0.9248123, 0, -1.0380446, -2.44, -0.014, -9.18)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя за левой пристройкой 1 • ветви" type="MeshInstance3D" parent="." unique_id=391606853]
+transform = Transform3D(0.1640483, 0, -1.3443296, 0, 2.565069, 0, 1.3443296, 0, 0.1640483, -2.44, -0.014, -9.18)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя за левой пристройкой 2 • крона" type="MeshInstance3D" parent="." unique_id=1727060619]
+transform = Transform3D(-0.0356164, 0, -1.5722162, 0, 3.230557, 0, 1.5722162, 0, -0.0356164, -3.44, -0.014, -9.11)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя за левой пристройкой 2 • ветви" type="MeshInstance3D" parent="." unique_id=229795251]
+transform = Transform3D(1.0377642, 0, 1.1269032, 0, 2.8751957, 0, -1.1269032, 0, 1.0377642, -3.44, -0.014, -9.11)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя за левой пристройкой 3 • крона" type="MeshInstance3D" parent="." unique_id=505773951]
+transform = Transform3D(-0.0195055, 0, 1.3022097, 0, 2.5548952, 0, -1.3022097, 0, -0.0195055, -4.43, -0.014, -9.26)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя за левой пристройкой 3 • ветви" type="MeshInstance3D" parent="." unique_id=474346966]
+transform = Transform3D(-0.8237032, 0, -0.964908, 0, 2.2738566, 0, 0.964908, 0, -0.8237032, -4.43, -0.014, -9.26)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя у левого угла со стороны улицы • крона" type="MeshInstance3D" parent="." unique_id=1130234396]
+transform = Transform3D(-1.3592876, 0, -0.0136884, 0, 2.5647635, 0, 0.0136884, 0, -1.3592876, -5.77, -0.014, -1.21)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя у левого угла со стороны улицы • ветви" type="MeshInstance3D" parent="." unique_id=363270330]
+transform = Transform3D(1.0029078, 0, -0.8646871, 0, 2.2826395, 0, 0.8646871, 0, 1.0029078, -5.77, -0.014, -1.21)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя у подхода к пристройке • крона" type="MeshInstance3D" parent="." unique_id=1225051491]
+transform = Transform3D(-0.5540894, 0, 1.2285076, 0, 2.095146, 0, -1.2285076, 0, -0.5540894, -6.7, -0.014, -2.13)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Туя у подхода к пристройке • ветви" type="MeshInstance3D" parent="." unique_id=1702239327]
+transform = Transform3D(-0.3853142, 0, -1.25501, 0, 1.86468, 0, 1.25501, 0, -0.3853142, -6.7, -0.014, -2.13)
+mesh = ExtResource("4_2c5cf")
+
+[node name="Берёза со стороны беседки • крона" type="MeshInstance3D" parent="." unique_id=184673921]
+transform = Transform3D(0.6213802, 0, -0.6794375, 0, 1.4977582, 0, 0.6794375, 0, 0.6213802, 3.93, -0.014, -20.93)
+mesh = ExtResource("5_nolp2")
+
+[node name="Невысокое дерево вдоль правого забора 1 • крона" type="MeshInstance3D" parent="." unique_id=2029891545]
+transform = Transform3D(0.5435102, 0, -0.194928, 0, 0.6553805, 0, 0.194928, 0, 0.5435102, 5.89, -0.014, -11.55)
+mesh = ExtResource("6_e4e1p")
+
+[node name="Невысокое дерево вдоль правого забора 2 • крона" type="MeshInstance3D" parent="." unique_id=656263493]
+transform = Transform3D(-0.5190058, 0, 0.36921, 0, 0.8165586, 0, -0.36921, 0, -0.5190058, 6.36, -0.014, -14.48)
+mesh = ExtResource("6_e4e1p")
+
+[node name="Невысокое дерево вдоль правого забора 3 • крона" type="MeshInstance3D" parent="." unique_id=1776876951]
+transform = Transform3D(0.6096464, 0, -0.005949, 0, 0.6302287, 0, 0.005949, 0, 0.6096464, 5.22, -0.014, -17.03)
+mesh = ExtResource("6_e4e1p")
+
+[node name="Невысокое дерево у проезда • крона" type="MeshInstance3D" parent="." unique_id=560400487]
+transform = Transform3D(0.3161774, 0, 0.1302505, 0, 0.6649009, 0, -0.1302505, 0, 0.3161774, 7.12, -0.014, -4.09)
+mesh = ExtResource("6_e4e1p")
+
+[node name="Куст у крыльца • крона" type="MeshInstance3D" parent="." unique_id=2104310538]
+transform = Transform3D(0.4225124, 0, -1.0180624, 0, 1.4349588, 0, 1.0180624, 0, 0.4225124, -1.55, -0.014, -0.18)
+mesh = ExtResource("7_bjxao")
+
+[node name="Куст у крыльца • подлесок" type="MeshInstance3D" parent="." unique_id=348909089]
+transform = Transform3D(0.8963509, 0, 1.4678792, 0, 1.1591016, 0, -1.4678792, 0, 0.8963509, -1.467, -0.015, -0.156)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у переднего забора 1 • крона" type="MeshInstance3D" parent="." unique_id=603715771]
+transform = Transform3D(1.478165, 0, -1.4722973, 0, 2.0704558, 0, 1.4722973, 0, 1.478165, -3.03, -0.014, 2.57)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у переднего забора 1 • подлесок" type="MeshInstance3D" parent="." unique_id=1354526836]
+transform = Transform3D(0.3108323, 0, 1.9996934, 0, 1.6770693, 0, -1.9996934, 0, 0.3108323, -2.947, -0.015, 2.5939999)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у переднего забора 2 • крона" type="MeshInstance3D" parent="." unique_id=1332297597]
+transform = Transform3D(0.8299871, 0, 1.1563082, 0, 2.613398, 0, -1.1563082, 0, 0.8299871, -1.75, -0.014, 2.73)
+mesh = ExtResource("7_bjxao")
+
+[node name="Куст у переднего забора 2 • подлесок" type="MeshInstance3D" parent="." unique_id=1578807630]
+transform = Transform3D(-2.2208922, 0, -0.0147407, 0, 2.1109972, 0, 0.0147407, 0, -2.2208922, -1.667, -0.015, 2.754)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у переднего забора 3 • крона" type="MeshInstance3D" parent="." unique_id=101966410]
+transform = Transform3D(-0.5548044, 0, -1.935433, 0, 1.8671114, 0, 1.935433, 0, -0.5548044, -0.46, -0.014, 2.67)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у переднего забора 3 • подлесок" type="MeshInstance3D" parent="." unique_id=916522085]
+transform = Transform3D(1.834555, 0, 0.6697334, 0, 1.5123602, 0, -0.6697334, 0, 1.834555, -0.377, -0.015, 2.694)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст вдоль правого забора 1 • крона" type="MeshInstance3D" parent="." unique_id=953742424]
+transform = Transform3D(-0.7398746, 0, -0.2869944, 0, 1.3129228, 0, 0.2869944, 0, -0.7398746, 7.2, -0.014, 1.32)
+mesh = ExtResource("7_bjxao")
+
+[node name="Куст вдоль правого забора 1 • подлесок" type="MeshInstance3D" parent="." unique_id=128709042]
+transform = Transform3D(1.0414646, 0, -0.6698465, 0, 1.0605259, 0, 0.6698465, 0, 1.0414646, 7.283, -0.015, 1.3440001)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст вдоль правого забора 2 • крона" type="MeshInstance3D" parent="." unique_id=809058405]
+transform = Transform3D(1.2981639, 0, -0.3754906, 0, 1.7416614, 0, 0.3754906, 0, 1.2981639, 7.3, -0.014, -0.25)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст вдоль правого забора 2 • подлесок" type="MeshInstance3D" parent="." unique_id=679605508]
+transform = Transform3D(-0.4465762, 0, 1.2324215, 0, 1.4107457, 0, -1.2324215, 0, -0.4465762, 7.383, -0.015, -0.226)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст вдоль правого забора 3 • крона" type="MeshInstance3D" parent="." unique_id=1619759597]
+transform = Transform3D(0.2393064, 0, 0.9322801, 0, 1.708259, 0, -0.9322801, 0, 0.2393064, 7.25, -0.014, -7.49)
+mesh = ExtResource("7_bjxao")
+
+[node name="Куст вдоль правого забора 3 • подлесок" type="MeshInstance3D" parent="." unique_id=105022422]
+transform = Transform3D(-1.3958634, 0, -0.5541926, 0, 1.3798624, 0, 0.5541926, 0, -1.3958634, 7.333, -0.015, -7.466)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст вдоль правого забора 4 • крона" type="MeshInstance3D" parent="." unique_id=1387318985]
+transform = Transform3D(-2.1273444, 0, -0.5456869, 0, 2.3755727, 0, 0.5456869, 0, -2.1273444, 7.06, -0.014, -18.42)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст вдоль правого забора 4 • подлесок" type="MeshInstance3D" parent="." unique_id=509849477]
+transform = Transform3D(1.642337, 0, -1.3568481, 0, 1.9242138, 0, 1.3568481, 0, 1.642337, 7.143, -0.015, -18.396)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у левого забора • крона" type="MeshInstance3D" parent="." unique_id=1697653512]
+transform = Transform3D(1.129079, 0, -1.0279521, 0, 2.4546638, 0, 1.0279521, 0, 1.129079, -8.6, -0.014, -15.05)
+mesh = ExtResource("7_bjxao")
+
+[node name="Куст у левого забора • подлесок" type="MeshInstance3D" parent="." unique_id=330810011]
+transform = Transform3D(0.2600055, 0, 2.3683274, 0, 1.982778, 0, -2.3683274, 0, 0.2600055, -8.517, -0.015, -15.026)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у левого входа со стороны сада • крона" type="MeshInstance3D" parent="." unique_id=915196028]
+transform = Transform3D(-1.50363, 0, -1.7893128, 0, 1.8799917, 0, 1.7893128, 0, -1.50363, -6.19, -0.014, -7.94)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у левого входа со стороны сада • подлесок" type="MeshInstance3D" parent="." unique_id=1853556926]
+transform = Transform3D(2.2615945, 0, -0.1577872, 0, 1.522793, 0, 0.1577872, 0, 2.2615945, -6.107, -0.015, -7.916)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст перед беседкой • крона" type="MeshInstance3D" parent="." unique_id=1766838370]
+transform = Transform3D(-0.3553264, 0, 0.9108095, 0, 1.726143, 0, -0.9108095, 0, -0.3553264, 1.68, -0.014, -22.65)
+mesh = ExtResource("7_bjxao")
+
+[node name="Куст перед беседкой • подлесок" type="MeshInstance3D" parent="." unique_id=792925699]
+transform = Transform3D(-0.8227412, 0, -1.2846335, 0, 1.3943084, 0, 1.2846335, 0, -0.8227412, 1.7629998, -0.015, -22.626)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у дальнего торца беседки • крона" type="MeshInstance3D" parent="." unique_id=1904061060]
+transform = Transform3D(1.5214665, 0, 0.8597876, 0, 2.156614, 0, -0.8597876, 0, 1.5214665, -4.26, -0.014, -25.32)
+mesh = ExtResource("1_7d72m")
+
+[node name="Куст у дальнего торца беседки • подлесок" type="MeshInstance3D" parent="." unique_id=184312515]
+transform = Transform3D(-1.5428042, 0, 0.7023908, 0, 1.7468572, 0, -0.7023908, 0, -1.5428042, -4.177, -0.015, -25.296)
+mesh = ExtResource("1_7d72m")
+
+[node name="Побеги • Ель у левого забора" type="MeshInstance3D" parent="." unique_id=923852063]
+transform = Transform3D(-1.3602846, 0, -4.5230207, 0, 5.0761046, 0, 4.5230207, 0, -1.3602846, -7.46, 0, -17.76)
+mesh = ExtResource("8_5m15f")
+
+[node name="Побеги • Ель в глубине сада" type="MeshInstance3D" parent="." unique_id=740787223]
+transform = Transform3D(-4.3671193, 0, 2.0072057, 0, 5.4680543, 0, -2.0072057, 0, -4.3671193, -8.13, 0, -20.32)
+mesh = ExtResource("8_5m15f")
+
+[node name="Побеги • Низкая ель рядом с сосной" type="MeshInstance3D" parent="." unique_id=1570844852]
+transform = Transform3D(3.5189295, 0, 1.2793097, 0, 3.6389549, 0, -1.2793097, 0, 3.5189295, -5.68, 0, -19.63)
+mesh = ExtResource("8_5m15f")
+
+[node name="Побеги • Ель в дальнем левом углу" type="MeshInstance3D" parent="." unique_id=29936634]
+transform = Transform3D(1.6001153, 0, -3.82942, 0, 4.8449545, 0, 3.82942, 0, 1.6001153, -7.36, 0, -23.39)
+mesh = ExtResource("8_5m15f")
+
+[node name="Побеги • Ель у торца беседки" type="MeshInstance3D" parent="." unique_id=1290497763]
+transform = Transform3D(-1.7867666, 0, -3.0108955, 0, 3.8299048, 0, 3.0108955, 0, -1.7867666, -5.13, 0, -23.23)
+mesh = ExtResource("8_5m15f")
+
+[node name="Побеги • Молодая ель в саду" type="MeshInstance3D" parent="." unique_id=1227257617]
+transform = Transform3D(2.098335, 0, -1.2059155, 0, 2.5837047, 0, 1.2059155, 0, 2.098335, -3.65, 0, -20.84)
+mesh = ExtResource("8_5m15f")
+
+[node name="Побеги • Туя за левой пристройкой 1" type="MeshInstance3D" parent="." unique_id=122432294]
+transform = Transform3D(-3.1837878, 0, -1.6172686, 0, 3.7260833, 0, 1.6172686, 0, -3.1837878, -2.44, 0, -9.18)
+mesh = ExtResource("9_jbg43")
+
+[node name="Побеги • Туя за левой пристройкой 2" type="MeshInstance3D" parent="." unique_id=219796222]
+transform = Transform3D(-2.1952548, 0, 3.390834, 0, 4.176581, 0, -3.390834, 0, -2.1952548, -3.44, 0, -9.11)
+mesh = ExtResource("9_jbg43")
+
+[node name="Побеги • Туя за левой пристройкой 3" type="MeshInstance3D" parent="." unique_id=1542895959]
+transform = Transform3D(0.9850573, 0, -3.1968997, 0, 3.303061, 0, 3.1968997, 0, 0.9850573, -4.43, 0, -9.26)
+mesh = ExtResource("9_jbg43")
+
+[node name="Побеги • Туя у левого угла со стороны улицы" type="MeshInstance3D" parent="." unique_id=1575590491]
+transform = Transform3D(-1.0758988, 0, -3.3217375, 0, 3.315819, 0, 3.3217375, 0, -1.0758988, -5.77, 0, -1.21)
+mesh = ExtResource("9_jbg43")
+
+[node name="Побеги • Туя у подхода к пристройке" type="MeshInstance3D" parent="." unique_id=1991733208]
+transform = Transform3D(-3.0443115, 0, -1.647772, 0, 2.7086806, 0, 1.647772, 0, -3.0443115, -6.7, 0, -2.13)
+mesh = ExtResource("9_jbg43")
+
+[node name="За оградой • лесополоса" type="MeshInstance3D" parent="." unique_id=1080965380]
+transform = Transform3D(-1.9805315, 0, 2.0516584, 0, 2.989958, 0, -2.0516584, 0, -1.9805315, 12.768387, -0.92, 21.415318)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_001" type="MeshInstance3D" parent="." unique_id=2000196514]
+transform = Transform3D(0.4121112, 0, -0.4512574, 0, 0.5771115, 0, 0.4512574, 0, 0.4121112, -23.6131, -0.92, -41.288532)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_002" type="MeshInstance3D" parent="." unique_id=1978145998]
+transform = Transform3D(-1.8598782, 0, 2.2566288, 0, 3.066149, 0, -2.2566288, 0, -1.8598782, 1.0095105, -0.92, -40.887775)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_003" type="MeshInstance3D" parent="." unique_id=593591272]
+transform = Transform3D(-1.352547, 0, -0.4921988, 0, 1.5091382, 0, 0.4921988, 0, -1.352547, -4.5741453, -0.92, -44.942715)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_004" type="MeshInstance3D" parent="." unique_id=2044915086]
+transform = Transform3D(-3.061314, 0, 6.626373, 0, 8.682195, 0, -6.626373, 0, -3.061314, -14.414381, -0.92, -7.3146753)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_005" type="MeshInstance3D" parent="." unique_id=750100102]
+transform = Transform3D(2.1840541, 0, 0.134149, 0, 2.294313, 0, -0.134149, 0, 2.1840541, -20.897226, -0.92, -47.101948)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_006" type="MeshInstance3D" parent="." unique_id=1194346155]
+transform = Transform3D(-1.3218157, 0, -1.463741, 0, 2.0679095, 0, 1.463741, 0, -1.3218157, -0.4822392, -0.92, 13.200765)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_007" type="MeshInstance3D" parent="." unique_id=142623517]
+transform = Transform3D(3.1838663, 0, -2.0193892, 0, 4.4845414, 0, 2.0193892, 0, 3.1838663, -4.2574434, -0.92, 12.5257635)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_008" type="MeshInstance3D" parent="." unique_id=535160695]
+transform = Transform3D(-6.5323634, 0, -4.1540065, 0, 9.207861, 0, 4.1540065, 0, -6.5323634, -12.130319, -0.92, 14.169813)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_009" type="MeshInstance3D" parent="." unique_id=121442763]
+transform = Transform3D(1.1942683, 0, 0.9931499, 0, 1.6286072, 0, -0.9931499, 0, 1.1942683, -15.145442, -0.92, -23.46842)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_010" type="MeshInstance3D" parent="." unique_id=1421677226]
+transform = Transform3D(0.6299907, 0, -0.3453833, 0, 0.6784724, 0, 0.3453833, 0, 0.6299907, 7.16903, -0.92, -45.922886)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_012" type="MeshInstance3D" parent="." unique_id=758381552]
+transform = Transform3D(1.5905752, 0, 0.942735, 0, 1.9386559, 0, -0.942735, 0, 1.5905752, 18.172693, -0.92, 18.659292)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_013" type="MeshInstance3D" parent="." unique_id=842488066]
+transform = Transform3D(1.0863359, 0, 1.7956824, 0, 2.2005174, 0, -1.7956824, 0, 1.0863359, -15.652938, -0.92, 4.9402766)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_014" type="MeshInstance3D" parent="." unique_id=109609114]
+transform = Transform3D(-2.0031648, 0, 0.1705455, 0, 2.1079316, 0, -0.1705455, 0, -2.0031648, -10.306146, -0.92, -43.853836)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_015" type="MeshInstance3D" parent="." unique_id=1661549320]
+transform = Transform3D(0.0653899, 0, -6.007758, 0, 7.146341, 0, 6.007758, 0, 0.0653899, -18.700298, -0.92, -5.754867)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_016" type="MeshInstance3D" parent="." unique_id=1452640378]
+transform = Transform3D(1.4089555, 0, 0.2539194, 0, 1.501099, 0, -0.2539194, 0, 1.4089555, 2.2651815, -0.92, -36.675087)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_017" type="MeshInstance3D" parent="." unique_id=712524267]
+transform = Transform3D(-2.7886066, 0, 5.1684794, 0, 6.985364, 0, -5.1684794, 0, -2.7886066, -2.0048852, -0.92, 17.083338)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_018" type="MeshInstance3D" parent="." unique_id=1423027742]
+transform = Transform3D(-1.4477954, 0, 1.5820174, 0, 2.2485268, 0, -1.5820174, 0, -1.4477954, -23.294283, -0.92, -0.000631)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_019" type="MeshInstance3D" parent="." unique_id=2116553696]
+transform = Transform3D(-2.1900415, 0, -0.323018, 0, 2.3211179, 0, 0.323018, 0, -2.1900415, -9.823599, -0.92, -37.331917)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_020" type="MeshInstance3D" parent="." unique_id=1710660336]
+transform = Transform3D(-0.7874033, 0, 0.2592373, 0, 0.7828464, 0, -0.2592373, 0, -0.7874033, 10.127297, -0.92, -41.21928)
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_021" type="MeshInstance3D" parent="." unique_id=1380327800]
+transform = Transform3D(2.1003408, 0, 0.1599905, 0, 2.208603, 0, -0.1599905, 0, 2.1003408, -18.573647, -0.92, -18.25742)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_022" type="MeshInstance3D" parent="." unique_id=118286769]
+transform = Transform3D(0.0331783, 0, -2.669544, 0, 2.7992532, 0, 2.669544, 0, 0.0331783, -4.0865207, -0.92, -48.497864)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_023" type="MeshInstance3D" parent="." unique_id=6245176]
+transform = Transform3D(0.6950909, 0, 0.1216016, 0, 0.6663774, 0, -0.1216016, 0, 0.6950909, 4.905347, -0.92, -35.77276)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_024" type="MeshInstance3D" parent="." unique_id=1384332947]
+transform = Transform3D(5.712553, 0, 4.0788684, 0, 8.349082, 0, -4.0788684, 0, 5.712553, -23.03421, -0.92, -15.958071)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_025" type="MeshInstance3D" parent="." unique_id=976253465]
+transform = Transform3D(0.0650205, 0, -1.1139, 0, 1.1699207, 0, 1.1139, 0, 0.0650205, 20.268158, -0.92, 1.7607956)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_026" type="MeshInstance3D" parent="." unique_id=1854170371]
+transform = Transform3D(-0.8331187, 0, 0.4041989, 0, 0.8744607, 0, -0.4041989, 0, -0.8331187, 4.4151053, -0.92, -42.52042)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_027" type="MeshInstance3D" parent="." unique_id=1456112195]
+transform = Transform3D(-1.5286685, 0, -0.4309458, 0, 1.6652935, 0, 0.4309458, 0, -1.5286685, 10.710532, -0.92, -40.56567)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_028" type="MeshInstance3D" parent="." unique_id=230992529]
+transform = Transform3D(0.0018516, 0, -1.8525532, 0, 1.9424168, 0, 1.8525532, 0, 0.0018516, 15.953935, -0.92, 24.273716)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_029" type="MeshInstance3D" parent="." unique_id=2010244853]
+transform = Transform3D(-0.3217413, 0, -2.6586125, 0, 2.8079138, 0, 2.6586125, 0, -0.3217413, -21.368893, -0.92, -44.427776)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_030" type="MeshInstance3D" parent="." unique_id=336988015]
+transform = Transform3D(0.0725974, 0, 1.7125818, 0, 1.7972676, 0, -1.7125818, 0, 0.0725974, -6.5009737, -0.92, -36.734722)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_031" type="MeshInstance3D" parent="." unique_id=1584720294]
+transform = Transform3D(-0.5495262, 0, -1.1859076, 0, 1.3704423, 0, 1.1859076, 0, -0.5495262, -16.122437, -0.92, -12.525826)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_032" type="MeshInstance3D" parent="." unique_id=52984709]
+transform = Transform3D(1.7665272, 0, -0.1727718, 0, 1.8610547, 0, 0.1727718, 0, 1.7665272, -10.029475, -0.92, -34.59109)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_034" type="MeshInstance3D" parent="." unique_id=249132109]
+transform = Transform3D(-2.3673003, 0, -0.9239065, 0, 2.6644707, 0, 0.9239065, 0, -2.3673003, -18.78086, -0.92, -27.005764)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_035" type="MeshInstance3D" parent="." unique_id=1438537008]
+transform = Transform3D(0.4201122, 0, -0.3895234, 0, 0.5410242, 0, 0.3895234, 0, 0.4201122, 15.980312, -0.92, -40.49427)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_036" type="MeshInstance3D" parent="." unique_id=1568942202]
+transform = Transform3D(-0.7479012, 0, 0.3691885, 0, 0.7876438, 0, -0.3691885, 0, -0.7479012, -14.8448515, -0.92, 0.4766526)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_037" type="MeshInstance3D" parent="." unique_id=799605743]
+transform = Transform3D(-0.2068653, 0, 0.8344362, 0, 0.8118528, 0, -0.8344362, 0, -0.2068653, -16.687334, -0.92, -44.43783)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_038" type="MeshInstance3D" parent="." unique_id=1827417415]
+transform = Transform3D(1.0316752, 0, 0.9988206, 0, 1.5056205, 0, -0.9988206, 0, 1.0316752, 0.092344, -0.92, -35.481636)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_039" type="MeshInstance3D" parent="." unique_id=944440749]
+transform = Transform3D(1.3403106, 0, 2.4501626, 0, 2.9282715, 0, -2.4501626, 0, 1.3403106, -17.756578, -0.92, -12.767701)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_040" type="MeshInstance3D" parent="." unique_id=27982397]
+transform = Transform3D(-0.2148697, 0, -5.255549, 0, 6.2564254, 0, 5.255549, 0, -0.2148697, -21.435549, -0.92, -44.304207)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_041" type="MeshInstance3D" parent="." unique_id=350499115]
+transform = Transform3D(1.7704107, 0, 2.239943, 0, 2.9936128, 0, -2.239943, 0, 1.7704107, -14.159686, -0.92, -46.29938)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_042" type="MeshInstance3D" parent="." unique_id=1394747188]
+transform = Transform3D(0.1420289, 0, -0.9401196, 0, 0.8978752, 0, 0.9401196, 0, 0.1420289, 20.050667, -0.92, -28.13615)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_043" type="MeshInstance3D" parent="." unique_id=1016730884]
+transform = Transform3D(2.449634, 0, -3.9006696, 0, 5.478688, 0, 3.9006696, 0, 2.449634, 5.540552, -0.92, 11.242123)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_044" type="MeshInstance3D" parent="." unique_id=970907932]
+transform = Transform3D(1.024157, 0, -0.6591268, 0, 1.2770054, 0, 0.6591268, 0, 1.024157, -15.976087, -0.92, -18.35103)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_045" type="MeshInstance3D" parent="." unique_id=1154110708]
+transform = Transform3D(1.0535185, 0, 0.4177637, 0, 1.188301, 0, -0.4177637, 0, 1.0535185, 6.4293413, -0.92, -36.63196)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_046" type="MeshInstance3D" parent="." unique_id=265870913]
+transform = Transform3D(-0.612078, 0, 1.7847724, 0, 1.9783344, 0, -1.7847724, 0, -0.612078, -15.157408, -0.92, 15.740517)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_047" type="MeshInstance3D" parent="." unique_id=334083839]
+transform = Transform3D(0.6579257, 0, 2.438167, 0, 2.6478763, 0, -2.438167, 0, 0.6579257, 21.41311, -0.92, 5.835234)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_048" type="MeshInstance3D" parent="." unique_id=867596429]
+transform = Transform3D(-1.9367073, 0, -2.1531937, 0, 3.0365252, 0, 2.1531937, 0, -1.9367073, -22.68726, -0.92, -37.307507)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_049" type="MeshInstance3D" parent="." unique_id=1071627814]
+transform = Transform3D(0.0988066, 0, -0.4838374, 0, 0.4663414, 0, 0.4838374, 0, 0.0988066, -18.027945, -0.92, -28.043417)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_050" type="MeshInstance3D" parent="." unique_id=140224163]
+transform = Transform3D(0.4635355, 0, -4.0843167, 0, 4.88927, 0, 4.0843167, 0, 0.4635355, -20.149803, -0.92, -19.344398)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_051" type="MeshInstance3D" parent="." unique_id=666786875]
+transform = Transform3D(-2.2023163, 0, -5.855441, 0, 7.441078, 0, 5.855441, 0, -2.2023163, 2.681738, -0.92, -38.151157)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_052" type="MeshInstance3D" parent="." unique_id=175932058]
+transform = Transform3D(-8.930903, 0, 0.4112154, 0, 10.634103, 0, -0.4112154, 0, -8.930903, 1.4449817, -0.92, -47.85048)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_053" type="MeshInstance3D" parent="." unique_id=755031088]
+transform = Transform3D(2.8683999, 0, -0.7458922, 0, 3.1075602, 0, 0.7458922, 0, 2.8683999, -17.48969, -0.92, -14.802789)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_054" type="MeshInstance3D" parent="." unique_id=39453141]
+transform = Transform3D(-0.0818677, 0, 1.9802662, 0, 2.0780978, 0, -1.9802662, 0, -0.0818677, 7.628854, -0.92, -31.589169)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_055" type="MeshInstance3D" parent="." unique_id=493919975]
+transform = Transform3D(-0.102527, 0, 1.6373588, 0, 1.7201453, 0, -1.6373588, 0, -0.102527, -13.948732, -0.92, -17.022882)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_056" type="MeshInstance3D" parent="." unique_id=1779869284]
+transform = Transform3D(0.2646436, 0, -1.5539182, 0, 1.6527545, 0, 1.5539182, 0, 0.2646436, -11.447569, -0.92, -37.735825)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_057" type="MeshInstance3D" parent="." unique_id=872691432]
+transform = Transform3D(-1.813586, 0, -1.6209232, 0, 2.5503716, 0, 1.6209232, 0, -1.813586, -23.169142, -0.92, -7.0822744)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_058" type="MeshInstance3D" parent="." unique_id=816129905]
+transform = Transform3D(-1.7718534, 0, 1.8415385, 0, 2.6794918, 0, -1.8415385, 0, -1.7718534, 21.532505, -0.92, 4.227037)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_059" type="MeshInstance3D" parent="." unique_id=586256889]
+transform = Transform3D(2.51533, 0, -0.3410883, 0, 2.6614807, 0, 0.3410883, 0, 2.51533, -16.632368, -0.92, -14.104701)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_060" type="MeshInstance3D" parent="." unique_id=1681524662]
+transform = Transform3D(-1.0362207, 0, -0.8717053, 0, 1.4197983, 0, 0.8717053, 0, -1.0362207, 16.72801, -0.92, -27.350649)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_061" type="MeshInstance3D" parent="." unique_id=187794728]
+transform = Transform3D(0.8211234, 0, 2.369684, 0, 2.6295695, 0, -2.369684, 0, 0.8211234, -14.1896, -0.92, -22.67212)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_063" type="MeshInstance3D" parent="." unique_id=235840871]
+transform = Transform3D(-1.1245317, 0, 2.0244648, 0, 2.4281566, 0, -2.0244648, 0, -1.1245317, -16.406847, -0.92, -14.336472)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_064" type="MeshInstance3D" parent="." unique_id=859193473]
+transform = Transform3D(0.1667425, 0, -1.6847734, 0, 1.7751282, 0, 1.6847734, 0, 0.1667425, 16.929012, -0.92, 5.708745)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_065" type="MeshInstance3D" parent="." unique_id=1155062250]
+transform = Transform3D(2.0940163, 0, -0.9998345, 0, 2.4330287, 0, 0.9998345, 0, 2.0940163, 12.005823, -0.92, 1.7535164)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_066" type="MeshInstance3D" parent="." unique_id=1880993485]
+transform = Transform3D(0.725292, 0, 0.3467598, 0, 0.759183, 0, -0.3467598, 0, 0.725292, -5.6842756, -0.92, 17.475021)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_067" type="MeshInstance3D" parent="." unique_id=1889346954]
+transform = Transform3D(-3.82015, 0, -1.8595966, 0, 5.0536356, 0, 1.8595966, 0, -3.82015, -10.629027, -0.92, -31.742573)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_068" type="MeshInstance3D" parent="." unique_id=259744245]
+transform = Transform3D(0.744811, 0, -1.7256716, 0, 1.9707162, 0, 1.7256716, 0, 0.744811, 6.824704, -0.92, -36.26335)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_069" type="MeshInstance3D" parent="." unique_id=781509816]
+transform = Transform3D(0.1684254, 0, -2.057528, 0, 2.1645494, 0, 2.057528, 0, 0.1684254, -13.599116, -0.92, -23.670118)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_070" type="MeshInstance3D" parent="." unique_id=205183712]
+transform = Transform3D(1.4017445, 0, 1.4809678, 0, 2.1380694, 0, -1.4809678, 0, 1.4017445, -2.9642758, -0.92, -35.264755)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_071" type="MeshInstance3D" parent="." unique_id=494175522]
+transform = Transform3D(-0.8979135, 0, 0.1660629, 0, 0.8623232, 0, -0.1660629, 0, -0.8979135, -4.1445045, -0.92, 22.347939)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_073" type="MeshInstance3D" parent="." unique_id=324885938]
+transform = Transform3D(0.833122, 0, 2.508257, 0, 2.7712047, 0, -2.508257, 0, 0.833122, 6.1944637, -0.92, -38.74898)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_074" type="MeshInstance3D" parent="." unique_id=265711005]
+transform = Transform3D(-1.6893497, 0, -0.6643354, 0, 1.9033355, 0, 0.6643354, 0, -1.6893497, -9.194443, -0.92, 21.701056)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_075" type="MeshInstance3D" parent="." unique_id=490041375]
+transform = Transform3D(0.6346277, 0, -1.5705118, 0, 1.7760555, 0, 1.5705118, 0, 0.6346277, -24.04569, -0.92, 12.199379)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_076" type="MeshInstance3D" parent="." unique_id=481004314]
+transform = Transform3D(-1.3865448, 0, -2.1899877, 0, 2.7177496, 0, 2.1899877, 0, -1.3865448, -13.868891, -0.92, 10.102018)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_077" type="MeshInstance3D" parent="." unique_id=1588724376]
+transform = Transform3D(5.2014537, 0, 4.3374248, 0, 8.05568, 0, -4.3374248, 0, 5.2014537, -22.137733, -0.92, 3.137775)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_078" type="MeshInstance3D" parent="." unique_id=1174262305]
+transform = Transform3D(2.8435974, 0, 0.1395112, 0, 2.9851193, 0, -0.1395112, 0, 2.8435974, -20.953428, -0.92, -11.062231)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_079" type="MeshInstance3D" parent="." unique_id=1531176220]
+transform = Transform3D(0.5396105, 0, 1.7587827, 0, 1.9289393, 0, -1.7587827, 0, 0.5396105, -20.266619, -0.92, -29.521616)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_080" type="MeshInstance3D" parent="." unique_id=904787806]
+transform = Transform3D(-2.8820856, 0, 0.436885, 0, 3.0564106, 0, -0.436885, 0, -2.8820856, -8.103792, -0.92, 17.764914)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_081" type="MeshInstance3D" parent="." unique_id=2009112171]
+transform = Transform3D(1.5261576, 0, 1.1872038, 0, 2.0273404, 0, -1.1872038, 0, 1.5261576, -3.2837186, -0.92, -43.925137)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_082" type="MeshInstance3D" parent="." unique_id=516121130]
+transform = Transform3D(-0.0259662, 0, 0.5342084, 0, 0.5050746, 0, -0.5342084, 0, -0.0259662, -16.433962, -0.92, -12.174097)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_083" type="MeshInstance3D" parent="." unique_id=1673179171]
+transform = Transform3D(-0.0408471, 0, 0.3660019, 0, 0.3477793, 0, -0.3660019, 0, -0.0408471, -18.620285, -0.92, -17.60667)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_084" type="MeshInstance3D" parent="." unique_id=1488066532]
+transform = Transform3D(1.1172656, 0, 0.9691319, 0, 1.5507634, 0, -0.9691319, 0, 1.1172656, 16.427143, -0.92, -40.135986)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_085" type="MeshInstance3D" parent="." unique_id=625463559]
+transform = Transform3D(-0.4256808, 0, -0.2192543, 0, 0.452181, 0, 0.2192543, 0, -0.4256808, -12.856423, -0.92, -34.757915)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_086" type="MeshInstance3D" parent="." unique_id=517076583]
+transform = Transform3D(0.2505308, 0, -2.8469434, 0, 2.9965775, 0, 2.8469434, 0, 0.2505308, -13.081004, -0.92, -2.4138322)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_087" type="MeshInstance3D" parent="." unique_id=1949107034]
+transform = Transform3D(-1.496921, 0, -0.8388563, 0, 1.7991766, 0, 0.8388563, 0, -1.496921, -17.526436, -0.92, 11.90275)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_088" type="MeshInstance3D" parent="." unique_id=1331470353]
+transform = Transform3D(-0.263416, 0, 1.2097929, 0, 1.2981975, 0, -1.2097929, 0, -0.263416, 11.597443, -0.92, 7.098008)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_089" type="MeshInstance3D" parent="." unique_id=1043601538]
+transform = Transform3D(0.1490408, 0, 0.355644, 0, 0.3641513, 0, -0.355644, 0, 0.1490408, -17.224226, -0.92, -3.0754094)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_090" type="MeshInstance3D" parent="." unique_id=76195074]
+transform = Transform3D(7.994231, 0, -3.7832956, 0, 10.519798, 0, 3.7832956, 0, 7.994231, -19.647892, -0.92, -44.179325)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_091" type="MeshInstance3D" parent="." unique_id=2095496841]
+transform = Transform3D(-0.3946046, 0, -0.5373208, 0, 0.6295532, 0, 0.5373208, 0, -0.3946046, -11.8313465, -0.92, -35.17784)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_092" type="MeshInstance3D" parent="." unique_id=1123934679]
+transform = Transform3D(-1.3326288, 0, 0.6536786, 0, 1.556317, 0, -0.6536786, 0, -1.3326288, -20.806631, -0.92, 7.815236)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_093" type="MeshInstance3D" parent="." unique_id=1698900722]
+transform = Transform3D(-0.1984897, 0, -0.6955812, 0, 0.6830923, 0, 0.6955812, 0, -0.1984897, 14.410392, -0.92, 2.3694053)
+cast_shadow = 0
+mesh = ExtResource("11_lwqwf")
+
+[node name="За оградой • лесополоса_094" type="MeshInstance3D" parent="." unique_id=1114677575]
+transform = Transform3D(4.0090103, 0, 0.9587892, 0, 4.9029856, 0, -0.9587892, 0, 4.0090103, 6.6636906, -0.92, 20.255415)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • лесополоса_095" type="MeshInstance3D" parent="." unique_id=1482732931]
+transform = Transform3D(0.9503561, 0, 0.8277133, 0, 1.3214048, 0, -0.8277133, 0, 0.9503561, -3.8464477, -0.92, 12.41926)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_096" type="MeshInstance3D" parent="." unique_id=1223375026]
+transform = Transform3D(-2.6402159, 0, 0.0998849, 0, 2.7702668, 0, -0.0998849, 0, -2.6402159, 7.983168, -0.92, -48.127262)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • лесополоса_097" type="MeshInstance3D" parent="." unique_id=327448027]
+transform = Transform3D(0.7494817, 0, -1.0948277, 0, 1.3911488, 0, 1.0948277, 0, 0.7494817, -16.49998, -0.92, -0.9593496)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка" type="MeshInstance3D" parent="." unique_id=929015498]
+transform = Transform3D(0.2268722, 0, -0.9948227, 0, 1.1175228, 0, 0.9948227, 0, 0.2268722, 17.983637, -0.76, -16.531937)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_001" type="MeshInstance3D" parent="." unique_id=26947738]
+transform = Transform3D(0.9669296, 0, 0.4838298, 0, 0.7845558, 0, -0.4838298, 0, 0.9669296, 16.779562, -0.76, -28.913626)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_002" type="MeshInstance3D" parent="." unique_id=197342191]
+transform = Transform3D(-0.5986852, 0, 0.9054042, 0, 1.0023147, 0, -0.9054042, 0, -0.5986852, 14.952946, -0.76, -10.852427)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_003" type="MeshInstance3D" parent="." unique_id=1690802165]
+transform = Transform3D(0.91673, 0, -0.2016259, 0, 1.1058456, 0, 0.2016259, 0, 0.91673, 11.425677, -0.76, -4.491401)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_004" type="MeshInstance3D" parent="." unique_id=1735237849]
+transform = Transform3D(1.2362381, 0, 0.0706306, 0, 0.9264308, 0, -0.0706306, 0, 1.2362381, 17.010263, -0.76, -2.0769103)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_005" type="MeshInstance3D" parent="." unique_id=1541520784]
+transform = Transform3D(-0.4642807, 0, -0.633389, 0, 1.0481967, 0, 0.633389, 0, -0.4642807, 16.459929, -0.76, -8.081738)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_006" type="MeshInstance3D" parent="." unique_id=761841774]
+transform = Transform3D(-0.7385362, 0, 0.8735296, 0, 1.0147142, 0, -0.8735296, 0, -0.7385362, 10.757703, -0.76, -2.9354646)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_007" type="MeshInstance3D" parent="." unique_id=531119273]
+transform = Transform3D(0.0149939, 0, 0.9107143, 0, 0.8439721, 0, -0.9107143, 0, 0.0149939, 12.362694, -0.76, -6.3249173)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_008" type="MeshInstance3D" parent="." unique_id=86386644]
+transform = Transform3D(0.9458206, 0, -0.3434578, 0, 1.1288723, 0, 0.3434578, 0, 0.9458206, 14.273571, -0.76, -22.589417)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_009" type="MeshInstance3D" parent="." unique_id=270275900]
+transform = Transform3D(1.0233446, 0, -0.6497575, 0, 1.1243511, 0, 0.6497575, 0, 1.0233446, 13.075586, -0.76, -26.060602)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_010" type="MeshInstance3D" parent="." unique_id=122596382]
+transform = Transform3D(-0.9713226, 0, -0.4504906, 0, 0.8282456, 0, 0.4504906, 0, -0.9713226, 15.131544, -0.76, -28.004057)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_011" type="MeshInstance3D" parent="." unique_id=1671721012]
+transform = Transform3D(-0.7669971, 0, 0.8468799, 0, 0.819574, 0, -0.8468799, 0, -0.7669971, 14.564592, -0.76, 6.485889)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_012" type="MeshInstance3D" parent="." unique_id=825451821]
+transform = Transform3D(-0.8080415, 0, 0.2833131, 0, 0.981425, 0, -0.2833131, 0, -0.8080415, 15.914552, -0.76, -21.801598)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_013" type="MeshInstance3D" parent="." unique_id=956677530]
+transform = Transform3D(-0.8210396, 0, 0.9040343, 0, 0.7279241, 0, -0.9040343, 0, -0.8210396, 17.678467, -0.76, -4.220356)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_014" type="MeshInstance3D" parent="." unique_id=1712762475]
+transform = Transform3D(0.2638496, 0, 1.0705192, 0, 1.1794077, 0, -1.0705192, 0, 0.2638496, 11.894698, -0.76, -12.545879)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_015" type="MeshInstance3D" parent="." unique_id=104214849]
+transform = Transform3D(0.9904971, 0, -0.8918398, 0, 0.8229166, 0, 0.8918398, 0, 0.9904971, 10.368829, -0.76, -8.723257)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_016" type="MeshInstance3D" parent="." unique_id=1794326891]
+transform = Transform3D(-1.084705, 0, -0.3658739, 0, 0.832086, 0, 0.3658739, 0, -1.084705, 18.11894, -0.76, -29.3644)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_017" type="MeshInstance3D" parent="." unique_id=799383630]
+transform = Transform3D(0.8177502, 0, 0.294702, 0, 0.7978088, 0, -0.294702, 0, 0.8177502, 14.559181, -0.76, -13.731616)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_018" type="MeshInstance3D" parent="." unique_id=1610370311]
+transform = Transform3D(-0.4002227, 0, 1.0805492, 0, 1.151897, 0, -1.0805492, 0, -0.4002227, 15.818859, -0.76, 1.9962054)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_019" type="MeshInstance3D" parent="." unique_id=1942777905]
+transform = Transform3D(-0.8484522, 0, 0.8988492, 0, 0.7896984, 0, -0.8988492, 0, -0.8484522, 17.458588, -0.76, 5.128231)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_020" type="MeshInstance3D" parent="." unique_id=679259525]
+transform = Transform3D(1.3101805, 0, -0.0984257, 0, 0.6787898, 0, 0.0984257, 0, 1.3101805, 17.559664, -0.76, -11.679966)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_021" type="MeshInstance3D" parent="." unique_id=168754207]
+transform = Transform3D(0.0292343, 0, -0.8379549, 0, 1.0525546, 0, 0.8379549, 0, 0.0292343, 13.916766, -0.76, -21.021242)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_022" type="MeshInstance3D" parent="." unique_id=1421166564]
+transform = Transform3D(0.3306241, 0, 0.9593201, 0, 0.6813299, 0, -0.9593201, 0, 0.3306241, 14.235544, -0.76, -20.15647)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_023" type="MeshInstance3D" parent="." unique_id=1032591452]
+transform = Transform3D(0.3952454, 0, -0.8822411, 0, 0.6925933, 0, 0.8822411, 0, 0.3952454, 17.714262, -0.76, 7.7575054)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_024" type="MeshInstance3D" parent="." unique_id=993731776]
+transform = Transform3D(-0.849182, 0, 0.7331612, 0, 1.1099488, 0, -0.7331612, 0, -0.849182, 11.844732, -0.76, -19.660141)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_025" type="MeshInstance3D" parent="." unique_id=1004512906]
+transform = Transform3D(0.27786, 0, 1.2455901, 0, 0.8253176, 0, -1.2455901, 0, 0.27786, 16.258835, -0.76, 3.9936104)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_026" type="MeshInstance3D" parent="." unique_id=1985806979]
+transform = Transform3D(0.8067108, 0, 1.035515, 0, 0.9709045, 0, -1.035515, 0, 0.8067108, 12.364355, -0.76, 3.2762382)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_027" type="MeshInstance3D" parent="." unique_id=1323144767]
+transform = Transform3D(-0.3264864, 0, 1.00626, 0, 0.7264678, 0, -1.00626, 0, -0.3264864, 14.408598, -0.76, -28.528025)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_028" type="MeshInstance3D" parent="." unique_id=1343363471]
+transform = Transform3D(0.2881196, 0, 0.9269648, 0, 1.1915941, 0, -0.9269648, 0, 0.2881196, 14.702848, -0.76, -30.56176)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_029" type="MeshInstance3D" parent="." unique_id=1664292594]
+transform = Transform3D(-0.7107798, 0, 0.6098012, 0, 0.8110009, 0, -0.6098012, 0, -0.7107798, 14.406205, -0.76, -30.610186)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_030" type="MeshInstance3D" parent="." unique_id=349479897]
+transform = Transform3D(-0.9745311, 0, -0.2673088, 0, 0.7845958, 0, 0.2673088, 0, -0.9745311, 17.806797, -0.76, -3.4728)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_031" type="MeshInstance3D" parent="." unique_id=946332167]
+transform = Transform3D(-0.6780632, 0, 0.8446708, 0, 0.7855596, 0, -0.8446708, 0, -0.6780632, 12.081445, -0.76, -23.524961)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_032" type="MeshInstance3D" parent="." unique_id=1099555107]
+transform = Transform3D(-0.8336906, 0, 0.5690994, 0, 0.9332489, 0, -0.5690994, 0, -0.8336906, 17.36876, -0.76, -31.966484)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_033" type="MeshInstance3D" parent="." unique_id=1376911334]
+transform = Transform3D(-0.8464836, 0, -0.3908073, 0, 0.7000186, 0, 0.3908073, 0, -0.8464836, 15.3196125, -0.76, 2.2299805)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_034" type="MeshInstance3D" parent="." unique_id=1947582837]
+transform = Transform3D(1.2478659, 0, -0.4647612, 0, 0.9802768, 0, 0.4647612, 0, 1.2478659, 13.053191, -0.76, 2.151842)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_035" type="MeshInstance3D" parent="." unique_id=1863224381]
+transform = Transform3D(0.9118835, 0, 0.8887696, 0, 1.0525084, 0, -0.8887696, 0, 0.9118835, 12.272463, -0.76, 0.8927629)
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_036" type="MeshInstance3D" parent="." unique_id=440214389]
+transform = Transform3D(0.0401717, 0, 1.3226763, 0, 1.2060969, 0, -1.3226763, 0, 0.0401717, 14.427534, -0.76, -4.1916695)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_037" type="MeshInstance3D" parent="." unique_id=1121428014]
+transform = Transform3D(-0.7388785, 0, 1.0920455, 0, 0.8159074, 0, -1.0920455, 0, -0.7388785, 17.967175, -0.76, 2.9494286)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_038" type="MeshInstance3D" parent="." unique_id=2067543015]
+transform = Transform3D(-0.1362215, 0, -1.3006924, 0, 1.0236915, 0, 1.3006924, 0, -0.1362215, 17.936018, -0.76, -15.282709)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • опушка_039" type="MeshInstance3D" parent="." unique_id=665712152]
+transform = Transform3D(-0.4021575, 0, 0.824178, 0, 0.8706173, 0, -0.824178, 0, -0.4021575, 12.891762, -0.76, -8.664223)
+mesh = ExtResource("10_wk0sk")
+
+[node name="Второй ярус вдали" type="MeshInstance3D" parent="." unique_id=980971761]
+transform = Transform3D(-3.6510267, 0, 0.2008336, 0, 6.0582037, 0, -0.2008336, 0, -3.6510267, 2.4682534, -0.55, -30.419392)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_002" type="MeshInstance3D" parent="." unique_id=1660841509]
+transform = Transform3D(-1.9553126, 0, 3.6571436, 0, 5.604656, 0, -3.6571436, 0, -1.9553126, -12.709338, -0.55, 6.717756)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_003" type="MeshInstance3D" parent="." unique_id=1422455120]
+transform = Transform3D(-4.3357615, 0, -2.2688792, 0, 5.9405174, 0, 2.2688792, 0, -4.3357615, -8.42647, -0.55, 7.501116)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_004" type="MeshInstance3D" parent="." unique_id=77686587]
+transform = Transform3D(3.4200056, 0, 1.3245769, 0, 4.942714, 0, -1.3245769, 0, 3.4200056, -5.0370445, -0.55, 6.31198)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_005" type="MeshInstance3D" parent="." unique_id=1548005787]
+transform = Transform3D(0.1243848, 0, -5.3005023, 0, 3.8696775, 0, 5.3005023, 0, 0.1243848, -1.0812896, -0.55, 5.6982164)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_006" type="MeshInstance3D" parent="." unique_id=142024197]
+transform = Transform3D(2.8525193, 0, -2.862781, 0, 5.716382, 0, 2.862781, 0, 2.8525193, -0.1170047, -0.55, -32.22592)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_007" type="MeshInstance3D" parent="." unique_id=1889186016]
+transform = Transform3D(3.0559652, 0, 3.4305537, 0, 4.056795, 0, -3.4305537, 0, 3.0559652, -0.824018, -0.55, 7.1966314)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_008" type="MeshInstance3D" parent="." unique_id=664542834]
+transform = Transform3D(-3.4965863, 0, -4.0074935, 0, 5.318726, 0, 4.0074935, 0, -3.4965863, -1.7625974, -0.55, -30.622107)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_009" type="MeshInstance3D" parent="." unique_id=1751877314]
+transform = Transform3D(2.2071428, 0, 3.3822792, 0, 5.3127213, 0, -3.3822792, 0, 2.2071428, -10.034954, -0.55, -30.16737)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_010" type="MeshInstance3D" parent="." unique_id=762706738]
+transform = Transform3D(1.2178639, 0, -3.7105885, 0, 3.9754643, 0, 3.7105885, 0, 1.2178639, -0.0320656, -0.55, -29.63553)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_011" type="MeshInstance3D" parent="." unique_id=165319818]
+transform = Transform3D(5.5108476, 0, 1.1018386, 0, 5.1760044, 0, -1.1018386, 0, 5.5108476, -4.199553, -0.55, 6.227221)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_012" type="MeshInstance3D" parent="." unique_id=146703938]
+transform = Transform3D(0.112631, 0, 5.1611958, 0, 3.9708352, 0, -5.1611958, 0, 0.112631, 3.467996, -0.55, -30.204567)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_013" type="MeshInstance3D" parent="." unique_id=1134016320]
+transform = Transform3D(4.179045, 0, -3.5026891, 0, 6.0710793, 0, 3.5026891, 0, 4.179045, -12.689892, -0.55, 7.322812)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_014" type="MeshInstance3D" parent="." unique_id=831834319]
+transform = Transform3D(-4.1390057, 0, 0.0943092, 0, 3.9675045, 0, -0.0943092, 0, -4.1390057, 12.319676, -0.55, -30.690557)
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_015" type="MeshInstance3D" parent="." unique_id=887917776]
+transform = Transform3D(-3.4186172, 0, 3.404594, 0, 3.7042212, 0, -3.404594, 0, -3.4186172, 7.0228233, -0.55, -30.05574)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_016" type="MeshInstance3D" parent="." unique_id=920182737]
+transform = Transform3D(3.0592265, 0, -3.668399, 0, 5.9368834, 0, 3.668399, 0, 3.0592265, 12.575509, -0.55, -29.239202)
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_017" type="MeshInstance3D" parent="." unique_id=1425360868]
+transform = Transform3D(2.8402271, 0, -3.3596275, 0, 4.334106, 0, 3.3596275, 0, 2.8402271, 6.047253, -0.55, -32.74942)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_019" type="MeshInstance3D" parent="." unique_id=1422312591]
+transform = Transform3D(-2.9758031, 0, 2.8053648, 0, 5.972356, 0, -2.8053648, 0, -2.9758031, -6.3428545, -0.55, 6.0076303)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_020" type="MeshInstance3D" parent="." unique_id=1363390060]
+transform = Transform3D(4.9017777, 0, 2.8585527, 0, 5.853499, 0, -2.8585527, 0, 4.9017777, -5.782808, -0.55, 6.27267)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_021" type="MeshInstance3D" parent="." unique_id=2066745603]
+transform = Transform3D(4.4708824, 0, -2.055958, 0, 4.2735925, 0, 2.055958, 0, 4.4708824, -10.205826, -0.55, 6.3596416)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_023" type="MeshInstance3D" parent="." unique_id=691771334]
+transform = Transform3D(-0.770449, 0, 4.757988, 0, 6.1637344, 0, -4.757988, 0, -0.770449, -14.977829, -0.55, -30.84456)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_024" type="MeshInstance3D" parent="." unique_id=1450303218]
+transform = Transform3D(4.0846744, 0, -2.2242923, 0, 4.5049753, 0, 2.2242923, 0, 4.0846744, 5.7664495, -0.55, -29.585337)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_025" type="MeshInstance3D" parent="." unique_id=973589870]
+transform = Transform3D(1.169075, 0, -4.6391788, 0, 5.5648303, 0, 4.6391788, 0, 1.169075, 11.46501, -0.55, 5.849019)
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_026" type="MeshInstance3D" parent="." unique_id=213272432]
+transform = Transform3D(0.6112822, 0, -5.643029, 0, 4.216484, 0, 5.643029, 0, 0.6112822, -12.429034, -0.55, -32.63558)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_027" type="MeshInstance3D" parent="." unique_id=601921538]
+transform = Transform3D(-4.0718536, 0, -0.3151343, 0, 4.941154, 0, 0.3151343, 0, -4.0718536, -3.4793477, -0.55, 6.730057)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_029" type="MeshInstance3D" parent="." unique_id=552426922]
+transform = Transform3D(-3.3730571, 0, -4.3166456, 0, 5.2949853, 0, 4.3166456, 0, -3.3730571, -9.113595, -0.55, -31.747398)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_030" type="MeshInstance3D" parent="." unique_id=1910178147]
+transform = Transform3D(2.3971524, 0, 4.475313, 0, 4.723751, 0, -4.475313, 0, 2.3971524, -6.8125086, -0.55, -29.874557)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_031" type="MeshInstance3D" parent="." unique_id=1683656702]
+transform = Transform3D(-4.713908, 0, 0.1218006, 0, 3.880829, 0, -0.1218006, 0, -4.713908, -3.6945193, -0.55, -32.823296)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_032" type="MeshInstance3D" parent="." unique_id=1892107701]
+transform = Transform3D(-3.8544393, 0, 3.835569, 0, 5.7000527, 0, -3.835569, 0, -3.8544393, -2.3708382, -0.55, 5.060819)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_034" type="MeshInstance3D" parent="." unique_id=1513815477]
+transform = Transform3D(-2.1809752, 0, -3.591386, 0, 5.6473217, 0, 3.591386, 0, -2.1809752, -4.6668143, -0.55, 5.3382993)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_035" type="MeshInstance3D" parent="." unique_id=1647455952]
+transform = Transform3D(-0.9287899, 0, 3.531962, 0, 4.663306, 0, -3.531962, 0, -0.9287899, -6.6004834, -0.55, 7.040876)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_036" type="MeshInstance3D" parent="." unique_id=166652247]
+transform = Transform3D(-3.602142, 0, 1.0941076, 0, 3.846943, 0, -1.0941076, 0, -3.602142, -5.8365145, -0.55, 7.3742495)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_037" type="MeshInstance3D" parent="." unique_id=953065233]
+transform = Transform3D(3.5632932, 0, 1.1639814, 0, 3.7935631, 0, -1.1639814, 0, 3.5632932, -6.608794, -0.55, -30.998098)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_038" type="MeshInstance3D" parent="." unique_id=1599089801]
+transform = Transform3D(-4.0343432, 0, -2.259634, 0, 4.5946383, 0, 2.259634, 0, -4.0343432, 13.520898, -0.55, 8.196527)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_039" type="MeshInstance3D" parent="." unique_id=1037468146]
+transform = Transform3D(-1.0070256, 0, 5.6646805, 0, 5.131592, 0, -5.6646805, 0, -1.0070256, -3.5050015, -0.55, -30.205929)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_040" type="MeshInstance3D" parent="." unique_id=676625588]
+transform = Transform3D(-0.5478435, 0, 5.701942, 0, 4.3097177, 0, -5.701942, 0, -0.5478435, -0.9916558, -0.55, 7.657992)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_041" type="MeshInstance3D" parent="." unique_id=261624910]
+transform = Transform3D(-5.689807, 0, -0.148045, 0, 4.2576103, 0, 0.148045, 0, -5.689807, 12.461514, -0.55, 8.231457)
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_042" type="MeshInstance3D" parent="." unique_id=858932692]
+transform = Transform3D(-2.26442, 0, -3.9696543, 0, 3.521325, 0, 3.9696543, 0, -2.26442, -14.70184, -0.55, -30.78315)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_045" type="MeshInstance3D" parent="." unique_id=298503386]
+transform = Transform3D(3.0755472, 0, -3.8286197, 0, 5.963936, 0, 3.8286197, 0, 3.0755472, -14.473674, -0.55, 6.648621)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_046" type="MeshInstance3D" parent="." unique_id=772595056]
+transform = Transform3D(-0.1203214, 0, 4.0807357, 0, 6.03849, 0, -4.0807357, 0, -0.1203214, 8.476213, -0.55, -30.792967)
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_047" type="MeshInstance3D" parent="." unique_id=897476762]
+transform = Transform3D(0.4243636, 0, 4.3155136, 0, 4.0491343, 0, -4.3155136, 0, 0.4243636, -5.8105025, -0.55, -29.324665)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_048" type="MeshInstance3D" parent="." unique_id=1927038513]
+transform = Transform3D(5.559711, 0, -0.3914312, 0, 4.3129206, 0, 0.3914312, 0, 5.559711, -7.408604, -0.55, -31.361555)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_049" type="MeshInstance3D" parent="." unique_id=2026807460]
+transform = Transform3D(4.6176505, 0, -0.7797952, 0, 6.002736, 0, 0.7797952, 0, 4.6176505, 13.235339, -0.55, 7.9819617)
+mesh = ExtResource("12_21yfi")
+
+[node name="Второй ярус вдали_050" type="MeshInstance3D" parent="." unique_id=1648786063]
+transform = Transform3D(5.5670485, 0, -0.678507, 0, 3.4912832, 0, 0.678507, 0, 5.5670485, -14.44284, -0.55, 6.600509)
+cast_shadow = 0
+mesh = ExtResource("12_21yfi")
+
+[node name="За оградой • низкая поросль" type="MeshInstance3D" parent="." unique_id=1371832309]
+transform = Transform3D(-0.7515606, 0, 1.0504, 0, 0.9741826, 0, -1.0504, 0, -0.7515606, 5.090805, -0.32, -28.928822)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_001" type="MeshInstance3D" parent="." unique_id=549586896]
+transform = Transform3D(0.8837557, 0, -0.440071, 0, 0.8123934, 0, 0.440071, 0, 0.8837557, -3.9872828, -0.32, -31.57585)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_002" type="MeshInstance3D" parent="." unique_id=1316680506]
+transform = Transform3D(-0.42349, 0, -0.9319489, 0, 0.6854628, 0, 0.9319489, 0, -0.42349, -1.1175001, -0.32, -29.406614)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_003" type="MeshInstance3D" parent="." unique_id=895559480]
+transform = Transform3D(-1.2260638, 0, 0.1830868, 0, 0.8271193, 0, -0.1830868, 0, -1.2260638, 0.3216496, -0.32, -29.8787)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_004" type="MeshInstance3D" parent="." unique_id=1066175842]
+transform = Transform3D(-0.0489932, 0, -1.2489482, 0, 0.8634836, 0, 1.2489482, 0, -0.0489932, -2.4859262, -0.32, -30.25416)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_005" type="MeshInstance3D" parent="." unique_id=504706927]
+transform = Transform3D(-0.7988053, 0, -0.5903872, 0, 0.6985908, 0, 0.5903872, 0, -0.7988053, 2.225149, -0.32, -31.246332)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_006" type="MeshInstance3D" parent="." unique_id=1681600659]
+transform = Transform3D(-0.7048824, 0, 0.2133194, 0, 0.639103, 0, -0.2133194, 0, -0.7048824, -3.044333, -0.32, -28.892384)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_007" type="MeshInstance3D" parent="." unique_id=153418889]
+transform = Transform3D(-0.1668334, 0, -0.9801588, 0, 0.6983446, 0, 0.9801588, 0, -0.1668334, -4.111737, -0.32, -30.94298)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_008" type="MeshInstance3D" parent="." unique_id=1205003585]
+transform = Transform3D(0.8557183, 0, 0.9970939, 0, 0.6518282, 0, -0.9970939, 0, 0.8557183, 2.7882373, -0.32, -29.719479)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_009" type="MeshInstance3D" parent="." unique_id=1400292821]
+transform = Transform3D(-0.5765719, 0, 0.4849202, 0, 0.6264894, 0, -0.4849202, 0, -0.5765719, 0.539128, -0.32, -31.131002)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_010" type="MeshInstance3D" parent="." unique_id=55952232]
+transform = Transform3D(0.0589258, 0, -1.1870538, 0, 0.8636898, 0, 1.1870538, 0, 0.0589258, 2.0072522, -0.32, -29.233095)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="За оградой • низкая поросль_011" type="MeshInstance3D" parent="." unique_id=1639023352]
+transform = Transform3D(-1.1975952, 0, 0.277091, 0, 0.8974955, 0, -0.277091, 0, -1.1975952, -3.8246095, -0.32, -28.898796)
+cast_shadow = 0
+mesh = ExtResource("10_wk0sk")
+
+[node name="flowers_0" type="MultiMeshInstance3D" parent="." unique_id=1051839786]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_amir6")
+
+[node name="flowers_1" type="MultiMeshInstance3D" parent="." unique_id=270465992]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_d1xss")
+
+[node name="flowers_2" type="MultiMeshInstance3D" parent="." unique_id=1776722942]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_8sumw")
+
+[node name="flowers_3" type="MultiMeshInstance3D" parent="." unique_id=1304222710]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_rml78")
+
+[node name="flowers_4" type="MultiMeshInstance3D" parent="." unique_id=447763893]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_l2oa7")
+
+[node name="flowers_5" type="MultiMeshInstance3D" parent="." unique_id=1929532663]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_34nkt")
+
+[node name="plantain" type="MultiMeshInstance3D" parent="." unique_id=448355096]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_cfenm")
+
+[node name="Сухие листья" type="MeshInstance3D" parent="." unique_id=1758426802]
+mesh = ExtResource("20_sdm7i")

@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/minigames/night_garden_yard.tscn" id="1_arena"]
+[ext_resource type="Script" path="res://scripts/minigames/arena_fight.gd" id="2_match"]
+[ext_resource type="Script" path="res://scripts/minigames/arena_duelist.gd" id="3_duelist"]
+[ext_resource type="Resource" path="res://assets/minigames/fighters/temych/temych.tres" id="4_temych"]
+[ext_resource type="Resource" path="res://assets/minigames/fighters/kot/kot.tres" id="5_kot"]
+[ext_resource type="PackedScene" path="res://scenes/minigames/fight_header.tscn" id="6_header"]
+[ext_resource type="Script" path="res://stage/scripts/stage_setup.gd" id="7_stage"]
+[ext_resource type="Texture2D" path="res://stage/art/bg_dacha_night.png" id="8_background"]
+[ext_resource type="Script" path="res://scripts/minigames/night_garden_foreground.gd" id="9_foreground"]
+
+[sub_resource type="AudioStreamPolyphonic" id="FightSounds"]
+polyphony = 8
+
+[sub_resource type="Shader" id="Shader_shadow"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
+
+void fragment() {
+	vec2 p = (UV - vec2(0.5)) * 2.0;
+	ALBEDO = vec3(0.008, 0.016, 0.022);
+	ALPHA = 0.73 * (1.0 - smoothstep(0.0, 0.94, dot(p, p)));
+}"
+
+[sub_resource type="ShaderMaterial" id="Material_shadow"]
+shader = SubResource("Shader_shadow")
+
+[sub_resource type="QuadMesh" id="Mesh_shadow"]
+material = SubResource("Material_shadow")
+size = Vector2(1.63, 0.64)
+
+[sub_resource type="StyleBoxFlat" id="Style_controls"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.023, 0.051, 0.063, 0.86)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_modal"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.046, 0.082, 0.1, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.39, 0.42, 0.87)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="NightGardenFight" type="Node3D"]
+script = ExtResource("2_match")
+player_profile = ExtResource("4_temych")
+opponent_profile = ExtResource("5_kot")
+
+[node name="FightAudio" type="AudioStreamPlayer" parent="."]
+stream = SubResource("FightSounds")
+
+[node name="Arena" parent="." instance=ExtResource("1_arena")]
+
+[node name="Player" type="Node3D" parent="."]
+script = ExtResource("3_duelist")
+
+[node name="Shadow" type="MeshInstance3D" parent="Player"]
+visible = false
+position = Vector3(0, 0.019, 0)
+rotation = Vector3(-1.5707964, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_shadow")
+
+[node name="Sprite3D" type="Sprite3D" parent="Player"]
+texture_filter = 1
+shaded = true
+layers = 2
+
+[node name="Opponent" type="Node3D" parent="."]
+script = ExtResource("3_duelist")
+
+[node name="Shadow" type="MeshInstance3D" parent="Opponent"]
+visible = false
+position = Vector3(0, 0.019, 0)
+rotation = Vector3(-1.5707964, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_shadow")
+
+[node name="Sprite3D" type="Sprite3D" parent="Opponent"]
+texture_filter = 1
+shaded = true
+layers = 2
+
+[node name="Stage" type="Node3D" parent="." node_paths=PackedStringArray("fighter_a", "fighter_b", "camera")]
+script = ExtResource("7_stage")
+bg_texture = ExtResource("8_background")
+seam_row = 0.68
+rest_camera_position = Vector3(0, 1.1, 5.9)
+camera_fov_deg = 30.0
+fighter_a = NodePath("../Player/Sprite3D")
+fighter_b = NodePath("../Opponent/Sprite3D")
+camera = NodePath("../Arena/Camera3D")
+porch_x = -0.3
+post_canvas_layer = 5
+
+[node name="Foreground" type="Node3D" parent="."]
+script = ExtResource("9_foreground")
+
+[node name="Fern02" type="MeshInstance3D" parent="Foreground"]
+position = Vector3(-1.85, -0.012, 2.24)
+rotation = Vector3(0, -0.34, 0)
+scale = Vector3(1.2, 1.24, 0.92)
+cast_shadow = 0
+
+[node name="Fern03" type="MeshInstance3D" parent="Foreground"]
+position = Vector3(1.84, -0.015, 2.18)
+rotation = Vector3(0, 0.86, 0)
+scale = Vector3(1.1, 1.4, 0.95)
+cast_shadow = 0
+
+[node name="Grass09" type="MeshInstance3D" parent="Foreground"]
+position = Vector3(-1.64, -0.01, 2.14)
+rotation = Vector3(0, 0.45, 0)
+scale = Vector3(2.8, 2.15, 2.8)
+cast_shadow = 0
+
+[node name="Grass10" type="MeshInstance3D" parent="Foreground"]
+position = Vector3(-2.84, -0.01, 2.19)
+rotation = Vector3(0, -1.1, 0)
+scale = Vector3(2.5, 1.95, 2.5)
+cast_shadow = 0
+
+[node name="Grass11" type="MeshInstance3D" parent="Foreground"]
+position = Vector3(-3.24, -0.01, 2.38)
+rotation = Vector3(0, 0.8, 0)
+scale = Vector3(3.0, 2.25, 3.0)
+cast_shadow = 0
+
+[node name="Grass12" type="MeshInstance3D" parent="Foreground"]
+position = Vector3(1.73, -0.01, 2.04)
+rotation = Vector3(0, -0.41, 0)
+scale = Vector3(2.4, 2.4, 2.4)
+cast_shadow = 0
+
+[node name="Grass13" type="MeshInstance3D" parent="Foreground"]
+position = Vector3(3.17, -0.01, 2.26)
+rotation = Vector3(0, 1.12, 0)
+scale = Vector3(2.4, 1.8, 2.4)
+cast_shadow = 0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Header" parent="HUD" instance=ExtResource("6_header")]
+
+[node name="Message" type="Label" parent="HUD"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.33
+anchor_right = 0.5
+anchor_bottom = 0.33
+offset_left = -330.0
+offset_right = 330.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.026, 0.054, 0.063, 0.95)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Impact" type="Label" parent="HUD"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.46
+anchor_right = 0.5
+anchor_bottom = 0.46
+offset_left = -230.0
+offset_right = 230.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.026, 0.054, 0.063, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Controls" type="PanelContainer" parent="HUD"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -375.0
+offset_top = -61.0
+offset_right = 375.0
+offset_bottom = -18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_controls")
+
+[node name="Keys" type="Label" parent="HUD/Controls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.91, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "A / D  ходьба    ·    Пробел  отскок    ·    ЛКМ  лёгкий    ·    ПКМ  сильный    ·    S  блок    ·    Esc  пауза"
+horizontal_alignment = 1
+
+[node name="Overlay" type="ColorRect" parent="HUD"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.013, 0.03, 0.041, 0.74)
+
+[node name="Card" type="PanelContainer" parent="HUD/Overlay"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -202.0
+offset_top = -112.0
+offset_right = 202.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("Style_modal")
+
+[node name="Body" type="VBoxContainer" parent="HUD/Overlay/Card"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="HUD/Overlay/Card/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.91, 0.75, 1)
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Advice" type="Label" parent="HUD/Overlay/Card/Body"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+text = "Вблизи блокируй тяжёлый удар и отвечай лёгким. Два тяжёлых удара в блок за 2,2 секунды пробивают защиту."
+
+[node name="Resume" type="Button" parent="HUD/Overlay/Card/Body"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Продолжить"
+
+[node name="Restart" type="Button" parent="HUD/Overlay/Card/Body"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Новый матч"
+
+[node name="Exit" type="Button" parent="HUD/Overlay/Card/Body"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Главное меню"
