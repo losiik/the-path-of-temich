@@ -60,9 +60,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _open_casino() -> void:
 	if _casino.open() != OK:
-		$Interaction/Hint/Panel/Label.text = "Казино не открылось · E — повторить"
+		$Interaction/Hint/Panel/Label.text = "Казино не открылось · E / □ — повторить"
 		return
-	$Interaction/Hint/Panel/Label.text = "E   Казино друзей"
+	$Interaction/Hint/Panel/Label.text = "E / □   Казино друзей"
 	_hint.hide()
 	_pause.input_blocked = true
 	get_tree().paused = true

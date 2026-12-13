@@ -110,7 +110,7 @@ func close() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _opened and event.is_action_pressed(&"ui_cancel"):
+	if _opened and (event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause")):
 		get_viewport().set_input_as_handled()
 		close()
 
@@ -287,7 +287,7 @@ func _load_round() -> void:
 	var save := ConfigFile.new()
 	save.load(save_path)
 	var spins: Variant = save.get_value(SECTION, "spins", 0)
-	var symbols: Variant = save.get_value(SECTION, "symbols", null)
+	var symbols: Variant = save.get_value(SECTION, "symbols", PackedInt32Array())
 	if not save.get_value(SECTION, "native_layout", false):
 		if FileAccess.file_exists(OLD_HOST_SAVE):
 			var legacy := FileAccess.open(OLD_HOST_SAVE, FileAccess.READ)
@@ -388,6 +388,7 @@ func _build_board() -> void:
 	_volume_text = _label(_round_view, "75%", Rect2(972, 947, 36, 25), 12, IVORY)
 	_volume_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var slider := HSlider.new()
+	slider.focus_mode = Control.FOCUS_ALL
 	slider.min_value = 0
 	slider.max_value = 1
 	slider.step = .01
@@ -408,6 +409,11 @@ func _build_board() -> void:
 	_label(_spin_button, "⟳", Rect2(0, 8, 82, 49), 36, GOLD, true)
 	_label(_spin_button, "КРУТИТЬ", Rect2(0, 55, 82, 18), 10, GOLD, true)
 	_spin_button.pressed.connect(_spin)
+	_spin_button.focus_neighbor_left = _spin_button.get_path_to(slider)
+	_spin_button.focus_neighbor_top = _spin_button.get_path_to(_back)
+	slider.focus_neighbor_top = slider.get_path_to(_back)
+	slider.focus_neighbor_bottom = slider.get_path_to(_spin_button)
+	_back.focus_neighbor_bottom = _back.get_path_to(_spin_button)
 
 
 func _build_final() -> void:
@@ -424,6 +430,8 @@ func _build_final() -> void:
 	_video.finished.connect(_complete_round)
 	_final_action = _button(_final_view, "Завершить раунд", Rect2(15, 940, 202, 48), 17)
 	_final_action.pressed.connect(_finish_round)
+	_final_action.focus_neighbor_top = _final_action.get_path_to(back)
+	back.focus_neighbor_bottom = back.get_path_to(_final_action)
 
 
 func _place(parent: Control, child: Control, rect: Rect2) -> void:

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/menu_kitchen.png" id="2_background"]
 [ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="3_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/chapter_picker.tscn" id="4_chapters"]
+[ext_resource type="PackedScene" path="res://scenes/ui/roach_controls.tscn" id="5_controls"]
 
 [sub_resource type="Gradient" id="ScrimGradient"]
 offsets = PackedFloat32Array(0, 0.27, 0.52, 1)
@@ -102,6 +103,14 @@ mouse_default_cursor_shape = 2
 text = "Выбор главы"
 alignment = 0
 
+[node name="SettingsButton" type="Button" parent="MenuLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Настройки"
+alignment = 0
+
 [node name="QuitButton" type="Button" parent="MenuLayout"]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
@@ -120,6 +129,10 @@ theme_override_font_sizes/font_size = 18
 visible = false
 layout_mode = 1
 
+[node name="RoachControls" parent="." instance=ExtResource("5_controls")]
+visible = false
+layout_mode = 1
+
 [node name="ConfirmRestart" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
 initial_position = 2
@@ -131,4 +144,5 @@ dialog_text = "Сохранённый прогресс будет заменён
 [connection signal="pressed" from="MenuLayout/StartButton" to="." method="_start_pressed"]
 [connection signal="pressed" from="MenuLayout/ContinueButton" to="." method="_continue_pressed"]
 [connection signal="pressed" from="MenuLayout/ChaptersButton" to="." method="_chapters_pressed"]
+[connection signal="pressed" from="MenuLayout/SettingsButton" to="." method="_open_settings"]
 [connection signal="pressed" from="MenuLayout/QuitButton" to="." method="_quit_pressed"]

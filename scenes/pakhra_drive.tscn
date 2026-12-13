@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pakhra_drive.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/pakhra_road.gd" id="2_road"]
+[ext_resource type="Script" path="res://scripts/pakhra_hud.gd" id="3_hud"]
+[ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="4_theme"]
+[ext_resource type="Script" path="res://scripts/pakhra_audio.gd" id="5_audio"]
+
+[node name="PakhraDrive" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_theme")
+script = ExtResource("1_game")
+
+[node name="DriveAudio" type="Node" parent="."]
+script = ExtResource("5_audio")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.039, 0.059, 0.087, 1)
+
+[node name="Field" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="RoadView" type="TextureRect" parent="Field"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 495.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Viewport" type="SubViewport" parent="Field/RoadView"]
+own_world_3d = true
+gui_disable_input = true
+size = Vector2i(1280, 495)
+render_target_update_mode = 4
+
+[node name="Road" type="Node3D" parent="Field/RoadView/Viewport"]
+script = ExtResource("2_road")
+
+[node name="HUD" type="Control" parent="Field"]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+theme = ExtResource("4_theme")
+script = ExtResource("3_hud")

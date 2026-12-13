@@ -94,7 +94,7 @@ theme_override_styles/panel = SubResource("HintPanel")
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 21
-text = "E   Казино друзей"
+text = "E / □   Казино друзей"
 
 [node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
 

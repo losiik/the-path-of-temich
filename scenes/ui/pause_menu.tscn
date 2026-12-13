@@ -96,5 +96,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
+[node name="GamepadHelp" type="Label" parent="Overlay/Center/Card/Actions"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Левый стик — ходьба · правый — камера
+L2 — бег · ✕ — прыжок · □ — действие · R2 — удар
+↑ — ползти · ← — сесть · ↓ — лечь"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="Overlay/Center/Card/Actions/ResumeButton" to="." method="resume_game"]
 [connection signal="pressed" from="Overlay/Center/Card/Actions/MainMenuButton" to="." method="_main_menu_pressed"]

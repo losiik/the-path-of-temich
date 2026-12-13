@@ -6,9 +6,11 @@ const Save := preload("res://scripts/game_save.gd")
 @onready var _start_button: Button = %StartButton
 @onready var _continue_button: Button = %ContinueButton
 @onready var _chapters_button: Button = %ChaptersButton
+@onready var _settings_button: Button = %SettingsButton
 @onready var _status: Label = %Status
 @onready var _confirm_restart: ConfirmationDialog = %ConfirmRestart
 @onready var _chapter_picker := $ChapterPicker
+@onready var _controls_menu := $RoachControls
 
 var _pending_chapter: StringName
 var _pending_path: String
@@ -20,8 +22,10 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_confirm_restart.get_cancel_button().text = "Отмена"
 	_confirm_restart.confirmed.connect(_load_chapter.bind(Chapters.FIRST_CHAPTER, true))
+	_confirm_restart.canceled.connect(_start_button.grab_focus)
 	_chapter_picker.chapter_selected.connect(_load_chapter.bind(false))
 	_chapter_picker.back_pressed.connect(_close_chapter_picker)
+	_controls_menu.back_pressed.connect(_close_settings)
 	set_process(false)
 	_update_buttons(false)
 	var initial_focus := _start_button if _continue_button.disabled else _continue_button
@@ -29,7 +33,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _chapter_picker.visible and not is_processing() and event.is_action_pressed(&"ui_cancel"):
+	if is_processing() or not event.is_action_pressed(&"ui_cancel"):
+		return
+	if _controls_menu.visible:
+		_close_settings()
+		get_viewport().set_input_as_handled()
+	elif _chapter_picker.visible:
 		_close_chapter_picker()
 		get_viewport().set_input_as_handled()
 
@@ -37,6 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _start_pressed() -> void:
 	if FileAccess.file_exists(Save.path_for(Chapters.FIRST_CHAPTER)):
 		_confirm_restart.popup_centered()
+		_confirm_restart.get_cancel_button().grab_focus()
 	else:
 		_load_chapter(Chapters.FIRST_CHAPTER, true)
 
@@ -61,6 +71,17 @@ func _close_chapter_picker() -> void:
 	_chapter_picker.set_status("")
 	$MenuLayout.show()
 	_chapters_button.grab_focus()
+
+
+func _open_settings() -> void:
+	$MenuLayout.hide()
+	_controls_menu.open()
+
+
+func _close_settings() -> void:
+	_controls_menu.hide()
+	$MenuLayout.show()
+	_settings_button.grab_focus()
 
 
 func _quit_pressed() -> void:
@@ -101,6 +122,10 @@ func _process(_delta: float) -> void:
 
 
 func _enter_chapter(chapter_scene: PackedScene) -> void:
+	if Chapters.CHAPTERS[_pending_chapter].get("standalone_round", false):
+		if get_tree().change_scene_to_packed(chapter_scene) != OK:
+			_show_error("Не удалось открыть главу.")
+		return
 	if _restart or not Save.has_saved_game(_pending_chapter):
 		if Save.start_new_game(_pending_chapter) != OK:
 			_show_error("Не удалось записать сохранение.")
@@ -131,4 +156,5 @@ func _update_buttons(loading: bool) -> void:
 	_start_button.disabled = loading
 	_continue_button.disabled = loading or Save.last_played_chapter() == &""
 	_chapters_button.disabled = loading
+	_settings_button.disabled = loading
 	_chapter_picker.set_loading(loading)

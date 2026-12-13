@@ -20,6 +20,7 @@ const GRAVITY := 18.0
 const JUMP_SPEED := 2.8
 const CAMERA_PITCH_MIN := -1.25
 const CAMERA_PITCH_MAX := -0.08
+const STICK_LOOK_SPEED := 2.65
 # Takeoff and first foot contact in the source animation.
 const JUMP_TAKEOFF := 0.30
 const JUMP_LANDING := 0.80
@@ -58,19 +59,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
 	):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif event.is_action_pressed(&"fight") and is_on_floor() and posture == Posture.STANDING and one_shot == &"":
-		one_shot = FIGHT
-		_play(FIGHT)
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		camera_yaw.rotate_y(-event.relative.x * 0.003)
-		camera_arm.rotation.x = clampf(
-			camera_arm.rotation.x - event.relative.y * 0.003, CAMERA_PITCH_MIN, CAMERA_PITCH_MAX
-		)
+		_rotate_camera(event.relative * 0.003)
+	elif is_on_floor() and one_shot == &"":
+		_read_stance_and_actions(event)
 
 
 func _physics_process(delta: float) -> void:
-	if is_on_floor() and one_shot == &"":
-		_read_stance_and_actions()
+	var look := Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down")
+	_rotate_camera(look * look.length() * STICK_LOOK_SPEED * delta)
 
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
@@ -131,20 +128,30 @@ func restore_checkpoint(checkpoint: Dictionary) -> void:
 		visual.rotation.y = angles.z
 
 
-func _read_stance_and_actions() -> void:
-	if Input.is_action_just_pressed(&"crawl"):
+func _rotate_camera(amount: Vector2) -> void:
+	camera_yaw.rotate_y(-amount.x)
+	camera_arm.rotation.x = clampf(
+		camera_arm.rotation.x - amount.y, CAMERA_PITCH_MIN, CAMERA_PITCH_MAX
+	)
+
+
+func _read_stance_and_actions(event: InputEvent) -> void:
+	if event.is_action_pressed(&"crawl"):
 		_toggle_posture(Posture.CRAWLING)
-	elif Input.is_action_just_pressed(&"sit"):
+	elif event.is_action_pressed(&"sit"):
 		_toggle_posture(Posture.SITTING)
-	elif Input.is_action_just_pressed(&"lie"):
+	elif event.is_action_pressed(&"lie"):
 		_toggle_posture(Posture.LYING)
 
 	if posture != Posture.STANDING:
 		return
-	if Input.is_action_just_pressed(&"jump"):
+	if event.is_action_pressed(&"jump"):
 		jump_pending = true
 		one_shot = JUMP
 		_play(JUMP)
+	elif Input.is_action_just_pressed_by_event(&"fight", event):
+		one_shot = FIGHT
+		_play(FIGHT)
 
 
 func _toggle_posture(next_posture: Posture) -> void:
