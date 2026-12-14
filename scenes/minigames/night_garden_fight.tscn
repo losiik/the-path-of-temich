@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/minigames/duel_controls.gd" id="10_controls"]
+
 [ext_resource type="PackedScene" path="res://scenes/minigames/night_garden_yard.tscn" id="1_arena"]
 [ext_resource type="Script" path="res://scripts/minigames/arena_fight.gd" id="2_match"]
 [ext_resource type="Script" path="res://scripts/minigames/arena_duelist.gd" id="3_duelist"]
@@ -157,6 +159,9 @@ cast_shadow = 0
 [node name="HUD" type="CanvasLayer" parent="."]
 layer = 10
 
+[node name="DuelControls" type="Node" parent="."]
+script = ExtResource("10_controls")
+
 [node name="Header" parent="HUD" instance=ExtResource("6_header")]
 
 [node name="Message" type="Label" parent="HUD"]
@@ -196,9 +201,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -375.0
+offset_left = -484.0
 offset_top = -61.0
-offset_right = 375.0
+offset_right = 484.0
 offset_bottom = -18.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_controls")
@@ -207,7 +212,6 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.91, 0.91, 1)
 theme_override_font_sizes/font_size = 16
-text = "A / D  ходьба    ·    Пробел  отскок    ·    ЛКМ  лёгкий    ·    ПКМ  сильный    ·    S  блок    ·    Esc  пауза"
 horizontal_alignment = 1
 
 [node name="Overlay" type="ColorRect" parent="HUD"]

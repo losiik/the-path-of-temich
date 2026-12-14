@@ -165,7 +165,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_moving_time = _moving_time + delta if selected.is_physics_processing() else 0.0
 	var action := "Закрыть" if selected._open else "Открыть"
-	prompt.text = "E    %s    ·    %s" % [action, selected.get_meta(&"label")]
+	prompt.text = "□ / E    %s    ·    %s" % [action, selected.get_meta(&"label")]
 	if _moving_time > 0.63:
 		prompt.text = "Отойди на шаг, чтобы дверь могла повернуться"
 

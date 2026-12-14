@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/minigames/duel_controls.gd" id="duel"]
+
 [ext_resource type="Script" path="res://scripts/minigames/gena_hunt.gd" id="1_game"]
 [ext_resource type="Script" path="res://scripts/minigames/gena_hunt_stars.gd" id="2_stars"]
 [ext_resource type="Script" path="res://scripts/minigames/gena_hunt_yard.gd" id="3_yard"]
@@ -9,10 +11,6 @@
 [ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/cursor.png" id="12_cursor"]
 [ext_resource type="Script" path="res://scripts/minigames/gena_hunt_feedback.gd" id="13_feedback"]
 [ext_resource type="Resource" path="res://assets/minigames/gena_hunt/shooting.tres" id="14_shooting"]
-[ext_resource type="Script" path="res://scripts/minigames/gena_hunt_bot_profile.gd" id="15_profile"]
-[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/bot_wave_1.tres" id="16_bot"]
-[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/bot_wave_2.tres" id="17_bot"]
-[ext_resource type="Resource" path="res://assets/minigames/gena_hunt/bot_wave_3.tres" id="18_bot"]
 [ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/sky.png" id="d_sky"]
 [ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/moon.png" id="d_moon"]
 [ext_resource type="Texture2D" path="res://assets/minigames/gena_hunt/dacha_summer/game/horizon.png" id="d_horizon"]
@@ -52,7 +50,9 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("1_game")
 shooting = ExtResource("14_shooting")
-bot_profiles = Array[ExtResource("15_profile")]([ExtResource("16_bot"), ExtResource("17_bot"), ExtResource("18_bot")])
+
+[node name="DuelControls" type="Node" parent="."]
+script = ExtResource("duel")
 
 [node name="Screen" type="SubViewportContainer" parent="."]
 texture_filter = 1

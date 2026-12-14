@@ -59,10 +59,6 @@ func react(duration: float) -> void:
 	_display_pose()
 
 
-func seconds_to_edge(direction: float) -> float:
-	return (_x - _left if direction < 0 else _right - _x) / _run_speed
-
-
 func can_dive() -> bool:
 	return _dive_lock <= 0.0 and state in [State.IDLE, State.RUN, State.LAND] and not is_reacting()
 

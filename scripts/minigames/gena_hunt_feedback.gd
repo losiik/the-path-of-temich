@@ -31,6 +31,8 @@ var _game: HuntMatch
 var _impact: Vector2
 var _cover := Cover.NONE
 var _hovered := Rect2()
+var shooter_pad := false
+var runner_pad := false
 
 
 func bind_match(game: HuntMatch) -> void:
@@ -143,28 +145,31 @@ func _panel() -> void:
 
 
 func _buttons(action: String, key := "ПРОБЕЛ") -> void:
+	var pad := shooter_pad or runner_pad
 	draw_rect(CONFIRM, PAPER if _hovered == CONFIRM else GOLD)
 	draw_rect(MENU, PAPER, _hovered == MENU)
-	_headline(key + "  " + action, 139, Color.BLACK, 1, 117)
-	_headline("ESC  В МЕНЮ", 139, Color.BLACK if _hovered == MENU else PAPER, 1, 229)
+	_headline(("КРЕСТ" if pad else key) + "  " + action, 139, Color.BLACK, 1, 117)
+	_headline("В МЕНЮ", 139, Color.BLACK if _hovered == MENU else PAPER, 1, 229)
 
 
 func _instructions() -> void:
 	_panel()
-	_headline("ПЕРЕСТРЕЛКА", 30, GOLD, 2)
-	_headline("ГЕНЫ И ТЁМЫЧА", 49, PAPER)
+	_headline("ПЕРЕСТРЕЛКА", 25, GOLD, 2)
+	_headline("ГЕНЫ И ТЁМЫЧА", 43, PAPER)
 	var waves := _game.rules.waves_count
 	var shots := _game.rules.shots_per_wave
 	var unit := "ВЫСТРЕЛУ" if shots == 1 else ("ВЫСТРЕЛА" if shots < 5 else "ВЫСТРЕЛОВ")
-	_headline("%d %s ПО %d %s" % [waves, "ВОЛНА" if waves == 1 else "ВОЛНЫ", shots, unit], 63, PAPER)
-	_mark(69, 80, true)
-	_text(80, 77, "ПОПАЛ   ШТРАФ КОМАНДЕ ТЁМЫЧА", HIT)
-	_mark(69, 92, false)
-	_text(80, 89, "МИМО    ШТРАФ КОМАНДЕ ГЕНЫ", MISS)
-	_headline("БОЧКИ И СОСНА ПРИКРЫВАЮТ ТЁМЫЧА", 100, GOLD)
+	_headline("%d %s ПО %d %s" % [waves, "ВОЛНА" if waves == 1 else "ВОЛНЫ", shots, unit], 55, PAPER)
+	_mark(69, 70, true)
+	_text(80, 67, "ПОПАЛ   ШТРАФ КОМАНДЕ ТЁМЫЧА", HIT)
+	_mark(69, 81, false)
+	_text(80, 78, "МИМО    ШТРАФ КОМАНДЕ ГЕНЫ", MISS)
+	_headline("БОЧКИ И СОСНА ПРИКРЫВАЮТ ТЁМЫЧА", 89, GOLD)
 	if _game.rules.wave_timer_enabled and _game.rules.unused_shots_count_as_misses:
-		_headline("НЕИСПОЛЬЗОВАННЫЙ ПАТРОН - ПРОМАХ", 110, MUTED)
-	_headline("МЫШЬ  ПРИЦЕЛ   ЛКМ  ОГОНЬ   P  ПАУЗА", 122, PAPER)
+		_headline("НЕИСПОЛЬЗОВАННЫЙ ПАТРОН - ПРОМАХ", 99, MUTED)
+	_headline("1 ГЕНА  " + ("СТИК ПРИЦЕЛ  R2 ОГОНЬ" if shooter_pad else "МЫШЬ ПРИЦЕЛ  ЛКМ ОГОНЬ"), 111, PAPER)
+	_headline("2 ТЁМЫЧ  " + ("СТИК БЕГ  КРЕСТ ПРЫЖОК" if runner_pad else "СТРЕЛКИ БЕГ  ПРОБЕЛ ПРЫЖОК"), 122, PAPER)
+	_center("КВАДРАТ - ЛЕЧЬ    СТАРТ - ПАУЗА" if runner_pad else "S - ЛЕЧЬ    P - ПАУЗА", 167, PAPER)
 	_buttons("НАЧАТЬ")
 
 

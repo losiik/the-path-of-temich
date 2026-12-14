@@ -2,6 +2,7 @@ extends Node3D
 
 const FighterProfile := preload("res://scripts/minigames/fighter_profile.gd")
 const Duelist := preload("res://scripts/minigames/arena_duelist.gd")
+const DuelControls := preload("res://scripts/minigames/duel_controls.gd")
 const FightHeader := preload("res://scripts/minigames/fight_header.gd")
 const MENU := "res://scenes/main_menu.tscn"
 const ROUND_SECONDS := 60.0
@@ -20,6 +21,7 @@ enum Phase { INTRO, ACTIVE, ROUND_END, MATCH_END, UNAVAILABLE }
 
 @onready var player: Duelist = $Player
 @onready var opponent: Duelist = $Opponent
+@onready var controls: DuelControls = $DuelControls
 @onready var lane: Node3D = $Arena/FightLane
 @onready var camera: StageCamera = $Arena/Camera3D
 @onready var top: FightHeader = $HUD/Header/Top
@@ -42,18 +44,8 @@ var stage_left := 0.0
 var hitstop := 0.0
 var notice_left := 0.0
 var impact_left := 0.0
-var buffered_action := &""
-var buffered_left := 0.0
-
-var random := RandomNumberGenerator.new()
-var cpu_wait := 0.0
-var cpu_move := 0.0
-var cpu_guard := false
-var cpu_last_strike := &"heavy"
-var seen_strike := &""
-var same_strikes := 0
-var memory_left := 0.0
-var observed_attack := false
+var buffered_action: Array[StringName] = [&"", &""]
+var buffered_left: Array[float] = [0.0, 0.0]
 
 
 func _ready() -> void:
@@ -73,7 +65,8 @@ func _ready() -> void:
 	player.swing.connect(_play_swing)
 	opponent.swing.connect(_play_swing)
 	top.setup(player_profile.display_name, opponent_profile.display_name, WINS_NEEDED)
-	random.randomize()
+	controls.disconnected.connect(_pad_lost)
+	controls.devices_changed.connect(_refresh_controls)
 	_new_match()
 
 
@@ -84,26 +77,51 @@ func _fighters_are_playable() -> bool:
 	)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel") and phase not in [Phase.MATCH_END, Phase.UNAVAILABLE]:
+func _input(event: InputEvent) -> void:
+	var slot := controls.slot_for(event)
+	var light := controls.trigger_pressed(event, slot)
+	if (event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause")) \
+			and phase not in [Phase.MATCH_END, Phase.UNAVAILABLE]:
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
 		return
 	if paused or phase != Phase.ACTIVE:
 		return
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-		_queue_action(&"heavy")
-	elif event.is_action_pressed(&"fight"):
-		_queue_action(&"light")
-	elif event.is_action_pressed(&"jump"):
-		_queue_action(&"backstep")
+	if light:
+		_queue_action(slot, &"light")
+	elif slot >= 0 and event is InputEventJoypadButton and event.pressed:
+		match event.button_index:
+			JOY_BUTTON_RIGHT_SHOULDER: _queue_action(slot, &"heavy")
+			JOY_BUTTON_A: _queue_action(slot, &"backstep")
+	elif event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_LEFT: _queue_action(0, &"light")
+			MOUSE_BUTTON_RIGHT: _queue_action(0, &"heavy")
+	elif event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_SPACE: _queue_action(0, &"backstep")
+			KEY_J: _queue_action(1, &"light")
+			KEY_K: _queue_action(1, &"heavy")
+			KEY_L: _queue_action(1, &"backstep")
 
 
-func _queue_action(action: StringName) -> void:
-	if player.can_buffer(INPUT_BUFFER):
-		buffered_action = action
-		buffered_left = INPUT_BUFFER
+func _queue_action(slot: int, action: StringName) -> void:
+	var fighter := player if slot == 0 else opponent
+	if fighter.can_buffer(INPUT_BUFFER):
+		buffered_action[slot] = action
+		buffered_left[slot] = INPUT_BUFFER
 	get_viewport().set_input_as_handled()
+
+
+func _human_step(fighter: Duelist, slot: int, delta: float) -> float:
+	if buffered_left[slot] > 0.0:
+		if fighter.begin_action(buffered_action[slot]):
+			buffered_left[slot] = 0.0
+		else:
+			buffered_left[slot] -= delta
+	var motion := controls.horizontal(slot, KEY_A, KEY_D) if slot == 0 \
+			else controls.horizontal(slot, KEY_LEFT, KEY_RIGHT)
+	return fighter.advance(delta, motion, controls.guarding(slot))
 
 
 func _physics_process(delta: float) -> void:
@@ -126,16 +144,8 @@ func _physics_process(delta: float) -> void:
 
 	round_left = maxf(0.0, round_left - delta)
 	_face_opponents()
-	if buffered_left > 0.0:
-		if player.begin_action(buffered_action):
-			buffered_left = 0.0
-		else:
-			buffered_left -= delta
-	_decide_cpu(delta)
-	var motion := Input.get_axis(&"move_left", &"move_right")
-	var block := Input.is_action_pressed(&"move_backward")
-	var player_step := player.advance(delta, motion, block)
-	var opponent_step := opponent.advance(delta, cpu_move, cpu_guard)
+	var player_step := _human_step(player, 0, delta)
+	var opponent_step := _human_step(opponent, 1, delta)
 	_move_pair(player_step, opponent_step)
 	_resolve_strikes()
 	player.refresh_visual()
@@ -144,74 +154,6 @@ func _physics_process(delta: float) -> void:
 
 	if player.health <= 0 or opponent.health <= 0 or round_left <= 0.0:
 		_finish_round()
-
-
-func _decide_cpu(delta: float) -> void:
-	# Only recognise a move once the wind-up has actually been visible.
-	memory_left -= delta
-	if memory_left <= 0.0:
-		same_strikes = 0
-	var visible_attack := player.attack_in_progress() and player.elapsed >= 0.14
-	if visible_attack and not observed_attack:
-		same_strikes = mini(4, same_strikes + 1) if seen_strike == player.mode else 1
-		seen_strike = player.mode
-		memory_left = 2.2
-	observed_attack = visible_attack
-	cpu_wait -= delta
-	if cpu_wait > 0.0 or not opponent.accepts_action():
-		return
-	var distance := absf(player.position.x - opponent.position.x)
-	var jab_range := opponent.profile.light_reach
-	var lunge_range := opponent.profile.heavy_reach + 0.40
-	cpu_wait = random.randf_range(0.14, 0.24)
-	cpu_guard = false
-	cpu_move = 0.0
-	if distance > lunge_range:
-		cpu_move = opponent.facing
-		return
-	# A whiff or a blocked swing leaves time to take the initiative.
-	if player.in_recovery() and player.elapsed >= Duelist.STRIKES[player.mode].startup + 0.11:
-		if distance <= jab_range:
-			_cpu_strike(&"light")
-		elif distance > player.profile.light_reach or player.mode == &"heavy":
-			_cpu_strike(&"heavy")
-		else:
-			cpu_move = opponent.facing
-		return
-	if visible_attack and random.randf() < (0.90 if same_strikes >= 2 else 0.70):
-		if player.mode == &"heavy" and distance <= jab_range and player.elapsed < 0.20:
-			_cpu_strike(&"light")
-		else:
-			cpu_guard = true
-		return
-	if same_strikes >= 2 and random.randf() < 0.84:
-		if seen_strike == &"heavy" or distance <= jab_range:
-			cpu_guard = true
-		else:
-			_cpu_strike(&"heavy")
-		return
-	if player.mode == &"block" and player.elapsed > 0.28:
-		_cpu_strike(&"heavy")
-		return
-	var choice := random.randf()
-	if distance > jab_range:
-		if choice < 0.50:
-			_cpu_strike(&"heavy")
-		else:
-			cpu_move = opponent.facing
-	elif choice < 0.17 and absf(opponent.position.x - lane.get_node("RightLimit").position.x) > 0.75:
-		opponent.begin_action(&"backstep")
-	elif choice < 0.38:
-		cpu_guard = true
-	else:
-		_cpu_strike(&"heavy" if cpu_last_strike == &"light" and choice < 0.66 else &"light")
-
-
-func _cpu_strike(strike: StringName) -> void:
-	if opponent.begin_action(strike):
-		cpu_last_strike = strike
-		cpu_move = 0.0
-		cpu_wait = float(Duelist.STRIKES[strike].total) + random.randf_range(0.04, 0.20)
 
 
 func _face_opponents() -> void:
@@ -258,13 +200,13 @@ func _resolve_strikes() -> void:
 	var player_strike := player.mode
 	var opponent_strike := opponent.mode
 	var player_punish := opponent.in_recovery()
-	var cpu_punish := player.in_recovery()
+	var opponent_punish := player.in_recovery()
 	if player_hits:
 		player.connected = true
 		_show_impact(player_strike, opponent.receive_strike(player_strike, player.facing), player_punish, player)
 	if opponent_hits:
 		opponent.connected = true
-		_show_impact(opponent_strike, player.receive_strike(opponent_strike, opponent.facing), cpu_punish, opponent)
+		_show_impact(opponent_strike, player.receive_strike(opponent_strike, opponent.facing), opponent_punish, opponent)
 
 
 func _play_swing(action: StringName) -> void:
@@ -294,10 +236,30 @@ func _show_impact(action: StringName, contact: Duelist.Contact, punish: bool, at
 
 
 func _new_match() -> void:
+	_refresh_controls()
+	$HUD/Controls.show()
 	player_wins = 0
 	opponent_wins = 0
 	round_number = 1
 	_start_round()
+
+
+func _refresh_controls() -> void:
+	var pad := "Стик — ходьба    R2 — лёгкий    R1 — сильный    L2 — блок    ✕ — отскок"
+	var hint := "1  Тёмыч    ·    2  Кот    ·    " + pad
+	if not (controls.has_pad(0) and controls.has_pad(1)):
+		var first := "A / D — ходьба    ЛКМ / ПКМ — удары    S — блок    Пробел — отскок"
+		var second := "← / → — ходьба    J / K — удары    ↓ — блок    L — отскок"
+		hint = "Тёмыч    " + (pad if controls.has_pad(0) else first)
+		hint += "\nКот    " + (pad if controls.has_pad(1) else second)
+	$HUD/Controls/Keys.text = hint + "    ·    Options / Esc — пауза"
+	$HUD/Controls.offset_top = -84 if "\n" in hint else -61
+
+
+func _pad_lost() -> void:
+	if not paused and phase not in [Phase.MATCH_END, Phase.UNAVAILABLE]:
+		_toggle_pause()
+		overlay_title.text = "Геймпад отключён"
 
 
 func _start_round() -> void:
@@ -309,14 +271,7 @@ func _start_round() -> void:
 	hitstop = 0.0
 	notice_left = 0.0
 	impact_left = 0.0
-	cpu_wait = 0.31
-	cpu_move = 0.0
-	cpu_guard = false
-	cpu_last_strike = &"heavy"
-	same_strikes = 0
-	memory_left = 0.0
-	observed_attack = false
-	buffered_left = 0.0
+	buffered_left.fill(0.0)
 	round_left = ROUND_SECONDS
 	overlay.hide()
 	impact.hide()
@@ -350,7 +305,7 @@ func _tick_between_rounds(delta: float) -> void:
 func _finish_round() -> void:
 	phase = Phase.ROUND_END
 	stage_left = 1.95
-	buffered_left = 0.0
+	buffered_left.fill(0.0)
 	if player.health == opponent.health:
 		message.text = "Ничья"
 	elif player.health > opponent.health:
@@ -377,10 +332,11 @@ func _update_hud() -> void:
 
 func _toggle_pause() -> void:
 	paused = not paused
-	buffered_left = 0.0
+	buffered_left.fill(0.0)
 	if paused:
 		_show_overlay("Пауза", true, true)
 	else:
+		_refresh_controls()
 		overlay.hide()
 
 

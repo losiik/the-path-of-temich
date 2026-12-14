@@ -93,7 +93,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F:
+	if (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F) \
+			or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_RIGHT_STICK):
 		var from_terrace: bool = not $Terrace.current
 		$Player.visible = not from_terrace
 		$Player.process_mode = Node.PROCESS_MODE_DISABLED if from_terrace else Node.PROCESS_MODE_INHERIT

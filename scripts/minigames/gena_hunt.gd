@@ -1,19 +1,17 @@
 extends ColorRect
 
 const Runner := preload("res://scripts/minigames/gena_hunt_runner.gd")
-const Bot := preload("res://scripts/minigames/gena_hunt_bot.gd")
-const BotProfile := preload("res://scripts/minigames/gena_hunt_bot_profile.gd")
 const Feedback := preload("res://scripts/minigames/gena_hunt_feedback.gd")
 const Shooting := preload("res://scripts/minigames/gena_hunt_shooting.gd")
 const HuntMatch := preload("res://scripts/minigames/gena_hunt_match.gd")
 const Phase := HuntMatch.Phase
 const Cover := Feedback.Cover
+const DuelControls := preload("res://scripts/minigames/duel_controls.gd")
+const AIM_SPEED := 190.0
 
 @export var shooting: Shooting
-@export var bot_profiles: Array[BotProfile] = []
-@export_group("Testing")
-@export var manual_runner := false
 
+@onready var controls: DuelControls = $DuelControls
 @onready var _screen: SubViewportContainer = $Screen
 @onready var _world: SubViewport = $Screen/World
 @onready var _yard := $Screen/World/Environment
@@ -24,8 +22,11 @@ const Cover := Feedback.Cover
 @onready var _feedback: Feedback = %Feedback
 
 var _previous_mouse_mode: Input.MouseMode
-var _bot := Bot.new()
 var _game: HuntMatch
+var _cursor := Vector2.ZERO
+var _jump := false
+var _dive := false
+var _menu_selected := false
 
 
 func _ready() -> void:
@@ -35,6 +36,13 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_screen)
 	_fit_screen()
 	_refresh_phase()
+	controls.disconnected.connect(_pad_lost)
+	controls.devices_changed.connect(_refresh_phase)
+
+
+func _pad_lost() -> void:
+	if not _game.paused and _game.phase in [Phase.COUNTDOWN, Phase.PLAYING]:
+		_game.toggle_pause()
 
 
 func _exit_tree() -> void:
@@ -52,19 +60,20 @@ func _fit_screen() -> void:
 		factor = floorf(factor)
 	_screen.scale = Vector2.ONE * factor / canvas_scale
 	_screen.position = ((available - resolution * factor) * 0.5).floor() / canvas_scale
-	if _game.phase == Phase.PLAYING and not _game.paused:
+	if _game.phase == Phase.PLAYING and not _game.paused and not controls.has_pad(0):
 		_aim(get_viewport().get_mouse_position())
 
 
 func _refresh_phase(entering := false) -> void:
+	_jump = false
+	_dive = false
+	_menu_selected = false
+	_feedback.shooter_pad = controls.has_pad(0)
+	_feedback.runner_pad = controls.has_pad(1)
 	if entering and _game.phase == Phase.COUNTDOWN:
-		var profile: BotProfile
-		if not bot_profiles.is_empty():
-			profile = bot_profiles[mini(_game.wave, bot_profiles.size() - 1)]
-		_bot.setup(profile if profile != null else BotProfile.new())
 		_runner.setup(%Ground.position, %LeftBoundary.position.x, %RightBoundary.position.x,
 				shooting.wave_speed(_game.wave))
-		_crosshair.position = Vector2(_world.size) / 2.0
+		_place_cursor(Vector2(_world.size) / 2.0)
 		_crosshair.self_modulate = Color.WHITE
 	var field_active := _game.phase in [Phase.COUNTDOWN, Phase.PLAYING] and not _game.paused
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN if field_active else Input.MOUSE_MODE_VISIBLE
@@ -93,9 +102,21 @@ func _pixel(viewport_point: Vector2) -> Vector2:
 
 func _aim(viewport_point: Vector2) -> bool:
 	var pixel := _pixel(viewport_point)
-	var field := Vector2(_world.size.x, Feedback.BAR_Y)
-	_crosshair.position = pixel.floor().clamp(Vector2.ZERO, field - Vector2.ONE)
-	return Rect2(Vector2.ZERO, field).has_point(pixel)
+	_place_cursor(pixel)
+	return Rect2(0, 0, _world.size.x, Feedback.BAR_Y).has_point(pixel)
+
+
+func _place_cursor(point: Vector2) -> void:
+	_cursor = point.clamp(Vector2.ZERO, Vector2(_world.size.x - 1, Feedback.BAR_Y - 1))
+	_crosshair.position = _cursor.floor()
+
+
+func _aim_with_pad(delta: float) -> void:
+	var direction := controls.stick(0, true)
+	if direction.is_zero_approx():
+		direction = controls.stick(0)
+	if not direction.is_zero_approx():
+		_place_cursor(_cursor + direction * direction.length() * AIM_SPEED * delta)
 
 
 func _cover_at(point: Vector2) -> Cover:
@@ -125,17 +146,32 @@ func _shoot() -> void:
 
 func _input(event: InputEvent) -> void:
 	var playing := _game.phase == Phase.PLAYING and not _game.paused
+	if event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel") \
+			or (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_P):
+		get_viewport().set_input_as_handled()
+		if _game.phase in [Phase.PLAYING, Phase.COUNTDOWN]:
+			_game.toggle_pause()
+			_refresh_phase()
+		elif event.is_action_pressed(&"ui_cancel"):
+			_return_to_menu()
+		return
+	if event is InputEventJoypadMotion or event is InputEventJoypadButton:
+		get_viewport().set_input_as_handled()
+		_pad_input(event, playing)
+		return
 	if event is InputEventMouseMotion:
 		if playing:
-			_aim(event.position)
+			if not controls.has_pad(0):
+				_aim(event.position)
 		else:
 			_feedback.hover(_pixel(event.position))
+			_menu_selected = Feedback.MENU.has_point(_pixel(event.position))
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		get_viewport().set_input_as_handled()
 		if not event.pressed:
 			return
 		if playing:
-			if _aim(event.position):
+			if not controls.has_pad(0) and _aim(event.position):
 				_shoot()
 		elif _game.paused or _game.phase != Phase.COUNTDOWN:
 			var pixel := _pixel(event.position)
@@ -144,16 +180,40 @@ func _input(event: InputEvent) -> void:
 			elif Feedback.MENU.has_point(pixel):
 				_return_to_menu()
 	elif event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode == KEY_P and _game.phase in [Phase.PLAYING, Phase.COUNTDOWN]:
-			_game.toggle_pause()
-			_refresh_phase()
+		if playing:
+			if event.physical_keycode in [KEY_W, KEY_SPACE, KEY_UP]:
+				_jump = true
+			elif event.physical_keycode in [KEY_S, KEY_Z, KEY_DOWN]:
+				_dive = true
 		elif event.physical_keycode == KEY_R and _game.phase == Phase.MATCH_RESULTS:
 			_confirm()
-		elif not playing and not _game.paused and event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+		elif event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
 			_confirm()
 		else:
 			return
 		get_viewport().set_input_as_handled()
+
+
+func _pad_input(event: InputEvent, playing: bool) -> void:
+	var slot := controls.slot_for(event)
+	var fire := controls.trigger_pressed(event, slot)
+	if playing:
+		if slot == 0 and fire:
+			_shoot()
+		elif slot == 1 and event is InputEventJoypadButton and event.pressed:
+			if event.button_index in [JOY_BUTTON_A, JOY_BUTTON_DPAD_UP]:
+				_jump = true
+			elif event.button_index in [JOY_BUTTON_X, JOY_BUTTON_DPAD_DOWN]:
+				_dive = true
+	elif _game.paused or _game.phase != Phase.COUNTDOWN:
+		if event.is_action_pressed(&"ui_accept"):
+			if _menu_selected:
+				_return_to_menu()
+			else:
+				_confirm()
+		elif event.is_action_pressed(&"ui_left") or event.is_action_pressed(&"ui_right"):
+			_menu_selected = event.is_action_pressed(&"ui_right")
+			_feedback.hover((Feedback.MENU if _menu_selected else Feedback.CONFIRM).get_center())
 
 
 func _physics_process(delta: float) -> void:
@@ -161,6 +221,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var before := _game.phase
 	if before == Phase.PLAYING:
+		_aim_with_pad(delta)
 		_step_runner(delta)
 	_game.tick(delta, _runner.state)
 	if _game.phase != before:
@@ -177,19 +238,12 @@ func _step_runner(delta: float) -> void:
 	if _game.shots_left() == 0:
 		_runner.step(delta, 0.0, false, false)
 		return
-	if not manual_runner:
-		_bot.step(delta, _runner)
-		return
-	var direction := Input.get_axis(&"move_left", &"move_right")
-	var jump := Input.is_action_just_pressed(&"jump")
-	var dive := Input.is_action_just_pressed(&"lie") or Input.is_action_just_pressed(&"move_backward")
-	_runner.step(delta, direction, jump, dive)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel"):
-		get_viewport().set_input_as_handled()
-		_return_to_menu()
+	var direction := controls.horizontal(1, KEY_A, KEY_D)
+	if is_zero_approx(direction):
+		direction = int(Input.is_physical_key_pressed(KEY_RIGHT)) - int(Input.is_physical_key_pressed(KEY_LEFT))
+	_runner.step(delta, direction, _jump, _dive)
+	_jump = false
+	_dive = false
 
 
 func _return_to_menu() -> void:
