@@ -30,8 +30,7 @@ func _ready() -> void:
 
 
 func _house() -> void:
-	# Individual ground-floor walls live in dacha_house.gd. Keep the attic solid.
-	_block(1.32, -5.006, 5.38, 6.46, 5.2, 3.1)
+	# Both storeys, the roof and the stairwell use the house layout.
 	_block(1.25, -1.42, 1.04, 0.49, 1.0)
 	_block(4.29, -3.2, 0.49, 0.6, 2.5)
 	# The top face of each ramp follows the stair nosings.

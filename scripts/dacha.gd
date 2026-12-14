@@ -1,15 +1,13 @@
 extends Node3D
 
+const Graphics := preload("res://scripts/dacha_graphics.gd")
 const Garden := preload("res://scripts/dacha_garden.gd")
 
 var _embers: OmniLight3D
 var _time := 0.0
-var _previous_taa: bool
 
 
 func _ready() -> void:
-	_previous_taa = get_viewport().use_taa
-	get_viewport().use_taa = true
 	# Match the 30.1 mm Blender camera «Под навесом» in game coordinates.
 	$Terrace.look_at(Vector3(1.335, 2.053, -8.2), Vector3.UP)
 	# Blender exports punctual lights in physical units. The rest of the game
@@ -85,14 +83,13 @@ func _ready() -> void:
 	zinc.roughness = 0.69
 	Garden.new().dress($Yard, materials)
 	_gate(materials["Забор • шершавый дуб"], materials["Сталь • воронение"])
+	var graphics := Graphics.new()
+	graphics.name = "Graphics"
+	add_child(graphics)
 	var tween := create_tween()
 	tween.tween_interval(6.0)
 	tween.tween_property($Controls/Hint, "modulate:a", 0.0, 0.8)
 	tween.tween_callback($Controls.queue_free)
-
-
-func _exit_tree() -> void:
-	get_viewport().use_taa = _previous_taa
 
 
 func _unhandled_input(event: InputEvent) -> void:

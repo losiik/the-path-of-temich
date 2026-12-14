@@ -14,6 +14,7 @@ const Save := preload("res://scripts/game_save.gd")
 
 var _pending_chapter: StringName
 var _pending_path: String
+var _parallel_scenes: Array[String] = []
 var _restart := false
 
 
@@ -97,8 +98,13 @@ func _load_chapter(chapter: StringName, restart: bool) -> void:
 	if Chapters.uses_story_save(chapter) and not restart and GameSession.has_parked_chapter(chapter):
 		_enter_chapter(null)
 		return
+	# Start independent, heavy scenes first. The parent shares these requests.
+	for path: String in Chapters.CHAPTERS[chapter].get("parallel_scenes", []):
+		if ResourceLoader.load_threaded_request(path, "PackedScene") == OK:
+			_parallel_scenes.append(path)
 	var result := ResourceLoader.load_threaded_request(_pending_path, "PackedScene")
 	if result != OK:
+		_finish_parallel_loads()
 		_show_error("Не удалось загрузить главу.")
 		return
 	_set_status("Загрузка…")
@@ -111,6 +117,7 @@ func _process(_delta: float) -> void:
 	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return
 	set_process(false)
+	_finish_parallel_loads()
 	if status != ResourceLoader.THREAD_LOAD_LOADED:
 		_show_error("Не удалось загрузить главу.")
 		return
@@ -119,6 +126,13 @@ func _process(_delta: float) -> void:
 		_show_error("Не удалось открыть главу.")
 		return
 	_enter_chapter(chapter_scene)
+
+
+func _finish_parallel_loads() -> void:
+	# Match every accepted request with a get so it cannot pin the chapter in memory.
+	for path in _parallel_scenes:
+		ResourceLoader.load_threaded_get(path)
+	_parallel_scenes.clear()
 
 
 func _enter_chapter(chapter_scene: PackedScene) -> void:

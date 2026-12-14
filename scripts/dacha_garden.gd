@@ -67,6 +67,7 @@ func _fill_patch(cards: MeshInstance3D, tuft: ArrayMesh) -> void:
 		count += 1
 	patch.visible_instance_count = count
 	var plants := MultiMeshInstance3D.new()
+	plants.name = "GrassPatch_" + str(cards.get_index())
 	plants.multimesh = patch
 	plants.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	plants.extra_cull_margin = 0.18

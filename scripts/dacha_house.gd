@@ -24,7 +24,9 @@ func _ready() -> void:
 	for box in Layout.BOXES:
 		var shape := BoxShape3D.new()
 		shape.size = Vector3(box[3], box[4], box[5])
-		_add_shape(shape, Vector3(box[0], box[1], box[2]))
+		var center := Vector3(box[0], box[1], box[2])
+		_add_shape(shape, center)
+		_occlude(center, shape.size)
 	for points in Layout.RAMPS:
 		var verts := PackedVector3Array()
 		for p in points:
@@ -52,10 +54,27 @@ func _ready() -> void:
 		add_child(light)
 
 
+# Inset opaque wall runs and floor slabs only. The thin glass, doorways,
+# stairs and full rectangular physics proxies for the gables stay open.
+func _occlude(center: Vector3, size: Vector3) -> void:
+	var wall := (center.y < 1.8 and size.y > 1.9 and minf(size.x, size.z) > 0.08
+			and minf(size.x, size.z) < 0.14 and maxf(size.x, size.z) > 0.45)
+	var slab := size.y < 0.2 and size.y > 0.08 and center.y > 2.0 and minf(size.x, size.z) > 0.8
+	if not wall and not slab:
+		return
+	var box := BoxOccluder3D.new()
+	box.size = size - Vector3.ONE * 0.065
+	var panel := OccluderInstance3D.new()
+	panel.occluder = box
+	panel.position = center
+	add_child(panel)
+
+
 func _tint_boards() -> void:
 	var finishes := {}
 	for part in $"../Yard".get_children():
 		if not part is MeshInstance3D or not (part.name.begins_with("Floor01 ") or
+				part.name.begins_with("Floor02 ") or
 				part.name.begins_with("Door_") or part.name.begins_with("Frame_")):
 			continue
 		for i in part.mesh.get_surface_count():
@@ -107,6 +126,9 @@ func _target_door() -> Door:
 	var forward := -yaw.global_basis.z
 	var space := get_world_3d().direct_space_state
 	for door in doors:
+		# Doors on the other floor can share exactly the same plan coordinates.
+		if absf(door.doorway_center.y - eye.y) > 0.88:
+			continue
 		# Consider the doorway and the leaf so a door can be pulled shut from either side.
 		for point: Vector3 in [door.doorway_center, door.leaf_collision.global_position]:
 			point.y = eye.y
@@ -151,7 +173,10 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed(&"interact") or not selected or not player.can_process():
 		return
-	if not selected._open and is_zero_approx(selected.rotation.y):
+	if selected.name == &"GardenRoom" or selected.name == &"GateRoom":
+		# Keep both door swings clear of the stair landing.
+		selected.open_angle_degrees = 90.0 if selected.name == &"GardenRoom" else -90.0
+	elif not selected._open and is_zero_approx(selected.rotation.y):
 		var to_player := player.global_position - selected.global_position
 		to_player.y = 0
 		var panel := selected.doorway_center - selected.global_position

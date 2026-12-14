@@ -49,6 +49,11 @@ const CHAPTERS := {
 		"title": "Дача",
 		"cover_path": "res://assets/ui/chapter_dacha.png",
 		"scene_path": "res://scenes/dacha.tscn",
+		"parallel_scenes": [
+			"res://assets/dacha/player.scn",
+			"res://scenes/dacha_grove.tscn",
+			"res://assets/dacha/yard.glb",
+		],
 		"standalone": true,
 	},
 }
