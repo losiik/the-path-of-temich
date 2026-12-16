@@ -4,14 +4,20 @@ var _rng := RandomNumberGenerator.new()
 
 
 func dress(yard: Node3D, materials: Dictionary) -> void:
-	_rng.seed = 713
 	_ground(yard.get_node("Лужайка • рельеф"), materials)
+	for node in yard.get_children():
+		if node is MeshInstance3D and node.name.begins_with("Полоса травы"):
+			node.hide()
+
+
+func create_grass(yard: Node3D) -> Array[MultiMeshInstance3D]:
+	_rng.seed = 713
+	var patches: Array[MultiMeshInstance3D] = []
 	var blades := _tuft()
 	for node in yard.get_children():
-		if node is not MeshInstance3D:
-			continue
-		if node.name.begins_with("Полоса травы"):
-			_fill_patch(node, blades)
+		if node is MeshInstance3D and node.name.begins_with("Полоса травы"):
+			patches.append(_fill_patch(node, blades))
+	return patches
 
 
 # The two surfaces share the same 107 x 189 height grid. Give shared vertices
@@ -40,7 +46,7 @@ func _ground(lawn: MeshInstance3D, materials: Dictionary) -> void:
 
 # Reuse the exported, hand-placed clump distribution. Each atlas card has
 # exactly one triangle with two root vertices, regardless of its index order.
-func _fill_patch(cards: MeshInstance3D, tuft: ArrayMesh) -> void:
+func _fill_patch(cards: MeshInstance3D, tuft: ArrayMesh) -> MultiMeshInstance3D:
 	var arrays := cards.mesh.surface_get_arrays(0)
 	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
@@ -73,7 +79,7 @@ func _fill_patch(cards: MeshInstance3D, tuft: ArrayMesh) -> void:
 	plants.extra_cull_margin = 0.18
 	cards.get_parent().add_child(plants)
 	plants.transform = cards.transform
-	cards.hide()
+	return plants
 
 
 func _tuft() -> ArrayMesh:

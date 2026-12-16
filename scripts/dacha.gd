@@ -2,9 +2,21 @@ extends Node3D
 
 const Graphics := preload("res://scripts/dacha_graphics.gd")
 const Garden := preload("res://scripts/dacha_garden.gd")
+const WorkshopLayout := preload("res://scripts/dacha_workshop_layout.gd")
 
 var _embers: OmniLight3D
 var _time := 0.0
+var _grove: PackedScene = load(Graphics.grove_path(Graphics.Preset.read_quality()))
+
+
+func _enter_tree() -> void:
+	# Trunk positions must be available before Collisions._ready().
+	$Grove.add_child(_grove.instantiate())
+	_grove = null
+	var opening := (load(WorkshopLayout.OPENING_MESHES) as PackedScene).instantiate()
+	for piece: MeshInstance3D in opening.get_children():
+		$Yard.get_node(NodePath(piece.name)).mesh = piece.mesh
+	opening.free()
 
 
 func _ready() -> void:
@@ -93,6 +105,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if $Player.climbing or $Player.global_position.y < -0.5:
+		return
+	if has_node("FedyaCook") and $FedyaCook.is_active():
+		return
 	if (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F) \
 			or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_RIGHT_STICK):
 		var from_terrace: bool = not $Terrace.current

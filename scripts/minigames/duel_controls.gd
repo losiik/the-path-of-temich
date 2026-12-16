@@ -50,6 +50,10 @@ func has_pad(slot: int) -> bool:
 	return _pads[slot] >= 0
 
 
+func device(slot: int) -> int:
+	return _pads[slot]
+
+
 func slot_for(event: InputEvent) -> int:
 	if event is InputEventJoypadMotion or event is InputEventJoypadButton:
 		return _pads.find(event.device)

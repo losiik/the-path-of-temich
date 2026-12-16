@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const DachaLaunch := preload("res://scripts/dacha_launch.gd")
+
 @export var standalone := false
 
 @onready var _player := $"../Player"
@@ -51,6 +53,12 @@ func resume_game() -> void:
 func _main_menu_pressed() -> void:
 	if standalone:
 		var tree := get_tree()
+		if DachaLaunch.is_dacha_process():
+			if DachaLaunch.open_main_menu():
+				tree.quit()
+			else:
+				_show_error("Не удалось перезапустить главное меню.")
+			return
 		if tree.change_scene_to_file(GameSession.MAIN_MENU) == OK:
 			tree.paused = false
 		else:

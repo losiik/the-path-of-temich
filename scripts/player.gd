@@ -26,6 +26,7 @@ const JUMP_TAKEOFF := 0.30
 const JUMP_LANDING := 0.80
 
 @export_range(0.1, 10.0, 0.05) var jump_speed := JUMP_SPEED
+@export var fall_reset_height := -3.0
 
 @onready var visual: Node3D = $Visual
 @onready var animations: AnimationPlayer = $Visual/Model/AnimationPlayer
@@ -98,7 +99,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if one_shot == JUMP and (is_on_floor() or animations.current_animation_position >= JUMP_LANDING):
 		animations.speed_scale = 1.0
-	if global_position.y < -3.0:
+	if global_position.y < fall_reset_height:
 		global_transform = spawn
 		velocity = Vector3.ZERO
 	if is_on_floor():

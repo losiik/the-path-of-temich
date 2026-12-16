@@ -2,6 +2,9 @@ extends StaticBody3D
 
 const Layout := preload("res://scripts/dacha_layout.gd")
 const Door := preload("res://scripts/sanitary_door.gd")
+const Workshop := preload("res://scripts/dacha_workshop.gd")
+const Rescue := preload("res://scripts/dacha_rescue.gd")
+const Hunt := preload("res://scripts/dacha_hunt.gd")
 const REACH := 1.55
 const TIMBER := preload("res://scenes/dacha_timber.gdshader")
 const WOODS := {
@@ -15,6 +18,7 @@ const WOODS := {
 @onready var player := $"../Player" as CharacterBody3D
 @onready var yaw := $"../Player/CameraYaw" as Node3D
 @onready var prompt: Label = $Interaction/Prompt
+@onready var workshop: Workshop = $"../Workshop"
 var doors: Array[Door] = []
 var selected: Door
 var _moving_time := 0.0
@@ -152,9 +156,32 @@ func _target_door() -> Door:
 
 
 func _physics_process(delta: float) -> void:
-	if not player.can_process():
+	if (not player.can_process() or player.climbing or workshop.hunt.traps.is_trapped()
+			or workshop.hunt.power.is_qte_active()):
 		selected = null
 		prompt.hide()
+		return
+	var rescue_target := workshop.rescue.target()
+	if rescue_target != Rescue.NO_TARGET:
+		selected = null
+		prompt.text = "□ / E    " + workshop.rescue.action_text(rescue_target)
+		prompt.show()
+		return
+	var hunt_target := workshop.hunt.target()
+	if hunt_target != Hunt.NO_TARGET:
+		selected = null
+		prompt.text = "□ / E    " + workshop.hunt.action_text(hunt_target)
+		prompt.show()
+		return
+	if workshop.hunt.power.occupies_player():
+		selected = null
+		prompt.hide()
+		return
+	var workshop_action := workshop.action()
+	if workshop_action != Workshop.Action.NONE:
+		selected = null
+		prompt.text = "□ / E    " + workshop.action_text(workshop_action)
+		prompt.show()
 		return
 	var candidate := _target_door()
 	if selected != candidate:
@@ -171,7 +198,35 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(&"interact") or not selected or not player.can_process():
+	if not event.is_action_pressed(&"interact") or not player.can_process() or player.climbing:
+		return
+	if workshop.hunt.power.is_qte_active():
+		workshop.hunt.power.attempt_qte()
+		get_viewport().set_input_as_handled()
+		return
+	if workshop.hunt.traps.is_trapped():
+		workshop.hunt.traps.attempt_release()
+		get_viewport().set_input_as_handled()
+		return
+	var rescue_target := workshop.rescue.target()
+	if rescue_target != Rescue.NO_TARGET:
+		workshop.rescue.interact(rescue_target)
+		get_viewport().set_input_as_handled()
+		return
+	var hunt_target := workshop.hunt.target()
+	if hunt_target != Hunt.NO_TARGET:
+		workshop.hunt.interact(hunt_target)
+		get_viewport().set_input_as_handled()
+		return
+	if workshop.hunt.power.occupies_player():
+		get_viewport().set_input_as_handled()
+		return
+	var workshop_action := workshop.action()
+	if workshop_action != Workshop.Action.NONE:
+		workshop.interact(workshop_action)
+		get_viewport().set_input_as_handled()
+		return
+	if not selected:
 		return
 	if selected.name == &"GardenRoom" or selected.name == &"GateRoom":
 		# Keep both door swings clear of the stair landing.

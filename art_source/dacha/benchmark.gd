@@ -1,6 +1,6 @@
 # From the project root, after importing assets:
 # godot --windowed --resolution 1920x1080 --disable-vsync --script res://art_source/dacha/benchmark.gd
-# Use the game settings, or override via -- 0 (low), 1 (medium), 2 (high), 3 (ultra).
+# Use the game settings, or override via -- -1 (minimal), 0 (low), 1 (medium), 2 (high), 3 (ultra).
 extends SceneTree
 
 const VIEWS := {
@@ -28,7 +28,7 @@ func _benchmark() -> void:
 	var args := OS.get_cmdline_user_args()
 	var graphics := current_scene.get_node("Graphics")
 	if not args.is_empty():
-		graphics.apply_quality(int(args[0]))
+		graphics.apply_quality(int(args[0]) + graphics.Quality.LOW)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	current_scene.get_node("Controls").hide()
 	var player := current_scene.get_node("Player") as CharacterBody3D
@@ -38,7 +38,7 @@ func _benchmark() -> void:
 	camera.make_current()
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
 	await _warm_up(48)
-	print(RenderingServer.get_video_adapter_name(), " ", root.size, " preset ", graphics.quality)
+	print(RenderingServer.get_video_adapter_name(), " ", root.size, " preset ", graphics.quality - graphics.Quality.LOW)
 	for key in VIEWS:
 		var view: Array = VIEWS[key]
 		player.visible = key == "Garden"

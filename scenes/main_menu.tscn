@@ -132,6 +132,7 @@ layout_mode = 1
 [node name="RoachControls" parent="." instance=ExtResource("5_controls")]
 visible = false
 layout_mode = 1
+show_dacha_graphics = true
 
 [node name="ConfirmRestart" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
