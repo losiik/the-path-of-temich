@@ -2,6 +2,8 @@ extends Control
 
 const Chapters := preload("res://scripts/chapter_catalog.gd")
 const Save := preload("res://scripts/game_save.gd")
+const DachaPreset := preload("res://scripts/dacha_preset.gd")
+const DachaLaunch := preload("res://scripts/dacha_launch.gd")
 
 @onready var _start_button: Button = %StartButton
 @onready var _continue_button: Button = %ContinueButton
@@ -94,14 +96,23 @@ func _load_chapter(chapter: StringName, restart: bool) -> void:
 		return
 	_pending_chapter = chapter
 	_pending_path = Chapters.CHAPTERS[chapter]["scene_path"]
+	if chapter == Chapters.DACHA and DachaLaunch.needs_opengl(DachaPreset.read_quality()):
+		_set_status("Запуск «Дачи» через OpenGL…")
+		_update_buttons(true)
+		if DachaLaunch.open_dacha(_pending_path):
+			get_tree().quit()
+		else:
+			_show_error("Не удалось запустить «Дачу» через OpenGL.")
+		return
 	_restart = restart
 	if Chapters.uses_story_save(chapter) and not restart and GameSession.has_parked_chapter(chapter):
 		_enter_chapter(null)
 		return
-	# Start independent, heavy scenes first. The parent shares these requests.
-	for path: String in Chapters.CHAPTERS[chapter].get("parallel_scenes", []):
-		if ResourceLoader.load_threaded_request(path, "PackedScene") == OK:
-			_parallel_scenes.append(path)
+	# Avoid concurrent uploads of the yard, grove and player on shared GPU memory.
+	if chapter != Chapters.DACHA or DachaPreset.read_quality() != DachaPreset.Quality.MINIMAL:
+		for path: String in Chapters.CHAPTERS[chapter].get("parallel_scenes", []):
+			if ResourceLoader.load_threaded_request(path, "PackedScene") == OK:
+				_parallel_scenes.append(path)
 	var result := ResourceLoader.load_threaded_request(_pending_path, "PackedScene")
 	if result != OK:
 		_finish_parallel_loads()
@@ -117,15 +128,17 @@ func _process(_delta: float) -> void:
 	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return
 	set_process(false)
-	_finish_parallel_loads()
 	if status != ResourceLoader.THREAD_LOAD_LOADED:
+		_finish_parallel_loads()
 		_show_error("Не удалось загрузить главу.")
 		return
 	var chapter_scene := ResourceLoader.load_threaded_get(_pending_path) as PackedScene
 	if chapter_scene == null or not chapter_scene.can_instantiate():
+		_finish_parallel_loads()
 		_show_error("Не удалось открыть главу.")
 		return
 	_enter_chapter(chapter_scene)
+	_finish_parallel_loads()
 
 
 func _finish_parallel_loads() -> void:

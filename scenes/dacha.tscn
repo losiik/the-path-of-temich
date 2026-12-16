@@ -2,47 +2,36 @@
 
 [ext_resource type="Script" path="res://scripts/dacha.gd" id="1_yard"]
 [ext_resource type="PackedScene" path="res://assets/dacha/yard.glb" id="2_garden"]
-[ext_resource type="Texture2D" path="res://assets/dacha/evening.hdr" id="3_sky"]
 [ext_resource type="PackedScene" path="res://assets/dacha/player.scn" id="4_player"]
 [ext_resource type="Script" path="res://scripts/dacha_player.gd" id="5_walk"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_menu"]
 [ext_resource type="Script" path="res://scripts/dacha_collision.gd" id="7_physics"]
-[ext_resource type="PackedScene" path="res://scenes/dacha_grove.tscn" id="8_trees"]
-[ext_resource type="Shader" path="res://scenes/dacha_sunset.gdshader" id="9_dusk"]
 [ext_resource type="Script" path="res://scripts/dacha_house.gd" id="10_house"]
+[ext_resource type="Script" path="res://scripts/dacha_workshop.gd" id="11_workshop"]
+[ext_resource type="PackedScene" path="res://scenes/minigames/fedya_cook.tscn" id="12_fedya"]
 
 [sub_resource type="CameraAttributesPractical" id="TerraceFocus"]
-dof_blur_near_enabled = true
 dof_blur_near_distance = 3.5
 dof_blur_near_transition = 2.5
 dof_blur_amount = 0.085
 
-[sub_resource type="ShaderMaterial" id="Panorama"]
-shader = ExtResource("9_dusk")
-shader_parameter/panorama = ExtResource("3_sky")
-
-[sub_resource type="Sky" id="Summer"]
-sky_material = SubResource("Panorama")
-
 [sub_resource type="Environment" id="June"]
-background_mode = 2
-sky = SubResource("Summer")
-ambient_light_source = 3
-ambient_light_energy = 0.19
+background_mode = 1
+background_color = Color(0.44, 0.45, 0.55, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.87, 0.97, 1)
+ambient_light_energy = 0.65
 tonemap_mode = 2
 tonemap_exposure = 0.98
 tonemap_white = 5.0
-ssao_enabled = true
 ssao_radius = 1.25
 ssao_intensity = 2.4
 ssao_power = 1.45
 ssao_detail = 0.65
-glow_enabled = true
 glow_intensity = 0.41
 glow_strength = 0.88
 glow_blend_mode = 0
 glow_hdr_threshold = 1.35
-fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.94, 0.772, 0.73, 1)
 fog_light_energy = 0.37
@@ -52,7 +41,6 @@ fog_depth_curve = 2.17
 fog_depth_begin = 0.0
 fog_depth_end = 63.0
 fog_sky_affect = 0.09
-adjustment_enabled = true
 adjustment_contrast = 1.08
 adjustment_saturation = 1.085
 
@@ -86,7 +74,7 @@ shadow_normal_bias = 0.85
 directional_shadow_max_distance = 43.0
 directional_shadow_blend_splits = true
 
-[node name="Grove" parent="." instance=ExtResource("8_trees")]
+[node name="Grove" type="Node3D" parent="."]
 
 [node name="Collisions" type="StaticBody3D" parent="."]
 collision_mask = 0
@@ -96,6 +84,7 @@ script = ExtResource("7_physics")
 position = Vector3(0.48, 0.1, -21.52)
 floor_max_angle = 0.91
 floor_constant_speed = true
+fall_reset_height = -5.2
 script = ExtResource("5_walk")
 
 [node name="Terrace" type="Camera3D" parent="."]
@@ -149,6 +138,11 @@ theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(1, 0.939, 0.817, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Workshop" type="Node3D" parent="."]
+script = ExtResource("11_workshop")
+
+[node name="FedyaCook" parent="." instance=ExtResource("12_fedya")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("6_menu")]
 standalone = true

@@ -45,16 +45,16 @@ func _initialize() -> void:
 	quit(result)
 
 
-func compact(source: ArrayMesh) -> ArrayMesh:
+func compact(source: ArrayMesh, target_faces: int = TARGET_FACES, texture_prefix := "temych_animated_temych") -> ArrayMesh:
 	# Use the engine's simplified topology. Import-time LODs are index buffers
 	# only, so the vertex / skin streams must also be compacted for animation.
 	if source.get_surface_count() != 1 or source.get_blend_shape_count() != 0:
-		push_error("Expected the single skinned Temych mesh")
+		push_error("Expected a single skinned mesh")
 		return null
 	var surface: Dictionary = source._surfaces[0]
 	var lods: Array = surface.get("lods", [])
 	var start := 1
-	while start < lods.size() and lods[start].size() > TARGET_FACES * 12:
+	while start < lods.size() and lods[start].size() > target_faces * 12:
 		start += 2
 	if start >= lods.size() or surface.vertex_count <= 65535:
 		push_error("Reimport with generated LODs and 32-bit indices")
@@ -94,8 +94,9 @@ func compact(source: ArrayMesh) -> ArrayMesh:
 			source.surface_get_format(0) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
 	# The two embedded ImageTextures also exist as project textures.
 	var finish: StandardMaterial3D = source.surface_get_material(0).duplicate()
-	finish.normal_texture = load("res://assets/temych_animated_temych_normal.png")
-	finish.roughness_texture = load("res://assets/temych_animated_temych_rm.jpg")
+	finish.albedo_texture = load("res://assets/" + texture_prefix + "_basecolor.jpg")
+	finish.normal_texture = load("res://assets/" + texture_prefix + "_normal.png")
+	finish.roughness_texture = load("res://assets/" + texture_prefix + "_rm.jpg")
 	finish.metallic_texture = finish.roughness_texture
 	mesh.surface_set_material(0, finish)
 	return mesh

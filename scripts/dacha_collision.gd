@@ -6,7 +6,7 @@ func _ready() -> void:
 	var yard := $"../Yard"
 	var terrain := yard.get_node("Лужайка • рельеф") as MeshInstance3D
 	_shape(terrain.mesh.create_trimesh_shape(), terrain.position)
-	for child in $"../Grove".get_children():
+	for child in $"../Grove".get_child(0).get_children():
 		if child is MeshInstance3D and child.name.ends_with("• крона"):
 			if not child.name.begins_with("Куст"):
 				var radius := 0.21 if child.name.begins_with("Сосна") else 0.14
@@ -22,9 +22,6 @@ func _ready() -> void:
 		_block(x, 3.51, 0.43, 0.43, 1.87)
 	_house()
 	_gazebo()
-	_round(4.04, -24.8, 0.55, 0.43)
-	_block(3.96, -26.26, 2.08, 0.42, 0.43)
-	_block(5.54, -24.7, 0.41, 1.98, 0.43)
 	_round(3.49, -10.26, 0.282, 0.85)
 	_round(4.33, -18.87, 0.282, 0.84)
 
